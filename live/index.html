@@ -1,0 +1,136 @@
+<!doctype html>
+<html lang="ko">
+<meta charset="utf-8">
+<title>공정 직접 조작</title>
+<style>
+  body { font: 16px sans-serif; margin: 24px; }
+  td, th { padding: 4px 16px 4px 0; text-align: right; }
+  th:first-child { text-align: left; }
+  input[type=number] { width: 5em; }
+  p, fieldset { margin: 12px 0; }
+</style>
+
+<p>
+  <b id="hours">-</b>시간째, <span id="status">연결 중</span>, 실제 <span id="actual">-</span>배속
+</p>
+<p>
+  <button data-name="run" data-value="true">시작</button>
+  <button data-name="run" data-value="false">멈춤</button>
+  <label>배속
+    <select id="speed">
+      <option value="300">1초에 5분</option>
+      <option value="1800" selected>1초에 30분</option>
+      <option value="3600">1초에 1시간</option>
+    </select>
+  </label>
+  <button data-name="jump" data-value="12">12시간까지 빨리</button>
+  <button data-name="restart" data-value='"normal"'>처음부터 (정상 운전)</button>
+  <button data-name="restart" data-value='"accident"'>처음부터 (8시간에 A 원료 끊김, B 조성 변함)</button>
+</p>
+
+<table>
+  <thead><tr><th scope="col">값</th><th scope="col">내 운전</th><th scope="col">손대지 않았다면</th></tr></thead>
+  <tbody id="values"></tbody>
+</table>
+
+<fieldset id="controls">
+  <legend>조작</legend>
+  <div id="inputs"></div>
+  <p id="accidents">사고</p>
+</fieldset>
+<p id="message" role="status"></p>
+
+<script>
+const ROWS = [
+  ["reactor_pressure", "반응기 압력 (kPa)", 1],
+  ["reactor_temperature", "반응기 온도 (°C)", 2],
+  ["stripper_underflow", "제품 유량 (m³/h)", 2],
+  ["purge_valve", "퍼지 밸브 (%)", 1],
+  ["reactor_cooling_water_valve", "반응기 냉각수 밸브 (%)", 1],
+  ["separator_cooling_water_valve", "응축기 냉각수 밸브 (%)", 1],
+];
+const INPUTS = [
+  ["production_target", "생산량 목표 (정상의 %)", 50],
+  ["purge_valve", "퍼지 밸브 (%)", 0],
+  ["reactor_cooling_water_valve", "반응기 냉각수 밸브 (%)", 0],
+  ["separator_cooling_water_valve", "응축기 냉각수 밸브 (%)", 0],
+];
+const ACCIDENTS = [
+  ["A_feed_loss", "A 원료 끊김"],
+  ["B_composition", "B 조성 변함"],
+  ["reactor_cooling_water_temperature", "반응기 냉각수 온도 변함"],
+];
+const STATUS = { running: "도는 중", paused: "멈춤", ended: "끝남" };
+const $ = id => document.getElementById(id);
+
+$("values").innerHTML = ROWS.map(([name, label]) =>
+  `<tr><th scope="row">${label}</th><td id="mine-${name}">-</td><td id="untouched-${name}">-</td></tr>`).join("")
+  + `<tr><th scope="row">정지</th><td id="mine-stopped">-</td><td id="untouched-stopped">-</td></tr>`;
+$("inputs").innerHTML = INPUTS.map(([name, label, min]) =>
+  `<p><label>${label} <input type="number" id="in-${name}" min="${min}" max="100" value="100"></label>
+   <button data-input="${name}">적용</button>
+   ${name === "production_target" ? "" : `<button data-name="${name}" data-value="null" aria-label="${label} 자동으로">자동</button>`}
+   지금: <span id="now-${name}">-</span></p>`).join("");
+$("accidents").innerHTML += ACCIDENTS.map(([name, label]) =>
+  ` <label><input type="checkbox" id="now-${name}"> ${label}</label>`).join("");
+
+async function send(name, value) {
+  try {
+    const response = await fetch("/control", {
+      method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ name, value }),
+    });
+    const body = await response.json();
+    $("message").textContent = response.ok ? `${body.step}번째 스텝부터 적용` : body.error;
+  } catch {
+    $("message").textContent = "서버에 닿지 않아 적용하지 못했습니다.";
+  }
+}
+
+document.addEventListener("click", event => {
+  const { name, value, input } = event.target.dataset;
+  if (name) send(name, JSON.parse(value));
+  if (input) {
+    const text = $("in-" + input).value, number = Number(text);
+    send(input, text === "" || !Number.isFinite(number) ? text : number);  // 무한대는 JSON 에서 null(자동)로 바뀐다
+  }
+});
+$("speed").addEventListener("change", event => send("speed", Number(event.target.value)));
+for (const [name] of ACCIDENTS) $("now-" + name).addEventListener("change", event => send(name, event.target.checked));
+
+const stopText = stopped => !stopped ? "없음"
+  : `${stopped.hours.toFixed(2)}시간에 ${stopped.kind === "error" ? "계산 실패" : "정지"}: ${stopped.message}`;
+
+let last;
+function show(state) {
+  const now = performance.now();
+  if (last && state.step < last.step) {  // 처음부터 다시 시작함
+    last = undefined;
+    $("actual").textContent = "-";
+  }
+  if (!last || now - last.time > 1000) {
+    if (last) $("actual").textContent = Math.round((state.hours - last.hours) * 3.6e6 / (now - last.time));
+    last = { time: now, step: state.step, hours: state.hours };
+  }
+  $("hours").textContent = state.hours.toFixed(2);
+  $("status").textContent = state.jump_to ? `${state.jump_to}시간까지 빨리 도는 중` : STATUS[state.status];
+  $("speed").value = state.speed;
+  for (const who of ["mine", "untouched"]) {
+    for (const [name, , digits] of ROWS) $(`${who}-${name}`).textContent = state[who].values[name].toFixed(digits);
+    $(who + "-stopped").textContent = stopText(state[who].stopped);
+  }
+  for (const [name] of INPUTS) $("now-" + name).textContent = state.controls[name] ?? "자동";
+  for (const [name] of ACCIDENTS) $("now-" + name).checked = state.controls[name];
+  $("controls").disabled = state.status === "ended" || Boolean(state.mine.stopped);
+}
+
+async function poll() {
+  try {
+    show(await (await fetch("/state")).json());
+  } catch {
+    $("status").textContent = "연결 끊김 (마지막 값)";
+    $("controls").disabled = true;
+  }
+  setTimeout(poll, 100);
+}
+poll();
+</script>

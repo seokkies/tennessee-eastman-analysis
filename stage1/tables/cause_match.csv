@@ -1,0 +1,429 @@
+﻿a_loss,cooling,method,reference,cause,level,seed,run_id,answer,right
+0,냉각 고정,distance,same_level,정상,0,1,F01,구별 불가,0
+0,냉각 고정,direction,same_level,정상,0,1,F01,정상,1
+0,냉각 고정,distance,other_level,정상,0,1,F01,구별 불가,0
+0,냉각 고정,direction,other_level,정상,0,1,F01,정상,1
+0,냉각 고정,distance,same_level,정상,0,2,F02,구별 불가,0
+0,냉각 고정,direction,same_level,정상,0,2,F02,원료 조성 변동,0
+0,냉각 고정,distance,other_level,정상,0,2,F02,구별 불가,0
+0,냉각 고정,direction,other_level,정상,0,2,F02,원료 조성 변동,0
+0,냉각 고정,distance,same_level,반응기 열전달 저하,1,1,D01,반응기 열전달 저하,1
+0,냉각 고정,direction,same_level,반응기 열전달 저하,1,1,D01,반응기 열전달 저하,1
+0,냉각 고정,distance,other_level,반응기 열전달 저하,1,1,D01,높은 냉각수 온도,0
+0,냉각 고정,direction,other_level,반응기 열전달 저하,1,1,D01,반응기 열전달 저하,1
+0,냉각 고정,distance,same_level,반응기 열전달 저하,1,2,D02,반응기 열전달 저하,1
+0,냉각 고정,direction,same_level,반응기 열전달 저하,1,2,D02,반응기 열전달 저하,1
+0,냉각 고정,distance,other_level,반응기 열전달 저하,1,2,D02,높은 냉각수 온도,0
+0,냉각 고정,direction,other_level,반응기 열전달 저하,1,2,D02,반응기 열전달 저하,1
+0,냉각 고정,distance,same_level,반응기 열전달 저하,2,1,D05,반응기 열전달 저하,1
+0,냉각 고정,direction,same_level,반응기 열전달 저하,2,1,D05,반응기 열전달 저하,1
+0,냉각 고정,distance,other_level,반응기 열전달 저하,2,1,D05,반응기 열전달 저하,1
+0,냉각 고정,direction,other_level,반응기 열전달 저하,2,1,D05,반응기 열전달 저하,1
+0,냉각 고정,distance,same_level,반응기 열전달 저하,2,2,D06,반응기 열전달 저하,1
+0,냉각 고정,direction,same_level,반응기 열전달 저하,2,2,D06,반응기 열전달 저하,1
+0,냉각 고정,distance,other_level,반응기 열전달 저하,2,2,D06,반응기 열전달 저하,1
+0,냉각 고정,direction,other_level,반응기 열전달 저하,2,2,D06,반응기 열전달 저하,1
+0,냉각 고정,distance,same_level,응축기 열전달 저하,1,1,D09,응축기 열전달 저하,1
+0,냉각 고정,direction,same_level,응축기 열전달 저하,1,1,D09,응축기 열전달 저하,1
+0,냉각 고정,distance,other_level,응축기 열전달 저하,1,1,D09,높은 냉각수 온도,0
+0,냉각 고정,direction,other_level,응축기 열전달 저하,1,1,D09,응축기 열전달 저하,1
+0,냉각 고정,distance,same_level,응축기 열전달 저하,1,2,D10,응축기 열전달 저하,1
+0,냉각 고정,direction,same_level,응축기 열전달 저하,1,2,D10,응축기 열전달 저하,1
+0,냉각 고정,distance,other_level,응축기 열전달 저하,1,2,D10,높은 냉각수 온도,0
+0,냉각 고정,direction,other_level,응축기 열전달 저하,1,2,D10,응축기 열전달 저하,1
+0,냉각 고정,distance,same_level,응축기 열전달 저하,2,1,D13,응축기 열전달 저하,1
+0,냉각 고정,direction,same_level,응축기 열전달 저하,2,1,D13,응축기 열전달 저하,1
+0,냉각 고정,distance,other_level,응축기 열전달 저하,2,1,D13,응축기 열전달 저하,1
+0,냉각 고정,direction,other_level,응축기 열전달 저하,2,1,D13,응축기 열전달 저하,1
+0,냉각 고정,distance,same_level,응축기 열전달 저하,2,2,D14,응축기 열전달 저하,1
+0,냉각 고정,direction,same_level,응축기 열전달 저하,2,2,D14,응축기 열전달 저하,1
+0,냉각 고정,distance,other_level,응축기 열전달 저하,2,2,D14,응축기 열전달 저하,1
+0,냉각 고정,direction,other_level,응축기 열전달 저하,2,2,D14,응축기 열전달 저하,1
+0,냉각 고정,distance,same_level,높은 냉각수 온도,1,1,D17,높은 냉각수 온도,1
+0,냉각 고정,direction,same_level,높은 냉각수 온도,1,1,D17,높은 냉각수 온도,1
+0,냉각 고정,distance,other_level,높은 냉각수 온도,1,1,D17,구별 불가,0
+0,냉각 고정,direction,other_level,높은 냉각수 온도,1,1,D17,높은 냉각수 온도,1
+0,냉각 고정,distance,same_level,높은 냉각수 온도,1,2,D18,높은 냉각수 온도,1
+0,냉각 고정,direction,same_level,높은 냉각수 온도,1,2,D18,높은 냉각수 온도,1
+0,냉각 고정,distance,other_level,높은 냉각수 온도,1,2,D18,구별 불가,0
+0,냉각 고정,direction,other_level,높은 냉각수 온도,1,2,D18,높은 냉각수 온도,1
+0,냉각 고정,distance,same_level,높은 냉각수 온도,2,1,D21,높은 냉각수 온도,1
+0,냉각 고정,direction,same_level,높은 냉각수 온도,2,1,D21,높은 냉각수 온도,1
+0,냉각 고정,distance,other_level,높은 냉각수 온도,2,1,D21,높은 냉각수 온도,1
+0,냉각 고정,direction,other_level,높은 냉각수 온도,2,1,D21,높은 냉각수 온도,1
+0,냉각 고정,distance,same_level,높은 냉각수 온도,2,2,D22,높은 냉각수 온도,1
+0,냉각 고정,direction,same_level,높은 냉각수 온도,2,2,D22,높은 냉각수 온도,1
+0,냉각 고정,distance,other_level,높은 냉각수 온도,2,2,D22,높은 냉각수 온도,1
+0,냉각 고정,direction,other_level,높은 냉각수 온도,2,2,D22,높은 냉각수 온도,1
+0,냉각 고정,distance,same_level,반응기 냉각수 밸브 고착,1,1,D25,반응기 냉각수 밸브 고착,1
+0,냉각 고정,direction,same_level,반응기 냉각수 밸브 고착,1,1,D25,반응기 냉각수 밸브 고착,1
+0,냉각 고정,distance,other_level,반응기 냉각수 밸브 고착,1,1,D25,구별 불가,0
+0,냉각 고정,direction,other_level,반응기 냉각수 밸브 고착,1,1,D25,반응기 냉각수 밸브 고착,1
+0,냉각 고정,distance,same_level,반응기 냉각수 밸브 고착,1,2,D26,반응기 냉각수 밸브 고착,1
+0,냉각 고정,direction,same_level,반응기 냉각수 밸브 고착,1,2,D26,반응기 냉각수 밸브 고착,1
+0,냉각 고정,distance,other_level,반응기 냉각수 밸브 고착,1,2,D26,구별 불가,0
+0,냉각 고정,direction,other_level,반응기 냉각수 밸브 고착,1,2,D26,반응기 냉각수 밸브 고착,1
+0,냉각 고정,distance,same_level,반응기 냉각수 밸브 고착,2,1,D29,반응기 냉각수 밸브 고착,1
+0,냉각 고정,direction,same_level,반응기 냉각수 밸브 고착,2,1,D29,반응기 냉각수 밸브 고착,1
+0,냉각 고정,distance,other_level,반응기 냉각수 밸브 고착,2,1,D29,반응기 냉각수 밸브 고착,1
+0,냉각 고정,direction,other_level,반응기 냉각수 밸브 고착,2,1,D29,반응기 냉각수 밸브 고착,1
+0,냉각 고정,distance,same_level,반응기 냉각수 밸브 고착,2,2,D30,반응기 냉각수 밸브 고착,1
+0,냉각 고정,direction,same_level,반응기 냉각수 밸브 고착,2,2,D30,반응기 냉각수 밸브 고착,1
+0,냉각 고정,distance,other_level,반응기 냉각수 밸브 고착,2,2,D30,반응기 냉각수 밸브 고착,1
+0,냉각 고정,direction,other_level,반응기 냉각수 밸브 고착,2,2,D30,반응기 냉각수 밸브 고착,1
+0,냉각 고정,distance,same_level,원료 조성 변동,1,1,D33,원료 조성 변동,1
+0,냉각 고정,direction,same_level,원료 조성 변동,1,1,D33,원료 조성 변동,1
+0,냉각 고정,distance,other_level,원료 조성 변동,1,1,D33,반응기 냉각수 밸브 고착,0
+0,냉각 고정,direction,other_level,원료 조성 변동,1,1,D33,원료 조성 변동,1
+0,냉각 고정,distance,same_level,원료 조성 변동,1,2,D34,원료 조성 변동,1
+0,냉각 고정,direction,same_level,원료 조성 변동,1,2,D34,원료 조성 변동,1
+0,냉각 고정,distance,other_level,원료 조성 변동,1,2,D34,원료 조성 변동,1
+0,냉각 고정,direction,other_level,원료 조성 변동,1,2,D34,원료 조성 변동,1
+0,냉각 고정,distance,same_level,원료 조성 변동,2,1,D37,원료 조성 변동,1
+0,냉각 고정,direction,same_level,원료 조성 변동,2,1,D37,원료 조성 변동,1
+0,냉각 고정,distance,other_level,원료 조성 변동,2,1,D37,원료 조성 변동,1
+0,냉각 고정,direction,other_level,원료 조성 변동,2,1,D37,원료 조성 변동,1
+0,냉각 고정,distance,same_level,원료 조성 변동,2,2,D38,원료 조성 변동,1
+0,냉각 고정,direction,same_level,원료 조성 변동,2,2,D38,원료 조성 변동,1
+0,냉각 고정,distance,other_level,원료 조성 변동,2,2,D38,원료 조성 변동,1
+0,냉각 고정,direction,other_level,원료 조성 변동,2,2,D38,원료 조성 변동,1
+0,냉각 고정,distance,same_level,경보마다 퍼지 80%,1,1,D41,구별 불가,0
+0,냉각 고정,direction,same_level,경보마다 퍼지 80%,1,1,D41,정상,0
+0,냉각 고정,distance,other_level,경보마다 퍼지 80%,1,1,D41,구별 불가,0
+0,냉각 고정,direction,other_level,경보마다 퍼지 80%,1,1,D41,정상,0
+0,냉각 고정,distance,same_level,경보마다 퍼지 80%,1,2,D42,구별 불가,0
+0,냉각 고정,direction,same_level,경보마다 퍼지 80%,1,2,D42,원료 조성 변동,0
+0,냉각 고정,distance,other_level,경보마다 퍼지 80%,1,2,D42,구별 불가,0
+0,냉각 고정,direction,other_level,경보마다 퍼지 80%,1,2,D42,원료 조성 변동,0
+0,냉각 고정,distance,same_level,경보마다 퍼지 80%,2,1,D45,구별 불가,0
+0,냉각 고정,direction,same_level,경보마다 퍼지 80%,2,1,D45,정상,0
+0,냉각 고정,distance,other_level,경보마다 퍼지 80%,2,1,D45,구별 불가,0
+0,냉각 고정,direction,other_level,경보마다 퍼지 80%,2,1,D45,정상,0
+0,냉각 고정,distance,same_level,경보마다 퍼지 80%,2,2,D46,구별 불가,0
+0,냉각 고정,direction,same_level,경보마다 퍼지 80%,2,2,D46,원료 조성 변동,0
+0,냉각 고정,distance,other_level,경보마다 퍼지 80%,2,2,D46,구별 불가,0
+0,냉각 고정,direction,other_level,경보마다 퍼지 80%,2,2,D46,원료 조성 변동,0
+0,냉각 흔들림,distance,same_level,정상,0,1,E01,구별 불가,0
+0,냉각 흔들림,direction,same_level,정상,0,1,E01,정상,1
+0,냉각 흔들림,distance,other_level,정상,0,1,E01,구별 불가,0
+0,냉각 흔들림,direction,other_level,정상,0,1,E01,정상,1
+0,냉각 흔들림,distance,same_level,정상,0,2,E02,구별 불가,0
+0,냉각 흔들림,direction,same_level,정상,0,2,E02,원료 조성 변동,0
+0,냉각 흔들림,distance,other_level,정상,0,2,E02,구별 불가,0
+0,냉각 흔들림,direction,other_level,정상,0,2,E02,원료 조성 변동,0
+0,냉각 흔들림,distance,same_level,정상,0,3,E03,구별 불가,0
+0,냉각 흔들림,direction,same_level,정상,0,3,E03,반응기 냉각수 밸브 고착,0
+0,냉각 흔들림,distance,other_level,정상,0,3,E03,구별 불가,0
+0,냉각 흔들림,direction,other_level,정상,0,3,E03,반응기 냉각수 밸브 고착,0
+0,냉각 흔들림,distance,same_level,반응기 열전달 저하,1,1,xx01,반응기 열전달 저하,1
+0,냉각 흔들림,direction,same_level,반응기 열전달 저하,1,1,xx01,반응기 열전달 저하,1
+0,냉각 흔들림,distance,other_level,반응기 열전달 저하,1,1,xx01,높은 냉각수 온도,0
+0,냉각 흔들림,direction,other_level,반응기 열전달 저하,1,1,xx01,반응기 열전달 저하,1
+0,냉각 흔들림,distance,same_level,반응기 열전달 저하,1,2,xx02,반응기 열전달 저하,1
+0,냉각 흔들림,direction,same_level,반응기 열전달 저하,1,2,xx02,반응기 열전달 저하,1
+0,냉각 흔들림,distance,other_level,반응기 열전달 저하,1,2,xx02,높은 냉각수 온도,0
+0,냉각 흔들림,direction,other_level,반응기 열전달 저하,1,2,xx02,반응기 열전달 저하,1
+0,냉각 흔들림,distance,same_level,반응기 열전달 저하,2,1,xx05,반응기 열전달 저하,1
+0,냉각 흔들림,direction,same_level,반응기 열전달 저하,2,1,xx05,반응기 열전달 저하,1
+0,냉각 흔들림,distance,other_level,반응기 열전달 저하,2,1,xx05,반응기 열전달 저하,1
+0,냉각 흔들림,direction,other_level,반응기 열전달 저하,2,1,xx05,반응기 열전달 저하,1
+0,냉각 흔들림,distance,same_level,반응기 열전달 저하,2,2,xx06,반응기 열전달 저하,1
+0,냉각 흔들림,direction,same_level,반응기 열전달 저하,2,2,xx06,반응기 열전달 저하,1
+0,냉각 흔들림,distance,other_level,반응기 열전달 저하,2,2,xx06,반응기 열전달 저하,1
+0,냉각 흔들림,direction,other_level,반응기 열전달 저하,2,2,xx06,반응기 열전달 저하,1
+0,냉각 흔들림,distance,same_level,응축기 열전달 저하,1,1,xx09,응축기 열전달 저하,1
+0,냉각 흔들림,direction,same_level,응축기 열전달 저하,1,1,xx09,응축기 열전달 저하,1
+0,냉각 흔들림,distance,other_level,응축기 열전달 저하,1,1,xx09,높은 냉각수 온도,0
+0,냉각 흔들림,direction,other_level,응축기 열전달 저하,1,1,xx09,응축기 열전달 저하,1
+0,냉각 흔들림,distance,same_level,응축기 열전달 저하,1,2,xx10,응축기 열전달 저하,1
+0,냉각 흔들림,direction,same_level,응축기 열전달 저하,1,2,xx10,응축기 열전달 저하,1
+0,냉각 흔들림,distance,other_level,응축기 열전달 저하,1,2,xx10,높은 냉각수 온도,0
+0,냉각 흔들림,direction,other_level,응축기 열전달 저하,1,2,xx10,응축기 열전달 저하,1
+0,냉각 흔들림,distance,same_level,응축기 열전달 저하,2,1,xx13,응축기 열전달 저하,1
+0,냉각 흔들림,direction,same_level,응축기 열전달 저하,2,1,xx13,응축기 열전달 저하,1
+0,냉각 흔들림,distance,other_level,응축기 열전달 저하,2,1,xx13,응축기 열전달 저하,1
+0,냉각 흔들림,direction,other_level,응축기 열전달 저하,2,1,xx13,응축기 열전달 저하,1
+0,냉각 흔들림,distance,same_level,응축기 열전달 저하,2,2,xx14,응축기 열전달 저하,1
+0,냉각 흔들림,direction,same_level,응축기 열전달 저하,2,2,xx14,응축기 열전달 저하,1
+0,냉각 흔들림,distance,other_level,응축기 열전달 저하,2,2,xx14,응축기 열전달 저하,1
+0,냉각 흔들림,direction,other_level,응축기 열전달 저하,2,2,xx14,응축기 열전달 저하,1
+0,냉각 흔들림,distance,same_level,높은 냉각수 온도,1,1,xx17,높은 냉각수 온도,1
+0,냉각 흔들림,direction,same_level,높은 냉각수 온도,1,1,xx17,높은 냉각수 온도,1
+0,냉각 흔들림,distance,other_level,높은 냉각수 온도,1,1,xx17,구별 불가,0
+0,냉각 흔들림,direction,other_level,높은 냉각수 온도,1,1,xx17,높은 냉각수 온도,1
+0,냉각 흔들림,distance,same_level,높은 냉각수 온도,1,2,xx18,높은 냉각수 온도,1
+0,냉각 흔들림,direction,same_level,높은 냉각수 온도,1,2,xx18,높은 냉각수 온도,1
+0,냉각 흔들림,distance,other_level,높은 냉각수 온도,1,2,xx18,구별 불가,0
+0,냉각 흔들림,direction,other_level,높은 냉각수 온도,1,2,xx18,높은 냉각수 온도,1
+0,냉각 흔들림,distance,same_level,높은 냉각수 온도,2,1,xx21,높은 냉각수 온도,1
+0,냉각 흔들림,direction,same_level,높은 냉각수 온도,2,1,xx21,높은 냉각수 온도,1
+0,냉각 흔들림,distance,other_level,높은 냉각수 온도,2,1,xx21,높은 냉각수 온도,1
+0,냉각 흔들림,direction,other_level,높은 냉각수 온도,2,1,xx21,높은 냉각수 온도,1
+0,냉각 흔들림,distance,same_level,높은 냉각수 온도,2,2,xx22,높은 냉각수 온도,1
+0,냉각 흔들림,direction,same_level,높은 냉각수 온도,2,2,xx22,높은 냉각수 온도,1
+0,냉각 흔들림,distance,other_level,높은 냉각수 온도,2,2,xx22,높은 냉각수 온도,1
+0,냉각 흔들림,direction,other_level,높은 냉각수 온도,2,2,xx22,높은 냉각수 온도,1
+0,냉각 흔들림,distance,same_level,반응기 냉각수 밸브 고착,1,1,xx25,반응기 냉각수 밸브 고착,1
+0,냉각 흔들림,direction,same_level,반응기 냉각수 밸브 고착,1,1,xx25,반응기 냉각수 밸브 고착,1
+0,냉각 흔들림,distance,other_level,반응기 냉각수 밸브 고착,1,1,xx25,구별 불가,0
+0,냉각 흔들림,direction,other_level,반응기 냉각수 밸브 고착,1,1,xx25,반응기 냉각수 밸브 고착,1
+0,냉각 흔들림,distance,same_level,반응기 냉각수 밸브 고착,1,2,xx26,반응기 냉각수 밸브 고착,1
+0,냉각 흔들림,direction,same_level,반응기 냉각수 밸브 고착,1,2,xx26,반응기 냉각수 밸브 고착,1
+0,냉각 흔들림,distance,other_level,반응기 냉각수 밸브 고착,1,2,xx26,구별 불가,0
+0,냉각 흔들림,direction,other_level,반응기 냉각수 밸브 고착,1,2,xx26,반응기 냉각수 밸브 고착,1
+0,냉각 흔들림,distance,same_level,반응기 냉각수 밸브 고착,2,1,xx29,반응기 냉각수 밸브 고착,1
+0,냉각 흔들림,direction,same_level,반응기 냉각수 밸브 고착,2,1,xx29,반응기 냉각수 밸브 고착,1
+0,냉각 흔들림,distance,other_level,반응기 냉각수 밸브 고착,2,1,xx29,반응기 냉각수 밸브 고착,1
+0,냉각 흔들림,direction,other_level,반응기 냉각수 밸브 고착,2,1,xx29,반응기 냉각수 밸브 고착,1
+0,냉각 흔들림,distance,same_level,반응기 냉각수 밸브 고착,2,2,xx30,반응기 냉각수 밸브 고착,1
+0,냉각 흔들림,direction,same_level,반응기 냉각수 밸브 고착,2,2,xx30,반응기 냉각수 밸브 고착,1
+0,냉각 흔들림,distance,other_level,반응기 냉각수 밸브 고착,2,2,xx30,반응기 냉각수 밸브 고착,1
+0,냉각 흔들림,direction,other_level,반응기 냉각수 밸브 고착,2,2,xx30,반응기 냉각수 밸브 고착,1
+0,냉각 흔들림,distance,same_level,원료 조성 변동,1,1,xx33,원료 조성 변동,1
+0,냉각 흔들림,direction,same_level,원료 조성 변동,1,1,xx33,원료 조성 변동,1
+0,냉각 흔들림,distance,other_level,원료 조성 변동,1,1,xx33,반응기 냉각수 밸브 고착,0
+0,냉각 흔들림,direction,other_level,원료 조성 변동,1,1,xx33,원료 조성 변동,1
+0,냉각 흔들림,distance,same_level,원료 조성 변동,1,2,xx34,원료 조성 변동,1
+0,냉각 흔들림,direction,same_level,원료 조성 변동,1,2,xx34,원료 조성 변동,1
+0,냉각 흔들림,distance,other_level,원료 조성 변동,1,2,xx34,원료 조성 변동,1
+0,냉각 흔들림,direction,other_level,원료 조성 변동,1,2,xx34,원료 조성 변동,1
+0,냉각 흔들림,distance,same_level,원료 조성 변동,2,1,xx37,원료 조성 변동,1
+0,냉각 흔들림,direction,same_level,원료 조성 변동,2,1,xx37,원료 조성 변동,1
+0,냉각 흔들림,distance,other_level,원료 조성 변동,2,1,xx37,원료 조성 변동,1
+0,냉각 흔들림,direction,other_level,원료 조성 변동,2,1,xx37,원료 조성 변동,1
+0,냉각 흔들림,distance,same_level,원료 조성 변동,2,2,xx38,원료 조성 변동,1
+0,냉각 흔들림,direction,same_level,원료 조성 변동,2,2,xx38,원료 조성 변동,1
+0,냉각 흔들림,distance,other_level,원료 조성 변동,2,2,xx38,원료 조성 변동,1
+0,냉각 흔들림,direction,other_level,원료 조성 변동,2,2,xx38,원료 조성 변동,1
+0,냉각 흔들림,distance,same_level,경보마다 퍼지 80%,1,1,xx41,구별 불가,0
+0,냉각 흔들림,direction,same_level,경보마다 퍼지 80%,1,1,xx41,정상,0
+0,냉각 흔들림,distance,other_level,경보마다 퍼지 80%,1,1,xx41,구별 불가,0
+0,냉각 흔들림,direction,other_level,경보마다 퍼지 80%,1,1,xx41,정상,0
+0,냉각 흔들림,distance,same_level,경보마다 퍼지 80%,1,2,xx42,구별 불가,0
+0,냉각 흔들림,direction,same_level,경보마다 퍼지 80%,1,2,xx42,원료 조성 변동,0
+0,냉각 흔들림,distance,other_level,경보마다 퍼지 80%,1,2,xx42,구별 불가,0
+0,냉각 흔들림,direction,other_level,경보마다 퍼지 80%,1,2,xx42,원료 조성 변동,0
+0,냉각 흔들림,distance,same_level,경보마다 퍼지 80%,2,1,xx45,구별 불가,0
+0,냉각 흔들림,direction,same_level,경보마다 퍼지 80%,2,1,xx45,정상,0
+0,냉각 흔들림,distance,other_level,경보마다 퍼지 80%,2,1,xx45,구별 불가,0
+0,냉각 흔들림,direction,other_level,경보마다 퍼지 80%,2,1,xx45,정상,0
+0,냉각 흔들림,distance,same_level,경보마다 퍼지 80%,2,2,xx46,구별 불가,0
+0,냉각 흔들림,direction,same_level,경보마다 퍼지 80%,2,2,xx46,원료 조성 변동,0
+0,냉각 흔들림,distance,other_level,경보마다 퍼지 80%,2,2,xx46,구별 불가,0
+0,냉각 흔들림,direction,other_level,경보마다 퍼지 80%,2,2,xx46,원료 조성 변동,0
+1,냉각 고정,distance,same_level,정상,0,1,A25,정상,1
+1,냉각 고정,direction,same_level,정상,0,1,A25,정상,1
+1,냉각 고정,distance,other_level,정상,0,1,A25,정상,1
+1,냉각 고정,direction,other_level,정상,0,1,A25,정상,1
+1,냉각 고정,distance,same_level,정상,0,2,A26,정상,1
+1,냉각 고정,direction,same_level,정상,0,2,A26,원료 조성 변동,0
+1,냉각 고정,distance,other_level,정상,0,2,A26,정상,1
+1,냉각 고정,direction,other_level,정상,0,2,A26,원료 조성 변동,0
+1,냉각 고정,distance,same_level,정상,0,3,A27,정상,1
+1,냉각 고정,direction,same_level,정상,0,3,A27,정상,1
+1,냉각 고정,distance,other_level,정상,0,3,A27,정상,1
+1,냉각 고정,direction,other_level,정상,0,3,A27,정상,1
+1,냉각 고정,distance,same_level,반응기 열전달 저하,1,1,D03,반응기 열전달 저하,1
+1,냉각 고정,direction,same_level,반응기 열전달 저하,1,1,D03,반응기 열전달 저하,1
+1,냉각 고정,distance,other_level,반응기 열전달 저하,1,1,D03,높은 냉각수 온도,0
+1,냉각 고정,direction,other_level,반응기 열전달 저하,1,1,D03,반응기 열전달 저하,1
+1,냉각 고정,distance,same_level,반응기 열전달 저하,1,2,D04,반응기 열전달 저하,1
+1,냉각 고정,direction,same_level,반응기 열전달 저하,1,2,D04,반응기 열전달 저하,1
+1,냉각 고정,distance,other_level,반응기 열전달 저하,1,2,D04,높은 냉각수 온도,0
+1,냉각 고정,direction,other_level,반응기 열전달 저하,1,2,D04,반응기 열전달 저하,1
+1,냉각 고정,distance,same_level,반응기 열전달 저하,2,1,D07,반응기 열전달 저하,1
+1,냉각 고정,direction,same_level,반응기 열전달 저하,2,1,D07,반응기 열전달 저하,1
+1,냉각 고정,distance,other_level,반응기 열전달 저하,2,1,D07,반응기 열전달 저하,1
+1,냉각 고정,direction,other_level,반응기 열전달 저하,2,1,D07,반응기 열전달 저하,1
+1,냉각 고정,distance,same_level,반응기 열전달 저하,2,2,D08,반응기 열전달 저하,1
+1,냉각 고정,direction,same_level,반응기 열전달 저하,2,2,D08,반응기 열전달 저하,1
+1,냉각 고정,distance,other_level,반응기 열전달 저하,2,2,D08,반응기 열전달 저하,1
+1,냉각 고정,direction,other_level,반응기 열전달 저하,2,2,D08,반응기 열전달 저하,1
+1,냉각 고정,distance,same_level,응축기 열전달 저하,1,1,D11,응축기 열전달 저하,1
+1,냉각 고정,direction,same_level,응축기 열전달 저하,1,1,D11,응축기 열전달 저하,1
+1,냉각 고정,distance,other_level,응축기 열전달 저하,1,1,D11,높은 냉각수 온도,0
+1,냉각 고정,direction,other_level,응축기 열전달 저하,1,1,D11,응축기 열전달 저하,1
+1,냉각 고정,distance,same_level,응축기 열전달 저하,1,2,D12,응축기 열전달 저하,1
+1,냉각 고정,direction,same_level,응축기 열전달 저하,1,2,D12,응축기 열전달 저하,1
+1,냉각 고정,distance,other_level,응축기 열전달 저하,1,2,D12,정상,0
+1,냉각 고정,direction,other_level,응축기 열전달 저하,1,2,D12,응축기 열전달 저하,1
+1,냉각 고정,distance,same_level,응축기 열전달 저하,2,1,D15,응축기 열전달 저하,1
+1,냉각 고정,direction,same_level,응축기 열전달 저하,2,1,D15,응축기 열전달 저하,1
+1,냉각 고정,distance,other_level,응축기 열전달 저하,2,1,D15,원료 조성 변동,0
+1,냉각 고정,direction,other_level,응축기 열전달 저하,2,1,D15,원료 조성 변동,0
+1,냉각 고정,distance,same_level,응축기 열전달 저하,2,2,D16,응축기 열전달 저하,1
+1,냉각 고정,direction,same_level,응축기 열전달 저하,2,2,D16,응축기 열전달 저하,1
+1,냉각 고정,distance,other_level,응축기 열전달 저하,2,2,D16,경보마다 퍼지 80%,0
+1,냉각 고정,direction,other_level,응축기 열전달 저하,2,2,D16,경보마다 퍼지 80%,0
+1,냉각 고정,distance,same_level,높은 냉각수 온도,1,1,D19,높은 냉각수 온도,1
+1,냉각 고정,direction,same_level,높은 냉각수 온도,1,1,D19,높은 냉각수 온도,1
+1,냉각 고정,distance,other_level,높은 냉각수 온도,1,1,D19,정상,0
+1,냉각 고정,direction,other_level,높은 냉각수 온도,1,1,D19,높은 냉각수 온도,1
+1,냉각 고정,distance,same_level,높은 냉각수 온도,1,2,D20,높은 냉각수 온도,1
+1,냉각 고정,direction,same_level,높은 냉각수 온도,1,2,D20,높은 냉각수 온도,1
+1,냉각 고정,distance,other_level,높은 냉각수 온도,1,2,D20,정상,0
+1,냉각 고정,direction,other_level,높은 냉각수 온도,1,2,D20,높은 냉각수 온도,1
+1,냉각 고정,distance,same_level,높은 냉각수 온도,2,1,D23,높은 냉각수 온도,1
+1,냉각 고정,direction,same_level,높은 냉각수 온도,2,1,D23,높은 냉각수 온도,1
+1,냉각 고정,distance,other_level,높은 냉각수 온도,2,1,D23,반응기 열전달 저하,0
+1,냉각 고정,direction,other_level,높은 냉각수 온도,2,1,D23,높은 냉각수 온도,1
+1,냉각 고정,distance,same_level,높은 냉각수 온도,2,2,D24,높은 냉각수 온도,1
+1,냉각 고정,direction,same_level,높은 냉각수 온도,2,2,D24,높은 냉각수 온도,1
+1,냉각 고정,distance,other_level,높은 냉각수 온도,2,2,D24,반응기 열전달 저하,0
+1,냉각 고정,direction,other_level,높은 냉각수 온도,2,2,D24,높은 냉각수 온도,1
+1,냉각 고정,distance,same_level,반응기 냉각수 밸브 고착,1,1,D27,반응기 냉각수 밸브 고착,1
+1,냉각 고정,direction,same_level,반응기 냉각수 밸브 고착,1,1,D27,반응기 냉각수 밸브 고착,1
+1,냉각 고정,distance,other_level,반응기 냉각수 밸브 고착,1,1,D27,정상,0
+1,냉각 고정,direction,other_level,반응기 냉각수 밸브 고착,1,1,D27,반응기 냉각수 밸브 고착,1
+1,냉각 고정,distance,same_level,반응기 냉각수 밸브 고착,1,2,D28,반응기 냉각수 밸브 고착,1
+1,냉각 고정,direction,same_level,반응기 냉각수 밸브 고착,1,2,D28,반응기 냉각수 밸브 고착,1
+1,냉각 고정,distance,other_level,반응기 냉각수 밸브 고착,1,2,D28,정상,0
+1,냉각 고정,direction,other_level,반응기 냉각수 밸브 고착,1,2,D28,반응기 냉각수 밸브 고착,1
+1,냉각 고정,distance,same_level,반응기 냉각수 밸브 고착,2,1,D31,반응기 냉각수 밸브 고착,1
+1,냉각 고정,direction,same_level,반응기 냉각수 밸브 고착,2,1,D31,반응기 냉각수 밸브 고착,1
+1,냉각 고정,distance,other_level,반응기 냉각수 밸브 고착,2,1,D31,반응기 냉각수 밸브 고착,1
+1,냉각 고정,direction,other_level,반응기 냉각수 밸브 고착,2,1,D31,반응기 냉각수 밸브 고착,1
+1,냉각 고정,distance,same_level,반응기 냉각수 밸브 고착,2,2,D32,반응기 냉각수 밸브 고착,1
+1,냉각 고정,direction,same_level,반응기 냉각수 밸브 고착,2,2,D32,반응기 냉각수 밸브 고착,1
+1,냉각 고정,distance,other_level,반응기 냉각수 밸브 고착,2,2,D32,반응기 냉각수 밸브 고착,1
+1,냉각 고정,direction,other_level,반응기 냉각수 밸브 고착,2,2,D32,반응기 냉각수 밸브 고착,1
+1,냉각 고정,distance,same_level,원료 조성 변동,1,1,D35,정상,0
+1,냉각 고정,direction,same_level,원료 조성 변동,1,1,D35,원료 조성 변동,1
+1,냉각 고정,distance,other_level,원료 조성 변동,1,1,D35,정상,0
+1,냉각 고정,direction,other_level,원료 조성 변동,1,1,D35,원료 조성 변동,1
+1,냉각 고정,distance,same_level,원료 조성 변동,1,2,D36,경보마다 퍼지 80%,0
+1,냉각 고정,direction,same_level,원료 조성 변동,1,2,D36,응축기 열전달 저하,0
+1,냉각 고정,distance,other_level,원료 조성 변동,1,2,D36,경보마다 퍼지 80%,0
+1,냉각 고정,direction,other_level,원료 조성 변동,1,2,D36,응축기 열전달 저하,0
+1,냉각 고정,distance,same_level,원료 조성 변동,2,1,D39,경보마다 퍼지 80%,0
+1,냉각 고정,direction,same_level,원료 조성 변동,2,1,D39,원료 조성 변동,1
+1,냉각 고정,distance,other_level,원료 조성 변동,2,1,D39,경보마다 퍼지 80%,0
+1,냉각 고정,direction,other_level,원료 조성 변동,2,1,D39,원료 조성 변동,1
+1,냉각 고정,distance,same_level,원료 조성 변동,2,2,D40,응축기 열전달 저하,0
+1,냉각 고정,direction,same_level,원료 조성 변동,2,2,D40,응축기 열전달 저하,0
+1,냉각 고정,distance,other_level,원료 조성 변동,2,2,D40,응축기 열전달 저하,0
+1,냉각 고정,direction,other_level,원료 조성 변동,2,2,D40,응축기 열전달 저하,0
+1,냉각 고정,distance,same_level,경보마다 퍼지 80%,1,1,D43,경보마다 퍼지 80%,1
+1,냉각 고정,direction,same_level,경보마다 퍼지 80%,1,1,D43,경보마다 퍼지 80%,1
+1,냉각 고정,distance,other_level,경보마다 퍼지 80%,1,1,D43,경보마다 퍼지 80%,1
+1,냉각 고정,direction,other_level,경보마다 퍼지 80%,1,1,D43,경보마다 퍼지 80%,1
+1,냉각 고정,distance,same_level,경보마다 퍼지 80%,1,2,D44,경보마다 퍼지 80%,1
+1,냉각 고정,direction,same_level,경보마다 퍼지 80%,1,2,D44,경보마다 퍼지 80%,1
+1,냉각 고정,distance,other_level,경보마다 퍼지 80%,1,2,D44,경보마다 퍼지 80%,1
+1,냉각 고정,direction,other_level,경보마다 퍼지 80%,1,2,D44,경보마다 퍼지 80%,1
+1,냉각 고정,distance,same_level,경보마다 퍼지 80%,2,1,D47,경보마다 퍼지 80%,1
+1,냉각 고정,direction,same_level,경보마다 퍼지 80%,2,1,D47,경보마다 퍼지 80%,1
+1,냉각 고정,distance,other_level,경보마다 퍼지 80%,2,1,D47,경보마다 퍼지 80%,1
+1,냉각 고정,direction,other_level,경보마다 퍼지 80%,2,1,D47,경보마다 퍼지 80%,1
+1,냉각 고정,distance,same_level,경보마다 퍼지 80%,2,2,D48,경보마다 퍼지 80%,1
+1,냉각 고정,direction,same_level,경보마다 퍼지 80%,2,2,D48,경보마다 퍼지 80%,1
+1,냉각 고정,distance,other_level,경보마다 퍼지 80%,2,2,D48,경보마다 퍼지 80%,1
+1,냉각 고정,direction,other_level,경보마다 퍼지 80%,2,2,D48,경보마다 퍼지 80%,1
+1,냉각 흔들림,distance,same_level,정상,0,1,wx13,정상,1
+1,냉각 흔들림,direction,same_level,정상,0,1,wx13,정상,1
+1,냉각 흔들림,distance,other_level,정상,0,1,wx13,정상,1
+1,냉각 흔들림,direction,other_level,정상,0,1,wx13,정상,1
+1,냉각 흔들림,distance,same_level,정상,0,2,wx14,정상,1
+1,냉각 흔들림,direction,same_level,정상,0,2,wx14,원료 조성 변동,0
+1,냉각 흔들림,distance,other_level,정상,0,2,wx14,정상,1
+1,냉각 흔들림,direction,other_level,정상,0,2,wx14,원료 조성 변동,0
+1,냉각 흔들림,distance,same_level,정상,0,3,wx15,정상,1
+1,냉각 흔들림,direction,same_level,정상,0,3,wx15,높은 냉각수 온도,0
+1,냉각 흔들림,distance,other_level,정상,0,3,wx15,정상,1
+1,냉각 흔들림,direction,other_level,정상,0,3,wx15,높은 냉각수 온도,0
+1,냉각 흔들림,distance,same_level,반응기 열전달 저하,1,1,xx03,반응기 열전달 저하,1
+1,냉각 흔들림,direction,same_level,반응기 열전달 저하,1,1,xx03,반응기 열전달 저하,1
+1,냉각 흔들림,distance,other_level,반응기 열전달 저하,1,1,xx03,높은 냉각수 온도,0
+1,냉각 흔들림,direction,other_level,반응기 열전달 저하,1,1,xx03,반응기 열전달 저하,1
+1,냉각 흔들림,distance,same_level,반응기 열전달 저하,1,2,xx04,반응기 열전달 저하,1
+1,냉각 흔들림,direction,same_level,반응기 열전달 저하,1,2,xx04,반응기 열전달 저하,1
+1,냉각 흔들림,distance,other_level,반응기 열전달 저하,1,2,xx04,높은 냉각수 온도,0
+1,냉각 흔들림,direction,other_level,반응기 열전달 저하,1,2,xx04,반응기 열전달 저하,1
+1,냉각 흔들림,distance,same_level,반응기 열전달 저하,2,1,xx07,반응기 열전달 저하,1
+1,냉각 흔들림,direction,same_level,반응기 열전달 저하,2,1,xx07,반응기 열전달 저하,1
+1,냉각 흔들림,distance,other_level,반응기 열전달 저하,2,1,xx07,반응기 열전달 저하,1
+1,냉각 흔들림,direction,other_level,반응기 열전달 저하,2,1,xx07,반응기 열전달 저하,1
+1,냉각 흔들림,distance,same_level,반응기 열전달 저하,2,2,xx08,반응기 열전달 저하,1
+1,냉각 흔들림,direction,same_level,반응기 열전달 저하,2,2,xx08,반응기 열전달 저하,1
+1,냉각 흔들림,distance,other_level,반응기 열전달 저하,2,2,xx08,반응기 열전달 저하,1
+1,냉각 흔들림,direction,other_level,반응기 열전달 저하,2,2,xx08,반응기 열전달 저하,1
+1,냉각 흔들림,distance,same_level,응축기 열전달 저하,1,1,xx11,응축기 열전달 저하,1
+1,냉각 흔들림,direction,same_level,응축기 열전달 저하,1,1,xx11,응축기 열전달 저하,1
+1,냉각 흔들림,distance,other_level,응축기 열전달 저하,1,1,xx11,높은 냉각수 온도,0
+1,냉각 흔들림,direction,other_level,응축기 열전달 저하,1,1,xx11,높은 냉각수 온도,0
+1,냉각 흔들림,distance,same_level,응축기 열전달 저하,1,2,xx12,응축기 열전달 저하,1
+1,냉각 흔들림,direction,same_level,응축기 열전달 저하,1,2,xx12,응축기 열전달 저하,1
+1,냉각 흔들림,distance,other_level,응축기 열전달 저하,1,2,xx12,정상,0
+1,냉각 흔들림,direction,other_level,응축기 열전달 저하,1,2,xx12,높은 냉각수 온도,0
+1,냉각 흔들림,distance,same_level,응축기 열전달 저하,2,1,xx15,응축기 열전달 저하,1
+1,냉각 흔들림,direction,same_level,응축기 열전달 저하,2,1,xx15,응축기 열전달 저하,1
+1,냉각 흔들림,distance,other_level,응축기 열전달 저하,2,1,xx15,원료 조성 변동,0
+1,냉각 흔들림,direction,other_level,응축기 열전달 저하,2,1,xx15,원료 조성 변동,0
+1,냉각 흔들림,distance,same_level,응축기 열전달 저하,2,2,xx16,응축기 열전달 저하,1
+1,냉각 흔들림,direction,same_level,응축기 열전달 저하,2,2,xx16,응축기 열전달 저하,1
+1,냉각 흔들림,distance,other_level,응축기 열전달 저하,2,2,xx16,경보마다 퍼지 80%,0
+1,냉각 흔들림,direction,other_level,응축기 열전달 저하,2,2,xx16,경보마다 퍼지 80%,0
+1,냉각 흔들림,distance,same_level,높은 냉각수 온도,1,1,xx19,높은 냉각수 온도,1
+1,냉각 흔들림,direction,same_level,높은 냉각수 온도,1,1,xx19,높은 냉각수 온도,1
+1,냉각 흔들림,distance,other_level,높은 냉각수 온도,1,1,xx19,정상,0
+1,냉각 흔들림,direction,other_level,높은 냉각수 온도,1,1,xx19,높은 냉각수 온도,1
+1,냉각 흔들림,distance,same_level,높은 냉각수 온도,1,2,xx20,높은 냉각수 온도,1
+1,냉각 흔들림,direction,same_level,높은 냉각수 온도,1,2,xx20,높은 냉각수 온도,1
+1,냉각 흔들림,distance,other_level,높은 냉각수 온도,1,2,xx20,정상,0
+1,냉각 흔들림,direction,other_level,높은 냉각수 온도,1,2,xx20,높은 냉각수 온도,1
+1,냉각 흔들림,distance,same_level,높은 냉각수 온도,2,1,xx23,높은 냉각수 온도,1
+1,냉각 흔들림,direction,same_level,높은 냉각수 온도,2,1,xx23,높은 냉각수 온도,1
+1,냉각 흔들림,distance,other_level,높은 냉각수 온도,2,1,xx23,반응기 열전달 저하,0
+1,냉각 흔들림,direction,other_level,높은 냉각수 온도,2,1,xx23,높은 냉각수 온도,1
+1,냉각 흔들림,distance,same_level,높은 냉각수 온도,2,2,xx24,높은 냉각수 온도,1
+1,냉각 흔들림,direction,same_level,높은 냉각수 온도,2,2,xx24,높은 냉각수 온도,1
+1,냉각 흔들림,distance,other_level,높은 냉각수 온도,2,2,xx24,반응기 열전달 저하,0
+1,냉각 흔들림,direction,other_level,높은 냉각수 온도,2,2,xx24,높은 냉각수 온도,1
+1,냉각 흔들림,distance,same_level,반응기 냉각수 밸브 고착,1,1,xx27,반응기 냉각수 밸브 고착,1
+1,냉각 흔들림,direction,same_level,반응기 냉각수 밸브 고착,1,1,xx27,반응기 냉각수 밸브 고착,1
+1,냉각 흔들림,distance,other_level,반응기 냉각수 밸브 고착,1,1,xx27,정상,0
+1,냉각 흔들림,direction,other_level,반응기 냉각수 밸브 고착,1,1,xx27,반응기 냉각수 밸브 고착,1
+1,냉각 흔들림,distance,same_level,반응기 냉각수 밸브 고착,1,2,xx28,반응기 냉각수 밸브 고착,1
+1,냉각 흔들림,direction,same_level,반응기 냉각수 밸브 고착,1,2,xx28,반응기 냉각수 밸브 고착,1
+1,냉각 흔들림,distance,other_level,반응기 냉각수 밸브 고착,1,2,xx28,정상,0
+1,냉각 흔들림,direction,other_level,반응기 냉각수 밸브 고착,1,2,xx28,반응기 냉각수 밸브 고착,1
+1,냉각 흔들림,distance,same_level,반응기 냉각수 밸브 고착,2,1,xx31,반응기 냉각수 밸브 고착,1
+1,냉각 흔들림,direction,same_level,반응기 냉각수 밸브 고착,2,1,xx31,반응기 냉각수 밸브 고착,1
+1,냉각 흔들림,distance,other_level,반응기 냉각수 밸브 고착,2,1,xx31,반응기 냉각수 밸브 고착,1
+1,냉각 흔들림,direction,other_level,반응기 냉각수 밸브 고착,2,1,xx31,반응기 냉각수 밸브 고착,1
+1,냉각 흔들림,distance,same_level,반응기 냉각수 밸브 고착,2,2,xx32,반응기 냉각수 밸브 고착,1
+1,냉각 흔들림,direction,same_level,반응기 냉각수 밸브 고착,2,2,xx32,반응기 냉각수 밸브 고착,1
+1,냉각 흔들림,distance,other_level,반응기 냉각수 밸브 고착,2,2,xx32,반응기 냉각수 밸브 고착,1
+1,냉각 흔들림,direction,other_level,반응기 냉각수 밸브 고착,2,2,xx32,반응기 냉각수 밸브 고착,1
+1,냉각 흔들림,distance,same_level,원료 조성 변동,1,1,xx35,정상,0
+1,냉각 흔들림,direction,same_level,원료 조성 변동,1,1,xx35,원료 조성 변동,1
+1,냉각 흔들림,distance,other_level,원료 조성 변동,1,1,xx35,정상,0
+1,냉각 흔들림,direction,other_level,원료 조성 변동,1,1,xx35,원료 조성 변동,1
+1,냉각 흔들림,distance,same_level,원료 조성 변동,1,2,xx36,경보마다 퍼지 80%,0
+1,냉각 흔들림,direction,same_level,원료 조성 변동,1,2,xx36,응축기 열전달 저하,0
+1,냉각 흔들림,distance,other_level,원료 조성 변동,1,2,xx36,경보마다 퍼지 80%,0
+1,냉각 흔들림,direction,other_level,원료 조성 변동,1,2,xx36,응축기 열전달 저하,0
+1,냉각 흔들림,distance,same_level,원료 조성 변동,2,1,xx39,경보마다 퍼지 80%,0
+1,냉각 흔들림,direction,same_level,원료 조성 변동,2,1,xx39,원료 조성 변동,1
+1,냉각 흔들림,distance,other_level,원료 조성 변동,2,1,xx39,경보마다 퍼지 80%,0
+1,냉각 흔들림,direction,other_level,원료 조성 변동,2,1,xx39,원료 조성 변동,1
+1,냉각 흔들림,distance,same_level,원료 조성 변동,2,2,xx40,응축기 열전달 저하,0
+1,냉각 흔들림,direction,same_level,원료 조성 변동,2,2,xx40,응축기 열전달 저하,0
+1,냉각 흔들림,distance,other_level,원료 조성 변동,2,2,xx40,응축기 열전달 저하,0
+1,냉각 흔들림,direction,other_level,원료 조성 변동,2,2,xx40,응축기 열전달 저하,0
+1,냉각 흔들림,distance,same_level,경보마다 퍼지 80%,1,1,xx43,경보마다 퍼지 80%,1
+1,냉각 흔들림,direction,same_level,경보마다 퍼지 80%,1,1,xx43,경보마다 퍼지 80%,1
+1,냉각 흔들림,distance,other_level,경보마다 퍼지 80%,1,1,xx43,경보마다 퍼지 80%,1
+1,냉각 흔들림,direction,other_level,경보마다 퍼지 80%,1,1,xx43,경보마다 퍼지 80%,1
+1,냉각 흔들림,distance,same_level,경보마다 퍼지 80%,1,2,xx44,경보마다 퍼지 80%,1
+1,냉각 흔들림,direction,same_level,경보마다 퍼지 80%,1,2,xx44,경보마다 퍼지 80%,1
+1,냉각 흔들림,distance,other_level,경보마다 퍼지 80%,1,2,xx44,경보마다 퍼지 80%,1
+1,냉각 흔들림,direction,other_level,경보마다 퍼지 80%,1,2,xx44,경보마다 퍼지 80%,1
+1,냉각 흔들림,distance,same_level,경보마다 퍼지 80%,2,1,xx47,경보마다 퍼지 80%,1
+1,냉각 흔들림,direction,same_level,경보마다 퍼지 80%,2,1,xx47,경보마다 퍼지 80%,1
+1,냉각 흔들림,distance,other_level,경보마다 퍼지 80%,2,1,xx47,경보마다 퍼지 80%,1
+1,냉각 흔들림,direction,other_level,경보마다 퍼지 80%,2,1,xx47,경보마다 퍼지 80%,1
+1,냉각 흔들림,distance,same_level,경보마다 퍼지 80%,2,2,xx48,경보마다 퍼지 80%,1
+1,냉각 흔들림,direction,same_level,경보마다 퍼지 80%,2,2,xx48,경보마다 퍼지 80%,1
+1,냉각 흔들림,distance,other_level,경보마다 퍼지 80%,2,2,xx48,경보마다 퍼지 80%,1
+1,냉각 흔들림,direction,other_level,경보마다 퍼지 80%,2,2,xx48,경보마다 퍼지 80%,1
