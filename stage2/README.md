@@ -11,26 +11,40 @@
 
 ## 돌리기
 
-이미지는 stage1 의 것을 그대로 쓰고 `stage1/sim.py` 와 이 폴더의 파일을 컨테이너 `/work` 에 복사한다.
+저장소 맨 위 폴더에서 돌린다. 이미지는 stage1 의 것을 그대로 쓰고 `stage1/sim.py` 와 이 폴더의 파일을 컨테이너 `/work` 에 복사한다.
 
 ```
-docker create --name tep-main --cpus 4 -v tep-main:/data process-data-trust:stage1 python -u run.py /data/main
+docker build -t process-data-trust:stage1 stage1
+docker create --name tep-main --cpus 4 -v tep-main:/data process-data-trust:stage1 python -u run.py /data/main/runs
 docker cp stage1/sim.py tep-main:/work/
 docker cp stage2/run.py tep-main:/work/
-docker start tep-main
+docker start -a tep-main
 ```
 
-중간에 끊기면 `docker start tep-main` 으로 남은 것만 이어 돈다. 윈도 폴더를 `-v` 로 연결하면 시작 전에 멈춰서 볼륨을 쓴다.
+중간에 끊기면 `docker start -a tep-main` 으로 남은 것만 이어 돈다. 윈도 폴더를 `-v` 로 연결하면 시작 전에 멈춰서 볼륨을 쓴다.
 
-추가 묶음은 기본 실행이 든 볼륨에서 이어 돌린다. `sim.py`, `run.py`, `more.py`, `summary.py`, `more_summary.py` 를 복사하고 `python -u more.py /data/main /data/more 8` 로 켠다.
-
-뒤 단계는 폴더마다 `runs/` 와 `summary.csv` 가 있어야 한다. 요약을 그 이름으로 만든 뒤 폴더째 꺼낸다.
+추가 묶음은 기본 실행이 끝난 뒤 같은 볼륨에서 돌린다.
 
 ```
-python summary.py /data/main /data/main/summary.csv
-python more_summary.py /data/more /data/more/summary.csv /data/main
-docker cp tep-main:/data/main <본 데이터 폴더>
-docker cp tep-main:/data/more <추가 데이터 폴더>
+docker create --name tep-more --cpus 8 -v tep-main:/data process-data-trust:stage1 python -u more.py /data/main/runs /data/more/runs 8
+docker cp stage1/sim.py tep-more:/work/
+docker cp stage2/run.py tep-more:/work/
+docker cp stage2/more.py tep-more:/work/
+docker start -a tep-more
+```
+
+뒤 단계는 폴더마다 `runs/` 와 `summary.csv` 가 있어야 한다. 요약을 그 이름으로 만든 뒤 폴더째 꺼낸다. 기본 실행만 했으면 `&&` 뒤와 `more` 가 들어간 줄을 뺀다.
+
+```
+docker create --name tep-summary --cpus 4 -v tep-main:/data process-data-trust:stage1 sh -c "python summary.py /data/main/runs /data/main/summary.csv && python more_summary.py /data/more/runs /data/more/summary.csv /data/main/runs"
+docker cp stage1/sim.py tep-summary:/work/
+docker cp stage2/run.py tep-summary:/work/
+docker cp stage2/summary.py tep-summary:/work/
+docker cp stage2/more.py tep-summary:/work/
+docker cp stage2/more_summary.py tep-summary:/work/
+docker start -a tep-summary
+docker cp tep-summary:/data/main <본 데이터 폴더>
+docker cp tep-summary:/data/more <추가 데이터 폴더>
 ```
 
 ## 추가 묶음에서 정해 넣은 것
