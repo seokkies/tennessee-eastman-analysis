@@ -25,6 +25,15 @@ CLASH = {4: 4, 11: 4, 5: 5, 12: 5, 17: 9, 18: 10}  # 외란 번호 → 같은 �
 ALARM_P, ALARM_N = 2708.0, 5
 
 COLS = ["time_h"] + [v.name for v in TEP_SCHEMA.measurements] + [v.name for v in TEP_SCHEMA.manipulated_variables] + ["cw_in_reactor_set", "cw_in_condenser_set"]
+# 뒤에 붙는 9열. 밸브의 실제 위치는 엔진에서 지령과 이름이 같아 _actual 을 붙인다
+EXTRA = ["reactor_cooling_water_inlet_temperature", "reactor_cooling_water_flow", "condenser_cooling_water_inlet_temperature", "condenser_cooling_water_flow"]
+COST = ["operating_cost_measured_per_hour", "operating_cost_internal_per_hour"]
+ACTUAL = ["purge_valve", "reactor_cooling_water_valve", "separator_cooling_water_valve"]
+COLS += EXTRA + COST + [n + "_actual" for n in ACTUAL]
+EXTRA_I, COST_I, ACTUAL_I = ([[v.name for v in group].index(n) for n in names] for group, names in (
+    (TEP_SCHEMA.additional_measurements, EXTRA), (TEP_SCHEMA.process_monitors, COST), (TEP_SCHEMA.states, ACTUAL)))
+METER = {v.name: i for i, v in enumerate(TEP_SCHEMA.measurements)}
+VALVE = {v.name: i for i, v in enumerate(TEP_SCHEMA.manipulated_variables)}
 
 
 def channels(job):
@@ -51,6 +60,8 @@ def cooling_swing(seed, hours):
     x[0] = g.normal(0, 0.5)
     for i, e in enumerate(g.normal(0, 0.5 * np.sqrt(1 - keep**2), n - 1)):
         x[i + 1] = keep * x[i] + e
+    g = np.random.default_rng([seed, 4])  # 위상은 실행 길이와 무관하게, 48시간 실행이 쓰던 값으로 맞춘다
+    g.normal(size=round(48 / DT / EVERY) + 1)
     return x + 1.5 * np.sin(2 * np.pi * (np.arange(n) * h / 24 + g.uniform()))
 
 
@@ -64,6 +75,8 @@ def simulate(job, out):
         return old
     began = time.perf_counter()
     ch = channels(job)
+    meter = {METER[n]: f for n, f in job.get("meter", {}).items()}  # 사고 뒤 계기가 참값의 몇 배로 읽는지
+    stuck = {VALVE[n]: f for n, f in job.get("valve", {}).items()}  # 사고 뒤 밸브가 직전 지령의 몇 배에 굳는지
     swing = cooling_swing(job["seed"], job["hours"]) if job["swing"] else None
     sim, ctrl = TennesseeEastmanProcess(ms_flag=job.get("ms_flag", LEVELS_ON)), RickerMultiLoopController()
     m, _ = sim.reset(mode="mode1", seed=job["seed"])
@@ -81,7 +94,7 @@ def simulate(job, out):
         d_on[n - 1] = level
 
     rows, trip, error, holds = [], None, "", []
-    base_sp, held = ctrl.setpoints, None
+    base_sp, held, last_move, frozen = ctrl.setpoints, None, None, None
     over, hold_until, cw = 0, -1.0, (ch[4], ch[5])
     for k in range(round(job["hours"] / DT)):
         t = k * DT
@@ -90,6 +103,8 @@ def simulate(job, out):
             lib.tep_set_walk(sim.kernel._handle, 4, cw[0])
             lib.tep_set_walk(sim.kernel._handle, 5, cw[1])
         move = next((v for v in job["moves"] if v[0] <= t < v[1]), None)  # [시작, 끝, 종류, 값]
+        if move is not last_move:
+            held, last_move = None, move
         if job["moves"]:
             on = move is not None and move[2] == "production"
             ctrl.setpoints = replace(ctrl.setpoints, production_rate=base_sp.production_rate * (move[3] if on else 1))
@@ -106,15 +121,26 @@ def simulate(job, out):
             if t < hold_until:
                 a = a.copy()
                 a[PURGE] = PURGE_HOLD
+        a = np.clip(a, 0, 100)
+        sent = a  # 기록에는 지령 a 가 남고, 굳은 밸브에는 sent 가 간다
+        if stuck and t >= job["onset"]:
+            frozen = {i: a[i] * f for i, f in stuck.items()} if frozen is None else frozen
+            sent = a.copy()
+            for i, v in frozen.items():
+                sent[i] = v
         try:
-            r = sim.advance(a, control_interval=DT, disturbances=d_on if t >= job["onset"] else always)
+            r = sim.advance(sent, control_interval=DT, disturbances=d_on if t >= job["onset"] else always)
         except RuntimeError as e:
             error = str(e)
             break
         m = r.measurements
+        if meter and t >= job["onset"]:  # 제어기도 기록도 틀린 계기값을 본다
+            m = m.copy()
+            for i, f in meter.items():
+                m[i] *= f
         end = r.shutdown_status["terminated"]
         if k % EVERY == EVERY - 1 or end:
-            rows.append(np.r_[r.time, m, a, cw])
+            rows.append(np.r_[r.time, m, a, cw, r.additional_measurements[EXTRA_I], r.process_monitors[COST_I], r.state[ACTUAL_I]])
             # 2시간까지는 자리잡는 구간이라 경보로 세지 않는다
             over = over + 1 if t >= 2 and t >= hold_until and m[PRESSURE] > ALARM_P else 0
         if end:
