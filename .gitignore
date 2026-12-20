@@ -1,2 +1,22 @@
+# 파이썬
 __pycache__/
 *.pyc
+.venv/
+venv/
+.ipynb_checkpoints/
+
+# 돌리면 생기는 데이터와 모델. 저장소에는 stage1/tables 와 live/model 만 넣는다
+*.parquet
+*.joblib
+*.pkl
+*.log
+*.xlsx
+data/
+out/
+
+# 개인 설정
+.env
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
