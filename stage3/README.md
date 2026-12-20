@@ -5,6 +5,8 @@
 - `table.py` 운전을 학습·검증·시험으로 나누고 30분마다 한 줄인 학습표를 만든다
 - `train.py` 설정과 문턱을 학습·검증으로 정하고(`select`), 시험 운전을 한 번 채점한다(`test`)
 - `check.py` 정답 경계, 뒤 시각의 값이 특징에 섞이지 않는지, 금지 열, 경보 세는 법, 본 데이터와 운전 수가 맞는지 확인한다
+- `export_model.py` 고른 로지스틱을 [live](../live/README.md) 화면이 읽는 `model.json` 으로 내보낸다
+- `check_predict.py` 내보낸 모델로 시험 운전을 다시 예측해 저장된 확률·경보와 같은지 확인한다
 
 ## 돌리기
 
@@ -13,9 +15,11 @@ python table.py <본 데이터 폴더> <학습표 폴더>
 python check.py <본 데이터 폴더> <학습표 폴더>
 python train.py select <학습표 폴더> <결과 폴더>
 python train.py test <학습표 폴더> <결과 폴더>
+python export_model.py <결과 폴더> <학습표 폴더> ../live/model
+python check_predict.py <결과 폴더> <학습표 폴더> <본 데이터 폴더>
 ```
 
-본 데이터 폴더에는 2단계가 만든 `runs/` 와 `summary.csv` 가 있어야 한다. `test` 는 결과 파일이 이미 있으면 멈춘다. `select` 는 4코어에서 8분 걸렸다. 파이썬 3.13, scikit-learn 1.10.0, LightGBM 4.7.0, pandas 3.1.2 로 돌렸다.
+본 데이터 폴더에는 2단계가 만든 `runs/` 와 `summary.csv` 가 있어야 한다. `test` 는 결과 파일이 이미 있으면 멈춘다. `select` 는 4코어에서 8분 걸렸다. `export_model.py` 는 `../live/model` 의 `model.json` 을 덮어쓴다. 파이썬 3.13, scikit-learn 1.10.0, LightGBM 4.7.0, pandas 3.1.2 로 돌렸고 numpy, joblib, pyarrow 도 있어야 한다.
 
 ## 결과
 
