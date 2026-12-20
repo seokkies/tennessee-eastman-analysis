@@ -46,7 +46,7 @@ docker run --rm --cpus=1 -p 127.0.0.1:8030:8030 tep-live
 
 ## 원본 데이터 다시 만들기
 
-운전 기록과 학습표는 용량 때문에 저장소에 없다. 시드가 정해져 있어 다시 돌리면 같은 조건의 기록이 나온다.
+운전 기록과 학습표는 용량 때문에 저장소에 없다. 만들어 둔 것은 [Release data-v1](https://github.com/seokkies/tennessee-eastman-analysis/releases/tag/data-v1)에서 받는다. `bondata.zip`은 본 데이터, `chuga_1.zip`과 `chuga_2.zip`은 추가 데이터, `hakseup.zip`은 학습표다. 추가 데이터는 두 파일을 같은 곳에 풀면 한 폴더로 합쳐진다. 시드가 정해져 있어 다시 돌려도 같은 조건의 기록이 나온다.
 
 | 데이터 | 크기 | 만드는 곳 |
 |---|---|---|
