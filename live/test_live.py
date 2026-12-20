@@ -1,15 +1,23 @@
 """서버를 실제로 띄워 HTTP 로 조작하며 확인한다. 사용법: python test_live.py"""
+import io
 import json
+import re
 import subprocess
 import sys
 import time
 import urllib.error
 import urllib.request
+import zipfile
 from pathlib import Path
+from xml.etree import ElementTree
 
-from server import DEFAULTS, DT, Plant
+import numpy as np
+
+from conditions import COLUMNS, DEFAULTS, PRESETS, REPRESENTATIVE, VARIABLES
+from server import DT, EVERY, Plant
 
 URL = "http://127.0.0.1:8030"
+ACCIDENT = {**DEFAULTS, **REPRESENTATIVE}
 failed = []
 
 
@@ -19,8 +27,8 @@ def check(name, ok, detail=""):
         failed.append(name)
 
 
-def state():
-    with urllib.request.urlopen(URL + "/state", timeout=10) as response:
+def get(path="/state"):
+    with urllib.request.urlopen(URL + path, timeout=10) as response:
         return json.load(response)
 
 
@@ -32,15 +40,18 @@ def get_code(**headers):
         return error.code
 
 
-def post(name, value, **headers):
+def post_bytes(data, **headers):
     """(HTTP 코드, 답)"""
-    request = urllib.request.Request(URL + "/control", json.dumps({"name": name, "value": value}).encode(),
-                                     {"Content-Type": "application/json", **headers})
+    request = urllib.request.Request(URL + "/control", data, {"Content-Type": "application/json", **headers})
     try:
         with urllib.request.urlopen(request, timeout=10) as response:
             return response.status, json.load(response)
     except urllib.error.HTTPError as error:
         return error.code, json.load(error)
+
+
+def post(name, value, **headers):
+    return post_bytes(json.dumps({"name": name, "value": value}).encode(), **headers)
 
 
 def send(name, value):
@@ -52,7 +63,7 @@ def send(name, value):
 def wait(until=lambda s: s["status"] != "running", each=lambda s: None):
     end = time.monotonic() + 300
     while time.monotonic() < end:
-        s = state()
+        s = get()
         each(s)
         if until(s):
             return s
@@ -60,18 +71,66 @@ def wait(until=lambda s: s["status"] != "running", each=lambda s: None):
     raise TimeoutError(f"300초 안에 끝나지 않음: {s}")
 
 
-def replay(last, purge_from):
+def start(combination):
+    send("load", combination)
+    send("restart", True)
+
+
+def replay_plant(last, purge_from=None):
     """서버 없이 같은 조작을 정해진 스텝에 넣어 다시 계산한다."""
-    plant = Plant()
+    plant = Plant(ACCIDENT)
     for k in range(last):
-        accident = k >= round(8 / DT)
-        plant.step(k, {**DEFAULTS, "A_feed_loss": accident, "B_composition": accident,
-                       "purge_valve": 80 if k >= purge_from else None})
-    return plant.view()
+        if k == purge_from:
+            plant.change(k, {**ACCIDENT, "purge_valve": 80})
+        plant.step(k)
+    return plant
+
+
+def replay(last, purge_from=None):
+    return replay_plant(last, purge_from).view()
+
+
+def download():
+    """엑셀 파일을 받아 {시트 이름: 줄 목록}으로 읽는다."""
+    with urllib.request.urlopen(URL + "/download", timeout=120) as response:
+        book = zipfile.ZipFile(io.BytesIO(response.read()))
+    ns = {"x": "http://schemas.openxmlformats.org/spreadsheetml/2006/main"}
+    texts = ["".join(t.text or "" for t in si.iterfind(".//x:t", ns)) for si in ElementTree.fromstring(book.read("xl/sharedStrings.xml"))]
+    sheets = {}
+    for i, sheet in enumerate(ElementTree.fromstring(book.read("xl/workbook.xml")).iterfind(".//x:sheet", ns), 1):
+        rows = sheets[sheet.get("name")] = []
+        for row in ElementTree.fromstring(book.read(f"xl/worksheets/sheet{i}.xml")).iterfind(".//x:row", ns):
+            cells = [(c.get("t"), c.findtext("x:v", None, ns)) for c in row if c.find("x:v", ns) is not None]
+            rows.append([texts[int(v)] if t == "s" else float(v) for t, v in cells])
+    return sheets
+
+
+def download_code():
+    try:
+        with urllib.request.urlopen(URL + "/download", timeout=120) as response:
+            return response.status
+    except urllib.error.HTTPError as error:
+        return error.code
+
+
+def same_rows(sheet, rows):
+    return sheet[0] == COLUMNS and len(sheet) == len(rows) + 1 and np.array_equal(np.array(sheet[1:]), np.round(rows, 5))
+
+
+def same_last(sheet, plant):
+    """마지막 줄의 압력이 /state 의 끝 압력과, 밸브와 생산량이 화면 값과 같은지"""
+    last = dict(zip(COLUMNS, sheet[-1]))
+    return (round(last["반응기 압력 (kPa)"], 1) == (plant["stopped"] or {"pressure": plant["history"][-1]})["pressure"]
+            and abs(last["생산량 (m³/h)"] - plant["values"]["stripper_underflow"]) < 0.01
+            and abs(last["퍼지 밸브 (%)"] - plant["values"]["purge_valve"]) < 0.06)
+
+
+def view(plant):
+    return {key: plant[key] for key in ("stopped", "values", "history", "alarm_at")}
 
 
 def to_accident_12h():
-    send("restart", "accident")
+    start(PRESETS["대표 사고"])
     began = time.perf_counter()
     send("jump", 12)
     s = wait()
@@ -79,27 +138,49 @@ def to_accident_12h():
     return time.perf_counter() - began, s
 
 
+def combination(**changes):
+    return {"values": {}, "cards": [], "later": "production2", **changes}
+
+
 def check_input():
-    for name, value in (("purge_valve", 101), ("purge_valve", -1), ("purge_valve", "80"), ("purge_valve", True),
-                        ("purge_valve", float("nan")), ("production_target", 49), ("production_target", None),
-                        ("speed", 0), ("jump", 49), ("run", 1), ("A_feed_loss", 1), ("restart", []), ("d_feed_valve", 50), ([], 1)):
+    late = {"card": "late", "options": {"hours": 4, "cut": 30}}
+    bad = [("purge_valve", "80"), ("purge_valve", True), ("purge_valve", [80]), ("production", None), ("seed", 1.5), ("unit", 5), ("unit", "1"), ("unit", True),
+           ("overrides", 1), ("production_when", "later"), ("speed", 0), ("speed", float("nan")), ("jump", 49), ("jump", 0), ("run", 1), ("restart", []), ("restart", False),
+           ("reset_all", 1), ("accident_4", 1), ("reactor_cw_rise_x", 1), ([], 1),
+           ("card", "summer"), ("card", {**late, "on": 1}), ("card", {**late, "on": True, "more": 1}), ("card", {"card": "winter", "on": True, "options": {}}),
+           ("card", {"card": ["late"], "on": True, "options": {}}), ("card", {"card": "late", "on": True, "options": {"hours": 4}}),
+           ("card", {"card": "late", "on": True, "options": {"hours": 5, "cut": 30}}), ("card", {"card": "late", "on": True, "options": {"hours": 4, "cut": float("nan")}}),
+           ("card", {"card": "representative", "on": True, "options": {}}),
+           ("load", None), ("load", {"values": {}}), ("load", combination(values=[])), ("load", combination(later="seed")), ("load", combination(values={"nothing": 1})),
+           ("load", combination(values={"seed": 0})), ("load", combination(values={"yac": float("inf")})), ("load", combination(cards=[late])),
+           ("load", combination(cards=[{**late, "filled": ["seed"]}])), ("load", combination(cards=[{**late, "filled": [[]]}])),
+           ("load", combination(cards=[{**late, "filled": []}] * 2))]
+    for name, value in bad:
         code, _ = post(name, value)
         check(f"잘못된 값 거절 {name}={value}", code == 400, f"HTTP {code}")
+    numbers = [v for v in VARIABLES.values() if v["kind"] == "number"]
+    codes = {post(v["name"], x)[0] for v in numbers for x in (v["low"] - v["step"], v["high"] + v["step"], float("nan"), float("inf"), float("-inf"))}
+    check(f"숫자 변수 {len(numbers)}개 모두 범위 밖과 NaN, 무한대 거절", codes == {400}, codes)
+    for data in (b"{", b"[]", b"null", b'{"name": "run"}', b'{"name": "run", "value": true, "x": 1}', b"[" * 15000, b" " * 20001, b"\xff"):
+        code, _ = post_bytes(data)
+        check(f"깨진 본문 거절 {data[:20]}", code == 400, f"HTTP {code}")
     check("JSON 이 아닌 형식 거절", post("run", True, **{"Content-Type": "text/plain"})[0] == 415)
     check("다른 호스트 이름 거절", post("run", True, Host="example.com")[0] == 403 and get_code(Host="example.com") == 403)
-    s = state()
-    check("거절한 값은 상태를 바꾸지 않음", s["controls"] == DEFAULTS and s["step"] == 0)
+    s = get()
+    check("거절한 값은 상태를 바꾸지 않음", s["controls"] == DEFAULTS and s["step"] == 0 and s["status"] == "paused" and s["speed"] == 1800)
+    listed = {v["name"]: v["default"] for v in get("/variables")["variables"]}
+    check("화면에 보내는 변수 목록에 빠진 것이 없음", listed == DEFAULTS == s["controls"], f"{len(listed)}개")
 
 
 def check_speed():
     for speed in (300, 1800, 3600):
-        send("restart", "normal")
+        start(combination())
         send("speed", speed)
         send("run", True)
         time.sleep(1)
-        first, began = state(), time.perf_counter()
+        first, began = get(), time.perf_counter()
         wait(lambda s: time.perf_counter() - began > 6)
-        s, sec = state(), time.perf_counter() - began
+        s, sec = get(), time.perf_counter() - began
         actual = (s["step"] - first["step"]) * DT * 3600 / sec
         check("배속을 따라감", speed * 0.98 < actual < speed * 1.02, f"요청 {speed}배, 실제 {actual:.0f}배")
 
@@ -107,61 +188,120 @@ def check_speed():
 def check_live_change():
     sec, s = to_accident_12h()
     print(f"참고 12시간까지 {sec:.1f}초 (두 운전, 약 {12 * 3600 / sec:.0f}배속)", flush=True)
-    check("손대지 않으면 12시간에 두 운전이 완전히 같음", s["mine"] == s["untouched"])
+    check("손댄 것이 없으면 1호기·기준 환경과 견줌", s["reference"]["kind"] == "base" and view(s["mine"]) == view(s["reference"]))
     send("speed", 1800)
     send("run", True)
     time.sleep(1)
-    before = state()
+    before = get()
     began = time.perf_counter()
     at = send("purge_valve", 80)
-    s = state()
+    s = get()
     while s["step"] <= at and time.perf_counter() - began < 30:
-        s = state()
+        s = get()
     delay = time.perf_counter() - began
     check("바꾼 값이 0.5초 안의 스텝에 들어감", at - before["step"] < 500, f"{at - before['step']}스텝 뒤")
     check("도는 중에 바꾼 값이 화면 값에 나타남",
           before["status"] == "running" and before["mine"]["values"]["purge_valve"] == 100
-          and s["mine"]["values"]["purge_valve"] == 80 and s["untouched"]["values"]["purge_valve"] == 100, f"{delay * 1000:.0f}ms 뒤")
+          and s["mine"]["values"]["purge_valve"] == 80 and s["reference"]["values"]["purge_valve"] == 100, f"{delay * 1000:.0f}ms 뒤")
+    check("손대면 손대지 않은 운전과 견줌", s["reference"]["kind"] == "hands_off")
+    step = send("seed", 2)
+    s = get()
+    check("도는 중에 바꾼 시드는 다음 운전으로 미룸", step is None and s["pending"] and s["seed"] == 1 and s["controls"]["seed"] == 2)
+    send("seed", 1)
     time.sleep(1)
     send("run", False)
-    s = state()
-    check("답으로 받은 스텝부터 적용한 재계산과 완전히 같음", s["mine"] == replay(s["step"], at), f"{at}번째 스텝에 적용, {s['step']}까지")
-    check("한 스텝 늦게 적용한 재계산과는 다름", s["mine"] != replay(s["step"], at + 1))
-    check("손대지 않은 쪽은 조작에 영향 없음", s["untouched"] == replay(s["step"], s["step"]))
+    s = get()
+    check("답으로 받은 스텝부터 적용한 재계산과 완전히 같음", view(s["mine"]) == replay(s["step"], at), f"{at}번째 스텝에 적용, {s['step']}까지")
+    check("한 스텝 늦게 적용한 재계산과는 다름", view(s["mine"]) != replay(s["step"], at + 1))
+    check("손대지 않은 쪽은 조작에 영향 없음", view(s["reference"]) == replay(s["step"]))
+
+
+def check_download():
+    start(PRESETS["대표 사고"])
+    check("시작 전에는 받을 기록이 없음", get()["recorded"] == 0 and download_code() == 409)
+    send("jump", 12)
+    s = wait()
+    book = download()
+    names = ["읽는 법", "그래프", "내 운전", "1호기·기준 환경이라면", "바꾼 기록"]
+    check("시트 이름과 순서", list(book) == names, list(book))
+    check("12시간이면 1,200줄에 시각, 센서 41, 밸브 12, 냉각수 입구 온도 2", s["recorded"] == 1200 and len(COLUMNS) == 56
+          and all(len(book[n]) == 1201 and {len(row) for row in book[n]} == {56} for n in names[2:4]))
+    check("마지막 줄이 화면 값과 같음", same_last(book["내 운전"], s["mine"]) and same_last(book["1호기·기준 환경이라면"], s["reference"]))
+    check("압력이 화면의 압력 그래프와 같음", [round(row[COLUMNS.index("반응기 압력 (kPa)")], 1) for row in book["내 운전"][10::10]] == s["mine"]["history"][1:])
+    check("바꾼 것이 없으면 없다고 적음", len(book["바꾼 기록"]) == 2 and "바꾼 값이 없다" in book["바꾼 기록"][1][0], book["바꾼 기록"])
+
+    send("speed", 3600)
+    send("run", True)
+    at = send("purge_valve", 80)
+    time.sleep(1)
+    before, began = get(), time.perf_counter()
+    book = download()
+    sec, after = time.perf_counter() - began, get()
+    mine, other = book["내 운전"], book["손대지 않았다면"]
+    check("도는 중에 받아도 두 운전의 시각이 같고 빠진 줄이 없음", before["status"] == after["status"] == "running"
+          and [row[0] for row in mine[1:]] == [row[0] for row in other[1:]] == [round((i + 1) * DT * EVERY, 5) for i in range(len(mine) - 1)]
+          and before["step"] // EVERY <= len(mine) - 1 <= after["step"] // EVERY, f"{len(mine) - 1}줄, {sec:.1f}초 걸림")
+    speed = (after["step"] - before["step"]) * DT * 3600 / sec
+    print(f"참고 받는 동안 요청 3600배, 실제 {speed:.0f}배", flush=True)
+    wait(lambda s: s["mine"]["stopped"])
+    s = wait()
+    book = download()
+    mine, other = replay_plant(s["step"], at), replay_plant(s["step"])
+    check("갈라진 두 운전의 기록이 각각 따로 다시 계산한 것과 같음", same_rows(book["내 운전"], mine.rows) and same_rows(book["손대지 않았다면"], other.rows)
+          and not same_rows(book["내 운전"], other.rows), f"{len(mine.rows)}줄과 {len(other.rows)}줄")
+    check("정지한 운전은 정지 시각에서 끝남", all(abs(book[n][-1][0] - s[key]["stopped"]["hours"]) < 1e-4 and same_last(book[n], s[key])
+          for n, key in (("내 운전", "mine"), ("손대지 않았다면", "reference"))), f"{book['내 운전'][-1][0]}, {book['손대지 않았다면'][-1][0]}")
+    check("바꾼 기록", book["바꾼 기록"][1:] == [[round(at * DT, 4), "퍼지 밸브", "80%"]], book["바꾼 기록"])
+    guide = " ".join(str(x) for row in book["읽는 법"] for x in row)
+    check("읽는 법에 두 운전의 결과가 있음", s["result"]["text"] in guide and re.search(r"19\.8\d", guide), s["result"]["text"])
+
+    send("restart", True)
+    check("처음부터 다시 하면 기록이 빔", get()["recorded"] == 0 and download_code() == 409)
+    send("jump", 0.5)
+    wait()
+    book = download()
+    check("다시 시작한 기록에 앞 운전이 섞이지 않음", len(book["내 운전"]) == 51 and "바꾼 값이 없다" in str(book["바꾼 기록"][1][0]))
 
 
 def stopped_at(plant, hours):
-    return plant["stopped"] and plant["stopped"]["kind"] == "shutdown" and round(plant["stopped"]["hours"], 2) == hours
+    return bool(plant["stopped"]) and plant["stopped"]["kind"] == "shutdown" and round(plant["stopped"]["hours"], 2) == hours
 
 
 def check_stops():
     differ = []
     to_accident_12h()
     send("jump", 48)
-    s = wait(each=lambda s: differ.append(s["step"]) if s["mine"] != s["untouched"] else None)
-    check("손대지 않음: 19.86시간 정지", stopped_at(s["mine"], 19.86), s["mine"]["stopped"])
-    check("손대지 않으면 정지까지 두 운전이 완전히 같음", not differ and s["mine"] == s["untouched"])
-    check("정지 뒤 조작 거절", post("purge_valve", 80)[0] == 409 and post("run", True)[0] == 409)
+    s = wait(each=lambda s: differ.append(s["step"]) if view(s["mine"]) != view(s["reference"]) else None)
+    check("그대로 둠: 19.87시간 정지", stopped_at(s["mine"], 19.87) and s["result"]["kind"] == "shutdown" and s["tried"], s["result"])
+    check("그대로 두면 정지까지 두 운전이 완전히 같음", not differ and view(s["mine"]) == view(s["reference"]))
+    check("끝난 운전은 다시 돌리지 않음", post("run", True)[0] == 409 and post("jump", 48)[0] == 409)
+    step = send("purge_valve", 80)
+    after = get()
+    check("끝난 뒤 바꾼 값은 다음 운전으로 미룸", step is None and after["pending"] and view(after["mine"]) == view(s["mine"]))
 
     to_accident_12h()
     send("purge_valve", 80)
     send("speed", 3600)
     send("run", True)
     s = wait(lambda s: s["mine"]["stopped"])
-    check("퍼지 80%: 16.34시간 정지 (1초에 1시간)", stopped_at(s["mine"], 16.34), s["mine"]["stopped"])
-    check("내 운전만 정지해도 조작 거절", post("purge_valve", 50)[0] == 409)
-    s = wait()
-    check("내 운전이 정지해도 다른 쪽은 19.86시간까지 감", stopped_at(s["untouched"], 19.86))
+    check("12시간에 퍼지 80%: 16.36시간 정지 (1초에 1시간)", stopped_at(s["mine"], 16.36), s["result"])
+    check("내 운전이 정지한 뒤 바꾼 값도 다음 운전으로 미룸", send("purge_valve", 50) is None and get()["pending"])
+    live = wait()
+    check("내 운전이 정지해도 견줄 쪽은 19.87시간까지 감", stopped_at(live["reference"], 19.87))
 
-    to_accident_12h()
-    send("production_target", 70)
+    start(combination(values={**REPRESENTATIVE, "purge_valve": 80, "purge_hours": 12}))
     send("jump", 48)
     s = wait()
-    check("생산량 30% 감산: 48시간까지 정지 없음", s["hours"] == 48 and s["mine"]["stopped"] is None,
-          f"압력 {s['mine']['values']['reactor_pressure']:.0f}, 제품 {s['mine']['values']['stripper_underflow']:.1f}")
-    check("감산해도 손대지 않은 쪽은 19.86시간 정지", stopped_at(s["untouched"], 19.86))
-    check("48시간에 끝난 뒤 조작 거절", post("purge_valve", 80)[0] == 409 and post("A_feed_loss", False)[0] == 409
-          and state()["controls"] == s["controls"])
+    check("12시간을 미리 넣은 것과 그때 바꾼 것이 완전히 같음", view(s["mine"]) == view(live["mine"]) and view(s["reference"]) == view(live["reference"]) and s["tried"])
+
+    to_accident_12h()
+    send("production", 70)
+    check("도중에 바꾼 운전은 안 돌려 본 것으로 표시", get()["tried"] is False)
+    send("jump", 48)
+    s = wait()
+    check("12시간에 생산량 70%: 48시간까지 정지 없음", s["hours"] == 48 and s["mine"]["stopped"] is None and s["result"] == {"kind": "ok", "text": "48시간까지 정지 없음"},
+          f"압력 최대 {max(s['mine']['history']):.0f}, 제품 {s['mine']['values']['stripper_underflow']:.1f}")
+    check("감산해도 손대지 않은 쪽은 19.87시간 정지", stopped_at(s["reference"], 19.87))
 
 
 def main():
@@ -172,6 +312,7 @@ def main():
         check_speed()
         check_live_change()
         check_stops()
+        check_download()
     finally:
         server.kill()
     print("모두 통과" if not failed else f"실패 {len(failed)}건: {failed}")

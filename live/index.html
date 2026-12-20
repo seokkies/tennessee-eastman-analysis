@@ -1,136 +1,735 @@
 <!doctype html>
 <html lang="ko">
+<head>
 <meta charset="utf-8">
-<title>공정 직접 조작</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>테네시 공정 정지 예측</title>
+<link rel="icon" href="data:,">
 <style>
-  body { font: 16px sans-serif; margin: 24px; }
-  td, th { padding: 4px 16px 4px 0; text-align: right; }
-  th:first-child { text-align: left; }
-  input[type=number] { width: 5em; }
-  p, fieldset { margin: 12px 0; }
+  :root { --paper: #faf7ef; --ink: #222; --sub: #888; --red: #b3261e; --row: 27px; }
+  * { box-sizing: border-box; }
+  body { display: flex; flex-direction: column; min-height: 100vh; margin: 0; padding: 8px 14px 0; background: var(--paper); color: var(--ink); font: 13px/1.35 "Malgun Gothic", sans-serif; font-variant-numeric: tabular-nums; }
+  h1 { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+  h2 { margin: 0; font-size: 14px; }
+  h3 { margin: 0; height: var(--row); padding-top: calc(var(--row) - 23px); font-size: 13px; border-bottom: 1px solid var(--ink); }
+  button, select, input { font: inherit; color: inherit; background: var(--paper); border: 1px solid var(--ink); border-radius: 0; height: 23px; padding: 0 5px; }
+  button { cursor: pointer; padding: 0 12px; }
+  button:disabled, input:disabled { color: var(--sub); border-color: var(--sub); cursor: default; }
+  input[type=number] { width: 66px; text-align: right; }
+  input[type=range] { padding: 0; border: 0; accent-color: var(--ink); min-width: 60px; }
+  :focus-visible { outline: 2px solid var(--ink); outline-offset: 2px; }
+  .bar { display: flex; align-items: center; gap: 12px; min-height: 26px; }
+  .push { margin-left: auto; }
+  .sub { color: var(--sub); }
+  .red { color: var(--red); }
+
+  #stages { display: grid; grid-template-columns: repeat(4, 1fr); gap: 8px; margin-bottom: 8px; }
+  #stages a { padding: 3px 8px; border: 1px solid var(--ink); color: inherit; font-weight: bold; text-align: center; text-decoration: none; }
+  #stages a[aria-current] { background: var(--ink); color: var(--paper); }
+  body[data-stage="1"] [data-on]:not([data-on~="1"]), body[data-stage="2"] [data-on]:not([data-on~="2"]),
+  body[data-stage="3"] [data-on]:not([data-on~="3"]), body[data-stage="4"] [data-on]:not([data-on~="4"]) { display: none !important; }
+
+  table { width: 100%; border-collapse: collapse; }
+  th, td { padding: 2px 8px 2px 0; border-bottom: 1px solid #8884; text-align: left; vertical-align: top; }
+  th { border-color: var(--ink); white-space: nowrap; }
+  td.number, th.number { text-align: right; white-space: nowrap; }
+  .meter { height: 4px; background: #8884; }
+  .meter i { display: block; height: 100%; background: var(--ink); }
+  #data { flex: 1 0 auto; height: 0; min-height: 200px; overflow: auto; margin: 4px 0 8px; border: 1px solid var(--ink); }
+  #data table { border-collapse: separate; border-spacing: 0; }
+  #data th { position: sticky; top: 0; background: var(--paper); }
+  #data :is(th, td) { padding: 2px 12px; }
+  #model { columns: 3 400px; column-gap: 24px; padding-bottom: 8px; }
+  #model section { break-inside: avoid; margin-bottom: 12px; }
+  #model h2, #trials-title { padding-bottom: 2px; border-bottom: 1px solid var(--ink); }
+  #model p, #model ul, .lines p { margin: 4px 0; }
+  #model ul { padding-left: 18px; }
+  #split { display: flex; gap: 2px; }
+  #split div { min-width: 0; padding: 2px 6px; background: var(--ink); color: var(--paper); white-space: nowrap; }
+  #split div:nth-child(2) { background: #666; }
+  #split div:nth-child(3) { background: none; color: inherit; outline: 1px solid var(--ink); outline-offset: -1px; }
+  #starts { flex-wrap: wrap; }
+  #trials { max-height: 180px; overflow: auto; }
+
+  #cards { display: grid; grid-template-columns: repeat(auto-fit, minmax(255px, 1fr)); gap: 8px; margin: 4px 0 8px; }
+  .card { border: 1px solid var(--ink); padding: 4px 8px 6px; }
+  .card > button { width: 100%; border: 0; background: none; text-align: left; padding: 0; font-weight: bold; font-size: 14px; }
+  .card .options { display: flex; flex-wrap: wrap; gap: 4px 10px; }
+  .card label { display: flex; align-items: center; gap: 4px; }
+  .card input { width: 54px; }
+  .card.on { background: var(--ink); color: var(--paper); }
+  .card.on :focus-visible { outline-color: var(--paper); }
+  .card.on input, .card.on select { color: var(--ink); }
+
+  #variables { display: grid; grid-template-columns: 1fr 1.12fr 1fr; gap: 0 20px; }
+  #variables:not(.all) > div { display: contents; }
+  #variables:not(.all) :is(.group, .block):not(:has(.changed, :focus)) { display: none; }
+  #none { margin: 4px 0; }
+  .row { display: flex; align-items: center; gap: 6px; height: var(--row); border-bottom: 1px solid #8884; white-space: nowrap; }
+  .row .name { flex: 1; min-width: 0; overflow: hidden; text-overflow: ellipsis; }
+  .row .name::before { content: "●"; visibility: hidden; margin-right: 4px; font-size: 10px; }
+  .row.changed .name { font-weight: bold; }
+  .row.changed .name::before { visibility: visible; }
+  .row.timing .name { padding-left: 14px; }
+  .row .unit { width: 36px; }
+  .row .level { width: 30px; text-align: right; }
+  .row.accident .unit { width: 10px; }
+  .row.accident input[type=range] { width: 96px; }
+  .row.accident input[type=number] { width: 58px; }
+
+  #right { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr) 300px; gap: 12px; margin-bottom: 8px; }
+  #right > div { display: flex; flex-direction: column; }
+  #right svg { display: block; width: 100%; border: 1px solid var(--ink); }
+  #right svg[hidden] { display: none; }
+  #right > div { position: relative; }
+  #views { position: absolute; top: -2px; right: 0; display: flex; align-items: center; gap: 4px; }
+  #views button { height: 19px; line-height: 1; }
+  #views [aria-pressed=true] { background: var(--ink); color: var(--paper); }
+  #scene { position: relative; width: 100%; aspect-ratio: 620 / 292; overflow: hidden; border: 1px solid var(--ink); }
+  #scene canvas { position: absolute; inset: 0; }
+  #scene p { margin: 0; padding: 2px 6px; background: #faf7efd9; width: fit-content; }
+  .labels { position: absolute; inset: 0; pointer-events: none; }
+  .labels .note { position: absolute; bottom: 0; font-size: 11px; }
+  .tag3d { position: absolute; top: 0; left: 0; padding: 1px 5px; background: var(--paper); border: 1px solid var(--ink); font-size: 12px; line-height: 1.25; text-align: center; white-space: nowrap; }
+  .tag3d b, .tag3d span { display: block; }
+  svg text { font: 12px "Malgun Gothic", sans-serif; fill: var(--ink); }
+  #now, #reasons { border: 1px solid var(--ink); padding: 6px 10px; overflow: auto; flex: 1 0 auto; height: 0; min-height: 60px; }
+  #now p, #reasons p { margin: 0 0 3px; }
+  footer { position: sticky; bottom: 0; display: flex; flex-wrap: wrap; align-items: center; gap: 6px 10px; margin-top: auto; padding: 8px 0; background: var(--paper); border-top: 1px solid var(--ink); }
+  footer button, footer select, footer input { height: 28px; }
+  #result { font-weight: bold; }
+  #message:not(:empty) { border-left: 3px solid var(--ink); padding-left: 8px; }
+  @media (max-width: 1500px) {
+    #variables { grid-template-columns: repeat(auto-fit, minmax(min(100%, 390px), 1fr)); }
+    #right { grid-template-columns: repeat(auto-fit, minmax(min(100%, 520px), 1fr)); }
+    #right > .side { grid-column: 1 / -1; }
+    #now, #reasons { height: auto; }
+  }
 </style>
-
-<p>
-  <b id="hours">-</b>시간째, <span id="status">연결 중</span>, 실제 <span id="actual">-</span>배속
-</p>
-<p>
-  <button data-name="run" data-value="true">시작</button>
-  <button data-name="run" data-value="false">멈춤</button>
-  <label>배속
-    <select id="speed">
-      <option value="300">1초에 5분</option>
-      <option value="1800" selected>1초에 30분</option>
-      <option value="3600">1초에 1시간</option>
-    </select>
-  </label>
-  <button data-name="jump" data-value="12">12시간까지 빨리</button>
-  <button data-name="restart" data-value='"normal"'>처음부터 (정상 운전)</button>
-  <button data-name="restart" data-value='"accident"'>처음부터 (8시간에 A 원료 끊김, B 조성 변함)</button>
-</p>
-
-<table>
-  <thead><tr><th scope="col">값</th><th scope="col">내 운전</th><th scope="col">손대지 않았다면</th></tr></thead>
-  <tbody id="values"></tbody>
-</table>
-
-<fieldset id="controls">
-  <legend>조작</legend>
-  <div id="inputs"></div>
-  <p id="accidents">사고</p>
-</fieldset>
-<p id="message" role="status"></p>
-
+</head>
+<body data-stage="1">
+<h1>테네시 공정 정지 예측</h1>
+<nav id="stages" aria-label="단계"><a href="#1">① 조건 고르기</a><a href="#2">② 공장과 데이터</a><a href="#3">③ 모델과 이유</a><a href="#4">④ 다음 운전 예측</a></nav>
+<section id="right" data-on="1 2 4" aria-label="공장과 결과">
+  <div><h2>공장</h2><svg id="plant" viewBox="0 0 620 292" role="img" aria-label="공장 그림"></svg>
+    <div id="scene" role="group" aria-label="공장 3D" hidden></div>
+    <div id="views"><span id="why" class="red" role="status"></span><button id="flat" aria-pressed="true">그림</button><button id="solid" aria-pressed="false">3D</button></div></div>
+  <div data-on="1 2"><h2>반응기 압력</h2><svg id="chart" viewBox="0 0 620 240" role="img" aria-label="반응기 압력 그래프"></svg></div>
+  <div data-on="4"><h2 id="forecast-title">모델이 본 정지 확률</h2><svg id="forecast" viewBox="0 0 620 240" role="img" aria-labelledby="forecast-title"></svg>
+    <span id="hover" class="sub">아래 붉은 띠는 모델 경보가 켜진 때입니다. 그래프에 마우스를 올리면 그 시각의 확률이 나옵니다.</span></div>
+  <div class="side" data-on="1 2"><h2>지금 걸린 조건</h2><div id="now" tabindex="0" aria-label="지금 걸린 조건"></div></div>
+  <div class="side" data-on="4"><h2>지금 예측과 까닭</h2><div id="reasons" tabindex="0" aria-label="지금 예측과 까닭"></div></div>
+</section>
+<div class="bar" data-on="2"><h2>쌓인 데이터</h2><span id="counted"></span></div>
+<div id="data" data-on="2" tabindex="0" role="region" aria-label="쌓인 데이터"><table><thead><tr></tr></thead><tbody></tbody></table></div>
+<section id="model" data-on="3" aria-label="모델과 이유"></section>
+<section data-on="4" aria-label="시도와 결과">
+  <div id="starts" class="bar"><h2>바로 돌려 보기</h2></div>
+  <div id="scope" class="lines"></div>
+  <h2 id="trials-title">시도 기록</h2>
+  <div id="trials" tabindex="0" role="region" aria-label="시도 기록"></div>
+  <div id="rules" class="lines sub"></div>
+</section>
+<div class="bar" data-on="1"><h2>상황 카드 (여러 장을 함께 켤 수 있다)</h2>
+  <span id="added" hidden>켠 사고가 없어 대표 사고(A 원료 상실 + B 조성 변화)를 함께 켰습니다. <button id="representative">대표 사고 끄기</button></span></div>
+<section id="cards" data-on="1" aria-label="상황 카드"></section>
+<section data-on="1" aria-labelledby="variables-title">
+  <div class="bar"><h2 id="variables-title">바꾼 값</h2><button id="expand" aria-expanded="false" aria-controls="variables">모든 변수 펼치기</button><span id="pending" class="red"></span>
+    <span class="push">● 바뀐 값 <b id="changed">0</b>개</span><button id="reset">모두 기준으로</button></div>
+  <p id="none" class="sub">바꾼 값이 없습니다. 상황 카드를 켜거나 모든 변수를 펼쳐 바꾸면 여기에 나옵니다.</p>
+  <div id="variables"></div>
+</section>
+<footer>
+  <button id="start">시작</button><button id="pause">멈춤</button><button id="restart">처음부터</button>
+  <label>배속 <select id="speed"><option value="300">1초에 5분<option value="1800">1초에 30분<option value="3600">1초에 1시간<option value="36000">가장 빠르게</select></label>
+  <label>조합 이름 <input id="save-name" maxlength="30" size="14"></label><button id="save">조합 저장</button>
+  <label>저장한 조합 <select id="saved"></select></label><button id="load">조합 불러오기</button>
+  <button id="download" disabled>데이터 받기</button>
+  <span id="clock"></span><span id="result" aria-live="polite"></span><span id="message" role="status"></span>
+</footer>
 <script>
-const ROWS = [
-  ["reactor_pressure", "반응기 압력 (kPa)", 1],
-  ["reactor_temperature", "반응기 온도 (°C)", 2],
-  ["stripper_underflow", "제품 유량 (m³/h)", 2],
-  ["purge_valve", "퍼지 밸브 (%)", 1],
-  ["reactor_cooling_water_valve", "반응기 냉각수 밸브 (%)", 1],
-  ["separator_cooling_water_valve", "응축기 냉각수 밸브 (%)", 1],
-];
-const INPUTS = [
-  ["production_target", "생산량 목표 (정상의 %)", 50],
-  ["purge_valve", "퍼지 밸브 (%)", 0],
-  ["reactor_cooling_water_valve", "반응기 냉각수 밸브 (%)", 0],
-  ["separator_cooling_water_valve", "응축기 냉각수 밸브 (%)", 0],
-];
-const ACCIDENTS = [
-  ["A_feed_loss", "A 원료 끊김"],
-  ["B_composition", "B 조성 변함"],
-  ["reactor_cooling_water_temperature", "반응기 냉각수 온도 변함"],
-];
-const STATUS = { running: "도는 중", paused: "멈춤", ended: "끝남" };
 const $ = id => document.getElementById(id);
+const STORE = "tep-conditions";
+const COLUMNS = [["environment", "people", "controller"], ["accident"], ["valve", "target"]];
+const TITLES = {environment: "설비와 환경", people: "사람", controller: "제어기", accident: "사고 (세기 0~1, 켜는 시각)", valve: "밸브 12개 (자동 / 손으로)", target: "제어 목표"};
+const START_FOR = 12;  // "얼마 동안"을 처음 고를 때 넣는 시간
+let catalog, variables, model, stage = 1, hoverAt = null, current = null, asked = 0, sending = 0, downloading = false;
+const editing = new Set(), painters = [], cardViews = [], HOVER = $("hover").textContent;
 
-$("values").innerHTML = ROWS.map(([name, label]) =>
-  `<tr><th scope="row">${label}</th><td id="mine-${name}">-</td><td id="untouched-${name}">-</td></tr>`).join("")
-  + `<tr><th scope="row">정지</th><td id="mine-stopped">-</td><td id="untouched-stopped">-</td></tr>`;
-$("inputs").innerHTML = INPUTS.map(([name, label, min]) =>
-  `<p><label>${label} <input type="number" id="in-${name}" min="${min}" max="100" value="100"></label>
-   <button data-input="${name}">적용</button>
-   ${name === "production_target" ? "" : `<button data-name="${name}" data-value="null" aria-label="${label} 자동으로">자동</button>`}
-   지금: <span id="now-${name}">-</span></p>`).join("");
-$("accidents").innerHTML += ACCIDENTS.map(([name, label]) =>
-  ` <label><input type="checkbox" id="now-${name}"> ${label}</label>`).join("");
+function el(tag, props = {}, ...children) {
+  const node = document.createElement(tag);
+  for (const [key, value] of Object.entries(props)) key.includes("-") || key === "for" ? node.setAttribute(key, value) : node[key] = value;
+  node.append(...children);
+  return node;
+}
+const digits = v => (String(v.step).split(".")[1] || "").length;
+const say = (text, warn = false) => { $("message").textContent = text; $("message").className = warn ? "red" : ""; };
+
+// 서버와 주고받기
+
+async function refresh() {
+  const mine = ++asked;
+  let state;
+  try {
+    const response = await fetch("/state");
+    if (!response.ok) throw new Error(response.status);
+    state = await response.json();
+  } catch {
+    if (mine === asked) { $("clock").textContent = "연결 끊김"; $("clock").className = "red"; }
+    return;
+  }
+  if (mine !== asked || sending) return;  // 그사이 값을 바꿨으면 낡은 답이다
+  paint(current = state);
+}
+
+const waiting = () => !current && (say("서버 상태를 아직 받지 못했습니다.", true), true);
 
 async function send(name, value) {
+  if (waiting()) return null;
+  sending++;
+  asked++;
+  let answer = null;
   try {
-    const response = await fetch("/control", {
-      method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ name, value }),
-    });
+    const response = await fetch("/control", {method: "POST", headers: {"Content-Type": "application/json"}, body: JSON.stringify({name, value})});
     const body = await response.json();
-    $("message").textContent = response.ok ? `${body.step}번째 스텝부터 적용` : body.error;
+    if (response.ok) { answer = body; say(""); } else say(body.error, true);
   } catch {
-    $("message").textContent = "서버에 닿지 않아 적용하지 못했습니다.";
+    say("서버와 연결이 끊겨 바꾸지 못했습니다.", true);
+  }
+  sending--;
+  await refresh();
+  return answer;
+}
+
+// 입력칸. 고치는 동안에는 서버 값으로 덮어쓰지 않는다
+
+function watch(input, commit) {
+  input.addEventListener("input", () => editing.add(input));
+  input.addEventListener("change", () => { editing.delete(input); commit(); });
+  input.addEventListener("blur", () => editing.delete(input));
+  return input;
+}
+const put = (input, value) => { if (!editing.has(input) && input.value !== String(value)) input.value = value; };
+
+function numberInput(v, label, commit) {
+  const input = el("input", {type: "number", min: v.low, max: v.high, step: v.step, title: `${v.low}~${v.high}${v.unit}`, "aria-label": label});
+  return watch(input, () => {
+    if (Number.isFinite(input.valueAsNumber)) return commit(input.valueAsNumber);
+    say(`${label}: 숫자를 넣으세요.`, true);
+    refresh();
+  });
+}
+
+function choiceInput(v, label, commit) {
+  const input = el("select", {"aria-label": label}, ...v.options.map(([, text], i) => el("option", {value: i, textContent: text})));
+  input.addEventListener("change", () => commit(v.options[input.value][0]));
+  return input;
+}
+const choiceIndex = (v, value) => v.options.findIndex(([x]) => x === value);
+
+function parentLabel(v) {
+  const parent = v.name.match(/^(production2?|accident_\d+)_/);
+  return parent ? `${variables[parent[1]].label} ${v.label}` : v.name === "purge_hours" ? `퍼지 손대는 때 ${v.label}` : v.label;
+}
+
+function control(v) {
+  const label = v.group === "valve" && v.empty ? `${v.label} 밸브` : v.group === "target" ? `${v.label} 목표` : parentLabel(v);
+  const commit = value => send(v.name, value);
+  if (v.kind === "switch") {
+    const input = choiceInput({options: [[false, "끔"], [true, "켬"]]}, label, commit);
+    return {nodes: [input], paint: c => put(input, Number(c[v.name]))};
+  }
+  if (v.kind === "choice") {
+    const input = choiceInput(v, label, commit);
+    return {nodes: [input], paint: c => put(input, choiceIndex(v, c[v.name]))};
+  }
+  const input = numberInput(v, label, commit), unit = el("span", {className: "unit", textContent: v.unit});
+  if (!("empty" in v)) return {nodes: [input, unit], paint: c => put(input, c[v.name])};
+  const resting = s => v.group === "valve" ? s.mine.values[v.name] : v.base ?? START_FOR;
+  const mode = choiceInput({options: [[false, v.empty], [true, v.group === "valve" ? "손으로" : v.group === "target" ? "직접" : "정함"]]}, `${label} 방식`,
+    manual => waiting() || commit(manual ? Number(resting(current).toFixed(digits(v))) : null));
+  return {nodes: [mode, input, unit], paint: (c, s) => {
+    const value = c[v.name];
+    put(mode, Number(value !== null));
+    input.disabled = value === null;
+    put(input, value ?? (v.name.endsWith("_for") ? "" : resting(s).toFixed(digits(v))));
+  }};
+}
+
+function accidentRow(v) {
+  const at = variables[v.name + "_at"], time = control(at), level = el("output", {className: "level"});
+  const slider = el("input", {type: "range", min: v.low, max: v.high, step: v.step, "aria-label": `${v.label} 세기`});
+  const show = () => level.textContent = Number(slider.value) ? Number(slider.value).toFixed(2) : "끔";
+  watch(slider, () => send(v.name, slider.valueAsNumber)).addEventListener("input", show);
+  slider.dataset.var = v.name;
+  time.nodes[0].dataset.var = at.name;
+  const row = el("div", {className: "row accident"}, el("span", {className: "name", textContent: v.label, title: v.label}), slider, level, ...time.nodes);
+  painters.push((c, s) => {
+    put(slider, c[v.name]);
+    show();
+    level.classList.toggle("red", c[v.name] > 0);
+    time.paint(c, s);
+    row.classList.toggle("changed", c[v.name] !== v.default || c[at.name] !== at.default);
+  });
+  return row;
+}
+
+function plainRow(v) {
+  const {nodes, paint} = control(v), name = el("span", {className: "name", textContent: v.label, title: v.label}), sum = el("span", {className: "sub"});
+  nodes[0].dataset.var = v.name;
+  const row = el("div", {className: "row" + (/_(when|hours|for)$/.test(v.name) ? " timing" : "")}, name, ...(catalog.bases[v.name] ? [sum] : []), ...nodes);
+  painters.push((c, s) => {
+    paint(c, s);
+    row.classList.toggle("changed", c[v.name] !== v.default);
+    if (catalog.bases[v.name]) sum.textContent = `합계 ${Number((catalog.bases[v.name][c.unit] + c[v.name]).toFixed(1))}${v.unit}`;
+    if (v.name.endsWith("_hours")) name.textContent = c[v.name.replace("_hours", "_when")] === "alarm" ? "첫 압력 경보 몇 시간 뒤" : "시작 시각";
+  });
+  return row;
+}
+
+function buildVariables() {
+  for (const groups of COLUMNS) {
+    const column = el("div");
+    for (const group of groups) {
+      const mine = catalog.variables.filter(v => v.group === group && !/^accident_\d+_at$/.test(v.name));
+      const box = el("div", {className: "group"}, el("h3", {textContent: TITLES[group]}));
+      for (const v of mine) {
+        // 언제·얼마 동안은 딸린 값과 한 묶음이라 하나만 바꿔도 함께 보인다
+        if (!/^(production2?_|purge_(when|hours))/.test(v.name)) box.append(el("div", {className: "block"}));
+        box.lastChild.append((group === "accident" ? accidentRow : plainRow)(v));
+      }
+      column.append(box);
+    }
+    $("variables").append(column);
   }
 }
 
-document.addEventListener("click", event => {
-  const { name, value, input } = event.target.dataset;
-  if (name) send(name, JSON.parse(value));
-  if (input) {
-    const text = $("in-" + input).value, number = Number(text);
-    send(input, text === "" || !Number.isFinite(number) ? text : number);  // 무한대는 JSON 에서 null(자동)로 바뀐다
-  }
-});
-$("speed").addEventListener("change", event => send("speed", Number(event.target.value)));
-for (const [name] of ACCIDENTS) $("now-" + name).addEventListener("change", event => send(name, event.target.checked));
+// 상황 카드
 
-const stopText = stopped => !stopped ? "없음"
-  : `${stopped.hours.toFixed(2)}시간에 ${stopped.kind === "error" ? "계산 실패" : "정지"}: ${stopped.message}`;
-
-let last;
-function show(state) {
-  const now = performance.now();
-  if (last && state.step < last.step) {  // 처음부터 다시 시작함
-    last = undefined;
-    $("actual").textContent = "-";
-  }
-  if (!last || now - last.time > 1000) {
-    if (last) $("actual").textContent = Math.round((state.hours - last.hours) * 3.6e6 / (now - last.time));
-    last = { time: now, step: state.step, hours: state.hours };
-  }
-  $("hours").textContent = state.hours.toFixed(2);
-  $("status").textContent = state.jump_to ? `${state.jump_to}시간까지 빨리 도는 중` : STATUS[state.status];
-  $("speed").value = state.speed;
-  for (const who of ["mine", "untouched"]) {
-    for (const [name, , digits] of ROWS) $(`${who}-${name}`).textContent = state[who].values[name].toFixed(digits);
-    $(who + "-stopped").textContent = stopText(state[who].stopped);
-  }
-  for (const [name] of INPUTS) $("now-" + name).textContent = state.controls[name] ?? "자동";
-  for (const [name] of ACCIDENTS) $("now-" + name).checked = state.controls[name];
-  $("controls").disabled = state.status === "ended" || Boolean(state.mine.stopped);
+function buildCard({card, label, options}) {
+  const values = Object.fromEntries(options.map(v => [v.name, v.default]));
+  const button = el("button", {type: "button", "aria-pressed": "false"});
+  const box = el("div", {className: "card"}, button);
+  let on = false;
+  const change = name => value => {
+    values[name] = value;
+    if (on) send("card", {card, on, options: {...values}});
+  };
+  const inputs = options.map(v => [v, (v.kind === "choice" ? choiceInput : numberInput)(v, `${label} ${v.label}`, change(v.name))]);
+  box.append(el("div", {className: "options"}, ...inputs.map(([v, input]) => el("label", {}, v.label, input, v.unit || ""))));
+  button.onclick = () => send("card", {card, on: !on, options: {...values}});
+  cardViews.push(s => {
+    const layer = s.combination.cards.find(x => x.card === card);
+    on = Boolean(layer);
+    if (on) Object.assign(values, layer.options);
+    box.classList.toggle("on", on);
+    button.setAttribute("aria-pressed", on);
+    button.textContent = (on ? "✓ " : "") + label;
+    for (const [v, input] of inputs) put(input, v.kind === "choice" ? choiceIndex(v, values[v.name]) : values[v.name]);
+  });
+  return box;
 }
 
-async function poll() {
+// 공장 그림. 그릇마다 [왼쪽, 위, 너비, 높이], 이름 자리, 값 자리
+
+const VESSELS = {
+  reactor: {label: "반응기", box: [78, 128, 84, 112], text: [172, 178], values: ["reactor_pressure", "reactor_temperature", "reactor_level"]},
+  separator: {label: "분리기", box: [330, 128, 54, 100], text: [394, 168], values: ["separator_pressure", "separator_temperature", "separator_level"]},
+  stripper: {label: "스트리퍼", box: [490, 112, 44, 130], text: [542, 160], values: ["stripper_pressure", "stripper_temperature", "stripper_level"]},
+};
+const BADGES = {reactor: [78, 128], separator: [330, 128], stripper: [490, 112], condenser: [243, 84], compressor: [239, 24], purge: [478, 34], feed: [20, 158]};
+const UNITS = [" kPa", "℃", "%"];
+
+function drawPlant(s) {
+  const line = d => `<path d="${d}" fill="none" stroke="#222" stroke-width="1.5"/>`, arrow = (x, y) => `<path d="M${x} ${y}l-8 -4v8z" fill="#222"/>`;
+  let out = line("M20 175H78") + arrow(78, 175) + `<text x="10" y="196">원료</text>`
+    + line("M120 128V102H243") + line("M279 102H357V128") + line("M357 102V42H275") + line("M239 42H50V152H78") + arrow(78, 152)
+    + line("M357 42H478") + line("M502 42H590") + arrow(590, 42) + line("M357 228V262H470V130H490") + arrow(490, 130)
+    + line("M512 242V270H600") + arrow(600, 270) + `<text x="560" y="262">제품</text>` + line("M430 225H490") + arrow(490, 225) + `<text x="424" y="243">C 원료</text>`
+    + `<circle cx="261" cy="102" r="18" fill="#faf7ef" stroke="#222" stroke-width="1.5"/>` + line("M249 110l8 -16 8 16 8 -16") + `<text x="261" y="136" text-anchor="middle">응축기</text>`
+    + `<circle cx="257" cy="42" r="18" fill="#faf7ef" stroke="#222" stroke-width="1.5"/>` + line("M270 30L242 35V49L270 54") + `<text x="257" y="17" text-anchor="middle">압축기</text>`
+    + `<path d="M478 34v16l24 -16v16z" fill="#faf7ef" stroke="#222" stroke-width="1.5"/><text x="490" y="70" text-anchor="middle">퍼지 ${s.mine.values.purge_valve.toFixed(0)}%</text>`;
+  for (const {label, box: [x, y, w, h], text: [tx, ty], values} of Object.values(VESSELS)) {
+    const [pressure, temperature, level] = values.map(name => s.mine.values[name]), fill = h * Math.min(Math.max(level, 0), 100) / 100;
+    out += `<rect x="${x}" y="${y}" width="${w}" height="${h}" fill="#faf7ef"/><rect x="${x}" y="${y + h - fill}" width="${w}" height="${fill}" fill="#888" fill-opacity=".35"/>`
+      + `<rect x="${x}" y="${y}" width="${w}" height="${h}" rx="3" fill="none" stroke="#222" stroke-width="1.5"/>`
+      + `<text x="${tx}" y="${ty - 18}" style="font-weight:bold">${label}</text>`
+      + [`${Math.round(pressure).toLocaleString()}${UNITS[0]}`, `${temperature.toFixed(1)}${UNITS[1]}`, `액위 ${level.toFixed(0)}${UNITS[2]}`].map((t, i) => `<text x="${tx}" y="${ty + i * 17}">${t}</text>`).join("");
+  }
+  out += line("M120 118V214M104 214H136");
+  const c = s.controls, marks = {};
+  for (const v of catalog.variables) {
+    if (!v.place || c[v.name] === v.default) continue;
+    ((marks[v.place] ??= {})[v.group === "accident" ? "#b3261e" : "#222"] ??= []).push(v.label);
+  }
+  for (const [place, colors] of Object.entries(marks)) Object.entries(colors).forEach(([color, names], i) => {
+    const [x, y] = BADGES[place];
+    out += `<g class="badge" data-place="${place}"><title>${names.join(", ")}</title><circle cx="${x + i * 19}" cy="${y}" r="9" fill="${color}"/><text x="${x + i * 19}" y="${y + 4}" text-anchor="middle" style="fill:#faf7ef">${names.length}</text></g>`;
+  });
+  $("plant").innerHTML = out;
+}
+
+// 압력 그래프
+
+function drawChart(s) {
+  const left = 46, right = 606, top = 12, bottom = 216;
+  const lines = [["reference", s.reference.label, "#888"], ["mine", "내 운전", "#222"]].map(([key, label, color]) => {
+    const {history, stopped, values} = s[key];
+    const points = history.map((p, i) => [i / 10, p]), end = stopped ? [stopped.hours, stopped.pressure] : [s.hours, values.reactor_pressure];
+    if (end[1] !== undefined) points.push(end);
+    return {label: stopped ? `${label} ${stopped.hours.toFixed(2)}h ${stopped.kind === "error" ? "계산 발산" : "정지"}` : label, color, points, stopped};
+  });
+  const all = lines.flatMap(l => l.points.map(p => p[1]));
+  const low = Math.floor(Math.min(2550, ...all) / 100) * 100, high = Math.max(3050, ...all);
+  const X = t => left + t / 48 * (right - left), Y = p => bottom - (p - low) / (high - low) * (bottom - top);
+  let out = `<path d="M${left} ${top}V${bottom}H${right}" fill="none" stroke="#222"/>`;
+  for (let t = 0; t <= 48; t += 12) out += `<text x="${X(t)}" y="232" text-anchor="middle">${t}${t === 48 ? "h" : ""}</text>`;
+  out += `<text x="${left - 5}" y="${bottom + 2}" text-anchor="end">${low.toLocaleString()}</text>`;
+  for (const [p, name, color, dash] of [[catalog.trip_pressure, "정지선", "#b3261e", ""], [catalog.alarm_pressure, "압력 경보선", "#888", "2 3"]])
+    out += `<path d="M${left} ${Y(p)}H${right}" stroke="${color}" stroke-dasharray="${dash}"/><text x="${left - 5}" y="${Y(p) + 4}" text-anchor="end" style="fill:${color}">${p.toLocaleString()}</text>`
+      + `<text x="${left + 5}" y="${Y(p) - 4}" style="fill:${color}">${name} ${p.toLocaleString()} kPa</text>`;
+  for (const l of lines) out += `<polyline points="${l.points.map(([t, p]) => `${X(t).toFixed(1)},${Y(p).toFixed(1)}`).join(" ")}" fill="none" stroke="${l.color}" stroke-width="1.8"${l.color === "#888" ? ' stroke-dasharray="5 4"' : ""}/>`;
+  const tags = lines.map(l => ({...l, x: Math.max(X(l.points.at(-1)[0]), left + 150), y: Y(l.points.at(-1)[1])}));
+  const [a, b] = tags, width = t => t.label.length * 11;
+  // 두 이름표가 겹치면 위아래로 벌리고, 아니면 정지한 쪽을 정지선 위로 올린다
+  if (Math.abs(a.y - b.y) < 16 && Math.abs(a.x - b.x) < Math.max(width(a), width(b))) {
+    const middle = (a.y + b.y) / 2, up = a.y < b.y ? a : b, down = up === a ? b : a;
+    [up.y, down.y] = [middle - 10, middle + 10];
+  } else for (const t of tags) if (t.stopped) t.y -= 10;
+  for (const t of tags) {
+    const flip = t.x + width(t) > right, y = Math.min(Math.max(t.y, top + 8), bottom - 6);
+    out += `<text class="tag" x="${t.x + (flip ? -7 : 7)}" y="${y + 4}" text-anchor="${flip ? "end" : "start"}" style="fill:${t.color};paint-order:stroke;stroke:#faf7ef;stroke-width:4px">${t.label}</text>`;
+  }
+  $("chart").innerHTML = out;
+}
+
+// 쌓이는 데이터
+
+function drawData(s) {
+  $("counted").textContent = `지금 ${s.recorded.toLocaleString()}줄 × ${catalog.record_columns}열 (36초마다 한 줄). 아래는 그 가운데 30분마다 한 줄과 주요 ${catalog.table.length}열입니다.`;
+  const box = $("data"), key = `${s.rows.length} ${s.rows.at(-1)}`;
+  if (box.dataset.key === key) return;
+  box.dataset.key = key;
+  const follow = box.scrollHeight - box.scrollTop - box.clientHeight < 40;
+  box.querySelector("tbody").replaceChildren(...s.rows.map(row => el("tr", {}, ...row.map((v, i) =>
+    el("td", {className: "number", textContent: v.toLocaleString("ko", {minimumFractionDigits: i ? 1 : 2, maximumFractionDigits: i ? 1 : 2})})))));
+  if (follow) box.scrollTop = box.scrollHeight;
+}
+
+// 모델 설명. 이름과 숫자는 모두 모델 폴더에서 온다
+
+const percent = (x, n = 1) => `${(x * 100).toFixed(n)}%`;
+const lead = () => `${model.horizon_h}~${model.horizon_h / 2}시간 전`;
+const paragraphs = list => (list ?? []).map(text => el("p", {textContent: text}));
+const bullets = list => el("ul", {}, ...(list ?? []).map(text => el("li", {textContent: text})));
+const meter = share => el("div", {className: "meter"}, el("i", {style: `width:${Math.min(Math.max(share, 0), 1) * 100}%`}));
+
+function table(heads, rows) {  // 숫자 칸은 {number: 글}
+  const cell = (tag, x) => x?.number !== undefined ? el(tag, {className: "number", textContent: x.number}) : el(tag, {}, ...[x].flat());
+  return el("table", {}, el("thead", {}, el("tr", {}, ...heads.map(x => cell("th", x)))), el("tbody", {}, ...rows.map(r => el("tr", {}, ...r.map(x => cell("td", x))))));
+}
+
+function drawModel() {
+  if (model.error) return $("model").replaceChildren(el("p", {className: "red", textContent: model.error}));
+  const a = model.about, runs = model.training.runs, part = (title, ...nodes) => el("section", {}, el("h2", {textContent: title}), ...nodes);
+  const own = Object.values(model.test_scores)[0], total = runs.train + runs.valid + runs.test;
+  const caught = (n, of) => [`${n}/${of}`, meter(n / of)];
+  $("model").replaceChildren(
+    part("무엇을 맞히나", el("p", {textContent: `${model.target.description}을 ${model.step_h * 60}분마다 냅니다. 첫 예측에는 앞 ${model.history_h}시간 기록이 필요합니다.`}), el("p", {textContent: a.data})),
+    part("데이터를 어떻게 나눴나", el("p", {textContent: `모두 ${total.toLocaleString()}회`}),
+      el("div", {id: "split"}, ...[["학습", runs.train], ["검증", runs.valid], ["시험", runs.test]].map(([name, n]) => el("div", {style: `flex:${n}`, textContent: `${name} ${n}`}))), bullets(a.split)),
+    part("입력을 어떻게 만들었나", el("p", {textContent: `센서와 밸브 ${model.columns}열에서 입력 ${model.inputs}개를 만들었습니다.`}),
+      el("p", {textContent: model.calculations.map(([name, n]) => `${name} ${n}`).join(" · ")}),
+      table(["뺀 것", "이유"], (a.left_out ?? []).map(x => [x.what, x.why]))),
+    part(`견준 모델의 성적: ${a.test.name}`, el("p", {textContent: `시험 ${runs.test}회 가운데 ${own.stops}회가 멈췄습니다.`}),
+      table(["모델", `정지 ${lead()}에 경보`, {number: "헛경보(주)"}, {number: "PR-AUC"}], [{name: a.model, ...own}, ...a.test.others].map(x =>
+        [x.name, [percent(x.alarm_on_8_to_4h_before_stop), meter(x.alarm_on_8_to_4h_before_stop)], {number: `${x.false_alarms_per_week.toFixed(2)}회`}, {number: x.row_pr_auc.toFixed(3)}])),
+      ...paragraphs(a.test.notes)),
+    part(`따로 잰 성적: ${a.screen.name}`, el("p", {className: "red", textContent: a.screen.summary}),
+      table(["사고", `정지 ${lead()}에 경보`], a.screen.strength.map(x => [x.name, caught(x.alarm_before, x.stops)])), el("p", {textContent: a.screen.strength_note}),
+      table(["조건", {number: "정지"}, "모델 경보"], a.screen.cards.map(x => [x.name, {number: `${x.stops}/${x.runs}`},
+        x.stops ? `정지 ${lead()}에 ${x.alarm_before}/${x.stops}` : `안 멈췄고 시간의 ${percent(x.alarm_time, 0)}에 켜짐`])), el("p", {textContent: a.screen.cards_note})),
+    part("왜 이렇게 했나", table(["한 일", "이유", "근거"], a.why.map(x => [x.what, x.why, x.assumed ? "가정" : "기록"])),
+      el("p", {textContent: `호기별 문턱: ${Object.entries(model.thresholds).map(([u, p]) => `${u}호기 ${percent(p)}`).join(", ")}`})),
+    part("못 맞히는 것", bullets(a.limits)));
+}
+
+// 예측. 확률 곡선과 모델 경보, 실제 정지
+
+function drawForecast(s) {
+  const left = 46, right = 606, top = 12, bottom = 216, {points, alarm_at: alarmAt} = s.forecast, {stopped} = s.mine;
+  const X = t => left + t / 48 * (right - left), Y = p => bottom - p * (bottom - top);
+  const write = (x, y, text, anchor, color = "#222") => `<text x="${x}" y="${y}" text-anchor="${anchor}" style="fill:${color};paint-order:stroke;stroke:#faf7ef;stroke-width:4px">${text}</text>`;
+  let out = "", labels = "";
+  const threshold = model.thresholds?.[s.unit], near = hoverAt === null ? null : points.reduce((a, b) => a && Math.abs(a[0] - hoverAt) <= Math.abs(b[0] - hoverAt) ? a : b, null);
+  $("hover").textContent = near ? `${near[0].toFixed(1)}시간: 확률 ${percent(near[1])}, 모델 경보 ${near[2] ? "켜짐" : "꺼짐"}` : HOVER;
+  if (model.error || s.forecast.error || threshold === undefined) return $("forecast").innerHTML = "";
+  if (stopped?.kind === "shutdown" && stopped.hours > model.horizon_h / 2) {
+    const from = X(Math.max(stopped.hours - model.horizon_h, 0)), to = X(stopped.hours - model.horizon_h / 2);
+    out += `<rect x="${from}" y="${top}" width="${to - from}" height="${bottom - top}" fill="#888" fill-opacity=".25"/>`;
+    labels += write(Math.max((from + to) / 2, left + 45), top + 42, `정지 ${lead()}`, "middle");
+  }
+  out += `<path d="M${left} ${top}V${bottom}H${right}" fill="none" stroke="#222"/>`;
+  for (let t = 0; t <= 48; t += 12) out += `<text x="${X(t)}" y="235" text-anchor="middle">${t}${t === 48 ? "h" : ""}</text>`;
+  for (const p of [0, 0.5, 1]) out += `<text x="${left - 5}" y="${Y(p) + 4}" text-anchor="end">${p * 100}%</text>`;
+  out += `<path d="M${left} ${Y(threshold)}H${right}" stroke="#888" stroke-dasharray="2 3"/>`;
+  labels += write(left + 5, Y(threshold) - 5, `경보 문턱 ${percent(threshold)}`, "start", "#666");
+  for (const [t, , on] of points) if (on) out += `<rect x="${X(t)}" y="${bottom + 2}" width="${X(model.step_h) - left}" height="4" fill="#b3261e"/>`;
+  out += `<polyline points="${points.map(([t, p]) => `${X(t).toFixed(1)},${Y(p).toFixed(1)}`).join(" ")}" fill="none" stroke="#222" stroke-width="1.8"/>`;
+  const mark = (t, y, text, color, dash) => {
+    const flip = X(t) + text.length * 9 > right;
+    out += `<path d="M${X(t)} ${top}V${bottom}" stroke="${color}" stroke-width="1.5" stroke-dasharray="${dash}"/>`;
+    labels += write(X(t) + (flip ? -6 : 6), y, text, flip ? "end" : "start", color);
+  };
+  if (alarmAt !== null) mark(alarmAt, top + 26, `첫 모델 경보 ${alarmAt.toFixed(1)}h`, "#222", "5 4");
+  if (stopped) mark(stopped.hours, top + 10, `${stopped.kind === "error" ? "계산 발산" : "실제 정지"} ${stopped.hours.toFixed(2)}h`, "#b3261e", "");
+  if (near) {
+    out += `<path d="M${X(near[0])} ${top}V${bottom}" stroke="#888"/><circle cx="${X(near[0])}" cy="${Y(near[1])}" r="4" fill="#222"/>`;
+  }
+  $("forecast").innerHTML = out + labels;
+}
+$("forecast").onpointermove = event => {
+  const box = $("forecast").getBoundingClientRect();
+  hoverAt = ((event.clientX - box.left) / box.width * 620 - 46) / 560 * 48;
+  if (current) drawForecast(current);
+};
+$("forecast").onpointerleave = () => {
+  hoverAt = null;
+  if (current) drawForecast(current);
+};
+
+function replace(id, key, build) {  // 같은 내용이면 그대로 두어 스크롤과 읽던 자리를 지킨다
+  key = JSON.stringify(key);
+  if ($(id).dataset.key === key) return;
+  $(id).dataset.key = key;
+  $(id).replaceChildren(...build());
+}
+
+function drawPrediction(s) {
+  const {last, error, outside, alarm_at: alarmAt} = s.forecast, wrong = model.error ?? error;
+  drawForecast(s);
+  replace("reasons", [last, wrong, s.unit], () => {
+    if (wrong) return [el("p", {className: "red", textContent: wrong}), el("p", {textContent: "공장 운전과 데이터 받기는 그대로 쓸 수 있습니다."})];
+    if (!last?.ready) return [el("p", {textContent: last?.message || `앞 ${model.history_h}시간 기록이 쌓이면 첫 예측이 나옵니다.`})];
+    const most = Math.max(...last.reasons.map(x => x.push));
+    return [el("p", {}, `${last.time_h.toFixed(1)}시간에 본 ${model.target.name} 확률 `, el("b", {textContent: percent(last.probability)})),
+      el("p", {className: last.alarm ? "red" : "", textContent: `모델 경보 ${last.alarm ? "켜짐" : "꺼짐"} (문턱 ${percent(model.thresholds[s.unit])})`}),
+      el("p", {textContent: "확률을 올린 입력"}), ...last.reasons.map(x => el("p", {className: "reason"}, x.label, meter(x.push / most)))];
+  });
+  replace("scope", [outside, wrong], () => {
+    if (wrong) return [];
+    const [from, to] = model.learned?.accident_start_h ?? [], start = from === undefined ? "" : ` 배운 사고는 ${from}~${to}시간에 시작했고, 시작 시각의 차이는 여기서 따지지 않습니다.`;
+    return outside.length ? [el("p", {}, el("b", {className: "red", textContent: "모델이 배우지 않은 조건"}), ` ${outside.join(" ")}${start}`)]
+      : [el("p", {}, el("b", {textContent: "모델이 배운 조건"}), ` 사고의 종류와 세기가 학습 자료 안에 있습니다.${start}`)];
+  });
+  replace("trials", s.trials, () => s.trials.length ? [table(["", "조건", "배운 조건", "첫 압력 경보", "첫 모델 경보", "실제 정지", "결과"], s.trials.toReversed().map(t => [
+    `${t.number}번째`, t.conditions.join(", ") + (t.changes ? ` (도중에 ${t.changes}번 바꿈)` : ""), t.outside.length ? "밖" : "안",
+    t.pressure_alarm_at === null ? "없음" : `${t.pressure_alarm_at.toFixed(1)}시간`, t.alarm_at === null ? "없음" : `${t.alarm_at.toFixed(1)}시간`,
+    !t.stopped ? "없음" : `${t.stopped.hours.toFixed(2)}시간${t.stopped.kind === "error" ? " (계산 발산)" : ""}`, el("b", {textContent: t.verdict})]))]
+    : [el("p", {className: "sub", textContent: "아직 끝난 운전이 없습니다. 공장이 멈추거나 48시간이 되면 한 줄이 남습니다."})]);
+}
+
+function buildPrediction() {
+  if (model.error) return;
+  const a = model.about, h = model.horizon_h;
+  $("forecast-title").textContent = `모델이 본 ${model.target.name} 확률`;
+  $("starts").append(...(a.starts ?? []).flatMap(x => {
+    const button = el("button", {textContent: x.name});
+    button.onclick = async () => {
+      if (await send("load", {values: x.values, cards: [], later: "production2"}) && await send("restart", true)) send("run", true);
+    };
+    return [button, el("span", {textContent: x.note})];
+  }), el("span", {className: "sub", textContent: "다른 조건은 ①에서 고르고 “처음부터”, “시작”을 누릅니다."}));
+  $("rules").append(...paragraphs([a.alarm,
+    `정지 ${lead()}에 경보가 켜져 있었으면 “미리 맞힘”, ${h / 2}시간 안에만 켜졌으면 “늦게 알림”, 안 켜졌으면 “놓침”입니다. 안 멈춘 운전은 경보가 켜진 적이 있으면 “헛경보”, 없으면 “정지 없음 맞힘”입니다. 그 뒤에 멈췄을지 알 수 없는 끝 ${h}시간의 경보는 세지 않습니다. 감산을 시작한 뒤에도 경보가 켜져 있었으면 “감산 뒤 경보가 남음”으로 따로 적습니다. 앞 기록이 모자라면 “판정 못 함”입니다.`,
+    `${a.retrain ?? ""} 시도 기록은 최근 50번만 보이고 서버를 끄면 사라집니다.`, a.moves].filter(Boolean)));
+}
+
+// 단계. 주소 끝의 #1~#4 로 옮기므로 새로 고쳐도 그 단계에 있고, 운전은 서버에서 계속 돈다
+
+function go() {
+  stage = /^#[1-4]$/.test(location.hash) ? Number(location.hash[1]) : 1;
+  document.body.dataset.stage = stage;
+  for (const link of $("stages").children) link.getAttribute("href") === `#${stage}` ? link.setAttribute("aria-current", "step") : link.removeAttribute("aria-current");
+  scrollTo(0, 0);
+  if (stage === 3) scene?.stop();
+  else if (solid || stage !== 1 && !flat) show3d(true);
+}
+
+// 공장 3D. 파일이 커서 단추를 처음 누를 때 받고, 그림으로 돌아가면 그리기를 멈춘다
+
+let scene = null, opening = null, solid = false, flat = false, ran = null;
+
+async function open3d() {
+  if (!window.Plant3D) await new Promise((done, fail) => document.head.append(
+    el("script", {src: "/plant3d.js", onload: done, onerror: event => { event.target.remove(); fail(); }}))).catch(() => {});
+  if (!window.Plant3D) throw new Error("3D 파일을 받지 못해 그림으로 돌아왔습니다.");
   try {
-    show(await (await fetch("/state")).json());
-  } catch {
-    $("status").textContent = "연결 끊김 (마지막 값)";
-    $("controls").disabled = true;
+    return await Plant3D.open($("scene"), () => {
+      scene = opening = null;
+      show3d(false, "그래픽 장치와 연결이 끊겨 그림으로 돌아왔습니다.");
+    });
+  } catch (error) {
+    console.warn(error);
+    throw new Error("이 브라우저에서 3D(WebGL)를 쓸 수 없어 그림으로 돌아왔습니다.");
   }
-  setTimeout(poll, 100);
 }
-poll();
+
+async function show3d(on, why = "") {
+  solid = on;
+  $("flat").setAttribute("aria-pressed", !on);
+  $("solid").setAttribute("aria-pressed", on);
+  $("plant").toggleAttribute("hidden", on);
+  $("scene").hidden = !on;
+  $("why").textContent = why;
+  if (!on) return scene?.stop();
+  if (!scene) {
+    if (!opening) $("scene").replaceChildren(el("p", {textContent: "3D 파일을 받는 중"}));
+    try {
+      scene = await (opening ??= open3d());
+    } catch (error) {
+      opening = null;
+      if (solid) show3d(false, error.message);
+      return;
+    }
+  }
+  if (!solid || stage === 3) return;
+  if (current) scene.update({...current, ...ran});
+  scene.start();
+}
+
+// 화면 전체
+
+function paint(s) {
+  // 끝난 운전에서 바꾼 값은 "처음부터" 전에는 안 들어가므로 3D 는 실제로 돌린 조건을 따른다
+  if (!ran || !s.pending || !(s.status === "ended" || s.mine.stopped)) ran = {controls: s.controls, combination: s.combination};
+  if (solid) scene?.update({...s, ...ran});
+  const c = s.controls;
+  for (const view of cardViews) view(s);
+  for (const painter of painters) painter(c, s);
+  $("added").hidden = !s.combination.cards.some(x => x.card === "representative");
+  const changed = catalog.variables.filter(v => c[v.name] !== v.default).length;
+  $("changed").textContent = changed;
+  $("none").hidden = changed > 0 || $("variables").classList.contains("all");
+  $("pending").textContent = s.pending ? "아직 안 들어간 값이 있습니다. “처음부터”를 누르면 들어갑니다." : "";
+  drawPlant(s);
+  drawChart(s);
+  drawData(s);
+  drawPrediction(s);
+  const lines = s.conditions.map(text => el("p", {textContent: text}));
+  if (!s.tried) lines.push(el("p", {className: "red", id: "untried"}, el("b", {textContent: "안 돌려 본 조합"})));
+  lines.push(...s.notes.map(text => el("p", {textContent: "· " + text})));
+  const text = lines.map(p => p.textContent).join("\n");
+  if ($("now").dataset.text !== text) { $("now").dataset.text = text; $("now").replaceChildren(...lines); }
+  $("start").disabled = s.status !== "paused";
+  $("pause").disabled = s.status !== "running";
+  $("download").disabled = downloading || !s.recorded;
+  if (document.activeElement !== $("speed")) $("speed").value = s.speed;
+  $("clock").className = "";
+  $("clock").textContent = `${s.hours.toFixed(2)}시간 · ${{paused: "멈춤", running: "도는 중", ended: "끝남"}[s.status]}`;
+  const result = s.result?.text ?? "";
+  if ($("result").textContent !== result) $("result").textContent = result;
+  $("result").classList.toggle("red", Boolean(s.result) && s.result.kind !== "ok");
+}
+
+// 조합 저장. 이 브라우저에만 남는다
+
+function savedCombinations() {
+  try {
+    const saved = JSON.parse(localStorage.getItem(STORE));
+    return saved && typeof saved === "object" ? saved : {};
+  } catch {
+    return {};
+  }
+}
+function listCombinations(selected) {
+  $("saved").replaceChildren(...[...Object.keys(catalog.presets), ...Object.keys(savedCombinations())].map(name => el("option", {value: name, textContent: name})));
+  if (selected) $("saved").value = selected;
+}
+$("save").onclick = () => {
+  if (waiting()) return;
+  const name = $("save-name").value.trim(), saved = savedCombinations();
+  if (!name) return say("조합 이름을 넣으세요.", true);
+  if (Object.hasOwn(catalog.presets, name)) return say(`“${name}”은 처음부터 들어 있는 이름이라 쓸 수 없습니다.`, true);
+  if (Object.hasOwn(saved, name) && !confirm(`“${name}” 조합이 이미 있습니다. 바꿀까요?`)) return;
+  try {
+    localStorage.setItem(STORE, JSON.stringify({...saved, [name]: current.combination}));
+  } catch {
+    return say("브라우저 저장소에 저장하지 못했습니다.", true);
+  }
+  listCombinations(name);
+  say(`“${name}” 조합을 저장했습니다.`);
+};
+$("load").onclick = async () => {
+  if (waiting()) return;
+  const name = $("saved").value;
+  if (await send("load", catalog.presets[name] ?? savedCombinations()[name] ?? null)) say(`“${name}” 조합을 불러왔습니다.`);
+};
+
+$("download").onclick = async () => {
+  if (waiting()) return;
+  const name = `공정운전_${current.unit}호기_시드${current.seed}.xlsx`;
+  $("download").disabled = downloading = true;
+  say("엑셀 파일을 만드는 중입니다.");
+  try {
+    const response = await fetch("/download");
+    if (response.ok) {
+      const url = URL.createObjectURL(await response.blob());
+      el("a", {href: url, download: name}).click();
+      setTimeout(() => URL.revokeObjectURL(url), 60000);
+      say("엑셀 파일을 받았습니다.");
+    } else say((await response.json()).error, true);
+  } catch {
+    say("서버와 연결이 끊겨 받지 못했습니다.", true);
+  }
+  downloading = false;
+  refresh();
+};
+$("start").onclick = () => send("run", true);
+$("pause").onclick = () => send("run", false);
+$("restart").onclick = () => send("restart", true);
+$("flat").onclick = () => { flat = true; show3d(false); };
+$("solid").onclick = () => { flat = false; show3d(true); };
+$("expand").onclick = () => {
+  const all = $("variables").classList.toggle("all");
+  $("expand").setAttribute("aria-expanded", all);
+  $("expand").textContent = all ? "바꾼 값만 보기" : "모든 변수 펼치기";
+  $("variables-title").textContent = all ? "모든 변수" : "바꾼 값";
+  if (current) paint(current);
+};
+$("reset").onclick = () => send("reset_all", true);
+$("representative").onclick = () => send("card", {card: "representative", on: false, options: {}});
+$("speed").onchange = () => send("speed", Number($("speed").value));
+
+async function begin() {
+  try {
+    [catalog, model] = await Promise.all(["/variables", "/model"].map(async path => {
+      const response = await fetch(path);
+      if (!response.ok) throw new Error(response.status);
+      return response.json();
+    }));
+  } catch {
+    $("clock").textContent = "연결 끊김";
+    return setTimeout(begin, 1000);
+  }
+  variables = Object.fromEntries(catalog.variables.map(v => [v.name, v]));
+  buildVariables();
+  $("cards").append(...catalog.cards.map(buildCard));
+  listCombinations();
+  $("data").querySelector("tr").append(...catalog.table.map(name => el("th", {className: "number", textContent: name})));
+  drawModel();
+  buildPrediction();
+  addEventListener("hashchange", go);
+  go();
+  (async function poll() {
+    try {
+      if (!sending) await refresh();
+    } finally {  // 한 번 그리다 실패해도 다음 상태는 계속 받는다
+      setTimeout(poll, 250);
+    }
+  })();
+}
+begin();
 </script>
+</body>
+</html>
