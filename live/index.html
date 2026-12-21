@@ -111,7 +111,7 @@
 <h1>테네시 공정 정지 예측</h1>
 <nav id="stages" aria-label="단계"><a href="#1">① 조건 고르기</a><a href="#2">② 공장과 데이터</a><a href="#3">③ 모델과 이유</a><a href="#4">④ 다음 운전 예측</a></nav>
 <section id="right" data-on="1 2 4" aria-label="공장과 결과">
-  <div><h2>공장</h2><svg id="plant" viewBox="0 0 620 292" role="img" aria-label="공장 그림"></svg>
+  <div><h2>공장</h2><svg id="plant" viewBox="0 0 620 316" role="img" aria-label="공장 그림"></svg>
     <div id="scene" role="group" aria-label="공장 3D" hidden></div>
     <div id="views"><span id="why" class="red" role="status"></span><button id="flat" aria-pressed="true">그림</button><button id="solid" aria-pressed="false">3D</button></div></div>
   <div data-on="1 2"><h2>반응기 압력</h2><svg id="chart" viewBox="0 0 620 240" role="img" aria-label="반응기 압력 그래프"></svg></div>
@@ -333,22 +333,24 @@ function buildCard({card, label, options}) {
 // 공장 그림. 그릇마다 [왼쪽, 위, 너비, 높이], 이름 자리, 값 자리
 
 const VESSELS = {
-  reactor: {label: "반응기", box: [78, 128, 84, 112], text: [172, 178], values: ["reactor_pressure", "reactor_temperature", "reactor_level"]},
-  separator: {label: "분리기", box: [330, 128, 54, 100], text: [394, 168], values: ["separator_pressure", "separator_temperature", "separator_level"]},
-  stripper: {label: "스트리퍼", box: [490, 112, 44, 130], text: [542, 160], values: ["stripper_pressure", "stripper_temperature", "stripper_level"]},
+  reactor: {label: "반응기", box: [78, 160, 84, 112], text: [172, 212], values: ["reactor_pressure", "reactor_temperature", "reactor_level"]},
+  separator: {label: "분리기", box: [330, 104, 54, 100], text: [394, 142], values: ["separator_pressure", "separator_temperature", "separator_level"]},
+  stripper: {label: "스트리퍼", box: [490, 172, 44, 112], text: [542, 214], values: ["stripper_pressure", "stripper_temperature", "stripper_level"]},
 };
-const BADGES = {reactor: [78, 128], separator: [330, 128], stripper: [490, 112], condenser: [243, 84], compressor: [239, 24], purge: [478, 34], feed: [20, 158]};
+const BADGES = {reactor: [78, 160], separator: [330, 104], stripper: [490, 172], condenser: [243, 112], compressor: [236, 30], purge: [412, 36], feed: [18, 190]};
 const UNITS = [" kPa", "℃", "%"];
 
 function drawPlant(s) {
-  const line = d => `<path d="${d}" fill="none" stroke="#222" stroke-width="1.5"/>`, arrow = (x, y) => `<path d="M${x} ${y}l-8 -4v8z" fill="#222"/>`;
-  let out = line("M20 175H78") + arrow(78, 175) + `<text x="10" y="196">원료</text>`
-    + line("M120 128V102H243") + line("M279 102H357V128") + line("M357 102V42H275") + line("M239 42H50V152H78") + arrow(78, 152)
-    + line("M357 42H478") + line("M502 42H590") + arrow(590, 42) + line("M357 228V262H470V130H490") + arrow(490, 130)
-    + line("M512 242V270H600") + arrow(600, 270) + `<text x="560" y="262">제품</text>` + line("M430 225H490") + arrow(490, 225) + `<text x="424" y="243">C 원료</text>`
-    + `<circle cx="261" cy="102" r="18" fill="#faf7ef" stroke="#222" stroke-width="1.5"/>` + line("M249 110l8 -16 8 16 8 -16") + `<text x="261" y="136" text-anchor="middle">응축기</text>`
-    + `<circle cx="257" cy="42" r="18" fill="#faf7ef" stroke="#222" stroke-width="1.5"/>` + line("M270 30L242 35V49L270 54") + `<text x="257" y="17" text-anchor="middle">압축기</text>`
-    + `<path d="M478 34v16l24 -16v16z" fill="#faf7ef" stroke="#222" stroke-width="1.5"/><text x="490" y="70" text-anchor="middle">퍼지 ${s.mine.values.purge_valve.toFixed(0)}%</text>`;
+  const line = d => `<path d="${d}" fill="none" stroke="#222" stroke-width="1.5"/>`;
+  const arrow = (x, y, turn = 0) => `<path d="M0 0l-8 -4v8z" transform="translate(${x} ${y}) rotate(${turn})" fill="#222"/>`;
+  let out = line("M20 207H78") + arrow(78, 207) + `<text x="10" y="225">원료</text><text x="10" y="240">(A·D·E)</text>`
+    + line("M140 160V128H330") + arrow(330, 128) + line("M357 104V42") + arrow(357, 42, -90)
+    + line("M412 42H275") + arrow(275, 42, 180) + line("M239 42H50V207") + arrow(50, 207, 90) + line("M436 42H606") + arrow(606, 42)
+    + line("M512 172V84H362a5 5 0 0 0 -10 0H50") + arrow(50, 84, 180) + line("M384 190H490") + arrow(490, 190)
+    + line("M512 284V304H600") + arrow(600, 304) + `<text x="550" y="296">제품 (G·H)</text>` + line("M424 264H490") + arrow(490, 264) + `<text x="424" y="282">원료 (A·C)</text>`
+    + `<circle cx="261" cy="128" r="18" fill="#faf7ef" stroke="#222" stroke-width="1.5"/>` + line("M249 136l8 -16 8 16 8 -16") + `<text x="261" y="162" text-anchor="middle">응축기</text>`
+    + `<circle cx="257" cy="42" r="18" fill="#faf7ef" stroke="#222" stroke-width="1.5"/>` + line("M270 30L242 35V49L270 54") + `<text x="257" y="18" text-anchor="middle">압축기</text>`
+    + `<path d="M412 34v16l24 -16v16z" fill="#faf7ef" stroke="#222" stroke-width="1.5"/><text x="424" y="18" text-anchor="middle">퍼지</text><text x="424" y="68" text-anchor="middle">밸브 개도율 ${s.mine.values.purge_valve.toFixed(0)}%</text>`;
   for (const {label, box: [x, y, w, h], text: [tx, ty], values} of Object.values(VESSELS)) {
     const [pressure, temperature, level] = values.map(name => s.mine.values[name]), fill = h * Math.min(Math.max(level, 0), 100) / 100;
     out += `<rect x="${x}" y="${y}" width="${w}" height="${h}" fill="#faf7ef"/><rect x="${x}" y="${y + h - fill}" width="${w}" height="${fill}" fill="#888" fill-opacity=".35"/>`
@@ -356,7 +358,7 @@ function drawPlant(s) {
       + `<text x="${tx}" y="${ty - 18}" style="font-weight:bold">${label}</text>`
       + [`${Math.round(pressure).toLocaleString()}${UNITS[0]}`, `${temperature.toFixed(1)}${UNITS[1]}`, `액위 ${level.toFixed(0)}${UNITS[2]}`].map((t, i) => `<text x="${tx}" y="${ty + i * 17}">${t}</text>`).join("");
   }
-  out += line("M120 118V214M104 214H136");
+  out += line("M120 150V246M104 246H136") + line("M498 198h28v10h-28zl28 10m0 -10l-28 10M498 213h28v10h-28zl28 10m0 -10l-28 10"); // 교반기, 스트리퍼 충전층
   const c = s.controls, marks = {};
   for (const v of catalog.variables) {
     if (!v.place || c[v.name] === v.default) continue;
