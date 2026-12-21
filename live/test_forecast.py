@@ -88,6 +88,7 @@ def check_words():
         ("정지 없음 맞힘", judge(points(44), 8, 4, None, 48)),  # 끝 8시간의 경보는 세지 않는다
         ("헛경보", judge(points(10), 8, 4, None, 48, cut_at=12)), ("감산 뒤 경보가 남음", judge(points(20), 8, 4, None, 48, cut_at=12)),
         ("감산 뒤 경보가 남음", judge(points(10, 20), 8, 4, None, 48, cut_at=12)), ("정지 없음 맞힘", judge(points(), 8, 4, None, 48, cut_at=12)),
+        ("헛경보", judge(points(12), 8, 4, None, 48, cut_at=12)),  # 감산을 시작한 그 시각의 경보는 감산 전 기록으로 계산한다
         ("판정 못 함", judge(points(6, until=10), 8, 4, stop(10), 10)), ("판정 못 함", judge(points(33), 8, 4, stop(40, "error"), 40)),
         ("늦게 알림", judge(points(38.5), 4, 4, stop(40), 40)),
     ]:
