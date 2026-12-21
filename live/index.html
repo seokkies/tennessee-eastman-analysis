@@ -6,7 +6,7 @@
 <title>테네시 공정 정지 예측</title>
 <link rel="icon" href="data:,">
 <style>
-  :root { --paper: #faf7ef; --ink: #222; --sub: #888; --red: #b3261e; --row: 27px; }
+  :root { --paper: #faf7ef; --ink: #222; --sub: #888; --red: #b3261e; --orange: #e8752a; --green: #2c8f54; --blue: #2d74a8; --row: 27px; }
   * { box-sizing: border-box; }
   body { display: flex; flex-direction: column; min-height: 100vh; margin: 0; padding: 8px 14px 0; background: var(--paper); color: var(--ink); font: 13px/1.35 "Malgun Gothic", sans-serif; font-variant-numeric: tabular-nums; }
   h1 { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
@@ -48,7 +48,6 @@
   #split div { min-width: 0; padding: 2px 6px; background: var(--ink); color: var(--paper); white-space: nowrap; }
   #split div:nth-child(2) { background: #666; }
   #split div:nth-child(3) { background: none; color: inherit; outline: 1px solid var(--ink); outline-offset: -1px; }
-  #starts { flex-wrap: wrap; }
   #trials { max-height: 180px; overflow: auto; }
 
   #cards { display: grid; grid-template-columns: repeat(auto-fit, minmax(255px, 1fr)); gap: 8px; margin: 4px 0 8px; }
@@ -78,32 +77,192 @@
   .row.accident input[type=number] { width: 58px; }
 
   #right { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr) 300px; gap: 12px; margin-bottom: 8px; }
-  #right > div { display: flex; flex-direction: column; }
+  #right > div { display: flex; flex-direction: column; position: relative; }
   #right svg { display: block; width: 100%; border: 1px solid var(--ink); }
   #right svg[hidden] { display: none; }
-  #right > div { position: relative; }
   #views { position: absolute; top: -2px; right: 0; display: flex; align-items: center; gap: 4px; }
   #views button { height: 19px; line-height: 1; }
   #views [aria-pressed=true] { background: var(--ink); color: var(--paper); }
-  #scene { position: relative; width: 100%; aspect-ratio: 620 / 292; overflow: hidden; border: 1px solid var(--ink); }
+  #scene { position: relative; width: 100%; aspect-ratio: 620 / 292; overflow: hidden; border: 1px solid var(--ink); background: #deddd8; user-select: none; }
   #scene canvas { position: absolute; inset: 0; }
   #scene p { margin: 0; padding: 2px 6px; background: #faf7efd9; width: fit-content; }
-  .labels { position: absolute; inset: 0; pointer-events: none; }
-  .labels .note { position: absolute; bottom: 0; font-size: 11px; }
-  .tag3d { position: absolute; top: 0; left: 0; padding: 1px 5px; background: var(--paper); border: 1px solid var(--ink); font-size: 12px; line-height: 1.25; text-align: center; white-space: nowrap; }
+  .labels { position: absolute; inset: 0; pointer-events: none; z-index: 10; }
+  .labels .note { position: absolute; bottom: 0; left: 0; font-size: 11px; }
+  .tag3d { position: absolute; top: 0; left: 0; padding: 1px 5px; background: var(--paper); border: 1px solid var(--ink); font-size: 12px; line-height: 1.25; text-align: center; white-space: nowrap; z-index: 14; }
   .tag3d b, .tag3d span { display: block; }
   svg text { font: 12px "Malgun Gothic", sans-serif; fill: var(--ink); }
   #now, #reasons { border: 1px solid var(--ink); padding: 6px 10px; overflow: auto; flex: 1 0 auto; height: 0; min-height: 60px; }
   #now p, #reasons p { margin: 0 0 3px; }
-  footer { position: sticky; bottom: 0; display: flex; flex-wrap: wrap; align-items: center; gap: 6px 10px; margin-top: auto; padding: 8px 0; background: var(--paper); border-top: 1px solid var(--ink); }
+
+  /* ④ 다음 운전 예측 배치: 왼쪽 위 넓은 3D, 아래 같은 폭의 확률 그래프·설비 줄, 오른쪽 바로 돌려 보기·지금 예측과 까닭 */
+  body[data-stage="4"] #right {
+    grid-template-columns: minmax(0, 1fr) 300px;
+    grid-template-rows: auto auto;
+    gap: 6px 12px;
+    align-items: stretch;
+  }
+  body[data-stage="4"] #right > .plant-box { grid-column: 1; grid-row: 1; }
+  body[data-stage="4"] #right > .forecast-box { grid-column: 1; grid-row: 2; }
+  body[data-stage="4"] #right > .side[data-on="4"] { grid-column: 2; grid-row: 1 / span 2; gap: 6px; }
+  body[data-stage="4"] #scene { aspect-ratio: auto; height: clamp(340px, calc(100vh - 340px), 580px); }
+  body[data-stage="4"] #plant { max-height: 440px; }
+  body[data-stage="4"] #forecast { background: #fff; }
+  body[data-stage="4"] #hover { margin-top: 2px; font-size: 12px; color: #666; }
+  #starts-box { border: 1px solid var(--ink); background: #fff; padding: 6px 8px; display: flex; flex-direction: column; gap: 5px; }
+  .start-item { display: flex; flex-direction: column; gap: 2px; }
+  .start-item button { width: 100%; text-align: left; height: 25px; font-weight: bold; }
+  .start-item span { font-size: 11.5px; color: #555; line-height: 1.3; }
+  #starts-hint { font-size: 11.5px; }
+  #scope { font-size: 12px; }
+  #scope p { margin: 2px 0; }
+  body[data-stage="4"] #reasons { background: #fff; min-height: 160px; }
+  #trials-section { margin-top: 6px; padding-bottom: 10px; }
+
+  /* ④ 3D 위에 겹치는 꼬리표와 상태 줄 */
+  .p3d-status { font-weight: bold; border-left: 4px solid var(--green); }
+  .p3d-status.level-ok { color: var(--green); border-left-color: var(--green); }
+  .p3d-status.level-none { color: var(--sub); border-left-color: var(--sub); }
+  .p3d-status.level-comp { color: #b84c0e; border-left-color: var(--orange); }
+  .p3d-status.level-sat { color: var(--red); border-left-color: var(--red); }
+  .p3d-status.level-alarm, .p3d-status.level-trip { color: var(--red); background: rgba(255, 244, 242, 0.94) !important; border-left-color: var(--red); }
+  .p3d-leader-svg { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; z-index: 8; border: 0 !important; }
+  .p3d-quiet-layer { position: absolute; inset: 0; pointer-events: none; z-index: 9; }
+  .p3d-fault-layer { position: absolute; inset: 0; pointer-events: none; z-index: 11; }
+  .p3d-callout-layer { position: absolute; inset: 0; pointer-events: none; z-index: 12; }
+  #scene [hidden] { display: none !important; }
+
+  .p3d-quiet-tag {
+    position: absolute; top: 0; left: 0; pointer-events: auto; cursor: pointer;
+    height: auto; padding: 2px 8px; border-radius: 999px;
+    border: 1px solid rgba(30, 37, 46, 0.20); background: rgba(252, 251, 248, 0.80);
+    color: #36414f; font-size: 11px; font-weight: 700; white-space: nowrap;
+    box-shadow: 0 1px 4px rgba(0, 0, 0, 0.08);
+  }
+  .p3d-quiet-tag:hover, .p3d-quiet-tag.is-selected { background: #fff; border-color: var(--blue); color: var(--blue); }
+
+  .p3d-fault-tag {
+    position: absolute; top: 0; left: 0; pointer-events: none;
+    padding: 2px 7px; border-radius: 4px;
+    background: rgba(255, 244, 242, 0.95); border: 1.5px solid var(--red);
+    color: #9e1c14; font-size: 11px; font-weight: 700; white-space: nowrap;
+    box-shadow: 0 2px 8px rgba(179, 38, 30, 0.18);
+  }
+  .p3d-fault-badge {
+    display: inline-block; margin-right: 4px; padding: 0 4px; border-radius: 3px;
+    background: var(--red); color: #fff; font-size: 10px; font-weight: 800;
+  }
+
+  .p3d-valve-card {
+    position: absolute; top: 0; left: 0; width: 224px; pointer-events: auto; cursor: pointer;
+    padding: 6px 9px 7px; border-radius: 7px;
+    background: rgba(255, 255, 253, 0.96); border: 2px solid var(--orange);
+    box-shadow: 0 4px 16px rgba(24, 30, 38, 0.14);
+  }
+  .p3d-valve-card.is-sat { border-color: var(--red); box-shadow: 0 4px 18px rgba(179, 38, 30, 0.24); }
+  .p3d-valve-card.is-manual { border-color: #c67a00; }
+  .p3d-cv-by {
+    display: inline-block; margin-bottom: 3px; padding: 1px 6px; border-radius: 3px;
+    background: #222; color: #faf7ef; font-size: 10.5px; font-weight: 700;
+  }
+  .p3d-cv-head { display: flex; align-items: center; justify-content: space-between; gap: 5px; margin-bottom: 3px; }
+  .p3d-cv-name { font-size: 12px; font-weight: 700; color: #1e252e; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .p3d-cv-badge { flex-shrink: 0; padding: 1px 5px; border-radius: 4px; font-size: 10.5px; font-weight: 700; background: rgba(232, 117, 42, 0.14); color: #b84c0e; }
+  .p3d-cv-badge.is-sat { background: var(--red); color: #fff; }
+  .p3d-cv-vals { display: flex; align-items: baseline; gap: 4px; margin-bottom: 5px; }
+  .p3d-cv-label { font-size: 10.5px; color: #7b8490; }
+  .p3d-cv-num { font-size: 12px; font-weight: 700; color: #46505c; }
+  .p3d-cv-num.is-now { font-size: 13px; color: #1e252e; }
+  .p3d-cv-arrow { font-size: 11px; color: #7b8490; }
+  .p3d-vbar-track { position: relative; width: 100%; height: 10px; border-radius: 3px; background: #fff; border: 1.5px solid #353f4b; overflow: hidden; }
+  .p3d-vbar-base { position: absolute; top: 0; bottom: 0; background: #bcc3cc; }
+  .p3d-vbar-base.is-closing-tail { background: #dfe3e8; }
+  .p3d-vbar-delta { position: absolute; top: 0; bottom: 0; background: var(--orange); }
+  .p3d-vbar-delta.is-sat { background: var(--red); }
+  .p3d-vbar-rem { position: absolute; top: 0; bottom: 0; background: #fff; }
+  .p3d-vbar-mean-tick { position: absolute; top: 0; bottom: 0; width: 1.5px; background: #242d38; transform: translateX(-0.75px); }
+  .p3d-cv-steady { margin-top: 5px; padding: 1px 6px; border-radius: 4px; border: 1.5px solid #353f4b; background: #fff; font-size: 10.5px; font-weight: 700; color: #1e252e; text-align: center; }
+
+  .p3d-floor-card {
+    position: absolute; top: 0; left: 0; min-width: 156px; max-width: 224px; pointer-events: auto; cursor: pointer;
+    padding: 5px 9px 6px; border-radius: 6px;
+    background: rgba(255, 255, 253, 0.96); border: 2px solid var(--orange);
+    box-shadow: 0 4px 16px rgba(24, 30, 38, 0.14);
+  }
+  .p3d-floor-card.is-alarm { border-color: var(--red); box-shadow: 0 4px 16px rgba(179, 38, 30, 0.24); }
+  .p3d-cf-head { display: flex; align-items: center; gap: 5px; margin-bottom: 1px; }
+  .p3d-cf-dot { width: 8px; height: 8px; border-radius: 50%; background: var(--orange); flex-shrink: 0; }
+  .p3d-floor-card.is-alarm .p3d-cf-dot { background: var(--red); }
+  .p3d-cf-equip { font-size: 11.5px; font-weight: 800; color: #1e252e; }
+  .p3d-cf-main { font-size: 11.5px; font-weight: 700; color: #a84309; white-space: nowrap; }
+  .p3d-floor-card.is-alarm .p3d-cf-main { color: var(--red); }
+  .p3d-cf-extra { margin-top: 1px; font-size: 10.5px; color: #5a6470; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+
+  .p3d-reset-btn {
+    position: absolute; top: 8px; right: 8px; z-index: 16; pointer-events: auto;
+    height: 26px; padding: 0 10px; border-radius: 5px;
+    border: 1.5px solid var(--blue); background: rgba(255, 255, 253, 0.95);
+    color: var(--blue); font-size: 12px; font-weight: 700;
+    box-shadow: 0 2px 8px rgba(24, 30, 38, 0.12);
+  }
+  .p3d-reset-btn:hover { background: var(--blue); color: #fff; }
+
+  .p3d-equip-card {
+    position: absolute; top: 8px; right: 8px; width: 266px; max-height: calc(100% - 16px);
+    display: flex; flex-direction: column; z-index: 18; pointer-events: auto;
+    border-radius: 8px; background: rgba(255, 255, 253, 0.96);
+    border: 1.5px solid rgba(30, 37, 46, 0.24); box-shadow: 0 6px 22px rgba(24, 30, 38, 0.18);
+  }
+  .p3d-equip-card[hidden] { display: none; }
+  .p3d-ec-head { display: flex; align-items: flex-start; justify-content: space-between; gap: 6px; padding: 9px 10px 8px; border-bottom: 1px solid rgba(30, 37, 46, 0.14); }
+  .p3d-ec-head h4 { margin: 0; font-size: 14px; font-weight: 800; color: #1e252e; }
+  .p3d-ec-head p { margin: 2px 0 0; padding: 0 !important; background: none !important; width: auto !important; font-size: 11px; color: #5a6470; line-height: 1.35; }
+  .p3d-ec-close { flex-shrink: 0; height: 22px; padding: 0 7px; border-radius: 4px; border: 1px solid rgba(30, 37, 46, 0.22); background: #fff; font-size: 11px; font-weight: 700; }
+  .p3d-ec-close:hover { border-color: var(--ink); }
+  .p3d-ec-body { padding: 8px 10px 9px; overflow-y: auto; display: flex; flex-direction: column; gap: 6px; }
+  .p3d-ec-row { padding: 6px 8px; border-radius: 6px; background: rgba(30, 37, 46, 0.04); border: 1px solid rgba(30, 37, 46, 0.08); }
+  .p3d-ec-row.is-warn { background: rgba(232, 117, 42, 0.08); border-color: rgba(232, 117, 42, 0.34); }
+  .p3d-ec-row.is-alarm { background: rgba(179, 38, 30, 0.08); border-color: rgba(179, 38, 30, 0.38); }
+  .p3d-ec-top { display: flex; align-items: center; justify-content: space-between; gap: 4px; }
+  .p3d-ec-name { font-size: 11.5px; font-weight: 700; color: #36414f; }
+  .p3d-ec-state { font-size: 10px; font-weight: 700; padding: 1px 5px; border-radius: 4px; white-space: nowrap; }
+  .p3d-ec-state.is-ok { color: var(--green); background: rgba(44, 143, 84, 0.12); }
+  .p3d-ec-state.is-fixed { color: #5a6470; background: rgba(30, 37, 46, 0.09); }
+  .p3d-ec-state.is-warn { color: #b84c0e; background: rgba(232, 117, 42, 0.14); }
+  .p3d-ec-state.is-alarm { color: #fff; background: var(--red); }
+  .p3d-ec-val { margin-top: 2px; display: flex; align-items: baseline; gap: 4px; }
+  .p3d-ec-num { font-size: 14.5px; font-weight: 800; color: #1e252e; }
+  .p3d-ec-unit { font-size: 11px; color: #5a6470; }
+  .p3d-ec-bar { position: relative; height: 6px; margin-top: 5px; border-radius: 3px; background: rgba(30, 37, 46, 0.11); }
+  .p3d-ec-band { position: absolute; top: 0; bottom: 0; border-radius: 3px; background: rgba(44, 143, 84, 0.34); }
+  .p3d-ec-dot { position: absolute; top: 50%; width: 8px; height: 8px; border-radius: 50%; transform: translate(-50%, -50%); border: 1.5px solid #fff; box-shadow: 0 1px 3px rgba(0, 0, 0, 0.25); }
+  .p3d-ec-dot.is-ok { background: var(--blue); }
+  .p3d-ec-dot.is-fixed { background: #6b7280; }
+  .p3d-ec-dot.is-warn { background: var(--orange); }
+  .p3d-ec-dot.is-alarm { background: var(--red); }
+  .p3d-ec-range { margin-top: 3px; font-size: 10.5px; color: #7b8490; }
+
+  .p3d-hover-tip {
+    display: none; position: absolute; top: 0; left: 0; z-index: 20; pointer-events: none;
+    padding: 3px 8px; border-radius: 5px; background: rgba(30, 37, 46, 0.90);
+    color: #fff; font-size: 11px; font-weight: 700; white-space: nowrap;
+  }
+
+  footer { position: sticky; bottom: 0; display: flex; flex-wrap: wrap; align-items: center; gap: 6px 10px; margin-top: auto; padding: 8px 0; background: var(--paper); border-top: 1px solid var(--ink); z-index: 30; }
   footer button, footer select, footer input { height: 28px; }
   #result { font-weight: bold; }
   #message:not(:empty) { border-left: 3px solid var(--ink); padding-left: 8px; }
   @media (max-width: 1500px) {
     #variables { grid-template-columns: repeat(auto-fit, minmax(min(100%, 390px), 1fr)); }
-    #right { grid-template-columns: repeat(auto-fit, minmax(min(100%, 520px), 1fr)); }
-    #right > .side { grid-column: 1 / -1; }
-    #now, #reasons { height: auto; }
+    body:not([data-stage="4"]) #right { grid-template-columns: repeat(auto-fit, minmax(min(100%, 520px), 1fr)); }
+    body:not([data-stage="4"]) #right > .side { grid-column: 1 / -1; }
+    body:not([data-stage="4"]) #now, body:not([data-stage="4"]) #reasons { height: auto; }
+  }
+  @media (max-width: 1024px) {
+    body[data-stage="4"] #right { grid-template-columns: minmax(0, 1fr); grid-template-rows: auto; }
+    body[data-stage="4"] #right > .plant-box,
+    body[data-stage="4"] #right > .forecast-box,
+    body[data-stage="4"] #right > .side[data-on="4"] { grid-column: 1; grid-row: auto; }
+    body[data-stage="4"] #reasons { height: auto; }
   }
 </style>
 </head>
@@ -111,21 +270,24 @@
 <h1>테네시 공정 정지 예측</h1>
 <nav id="stages" aria-label="단계"><a href="#1">① 조건 고르기</a><a href="#2">② 공장과 데이터</a><a href="#3">③ 모델과 이유</a><a href="#4">④ 다음 운전 예측</a></nav>
 <section id="right" data-on="1 2 4" aria-label="공장과 결과">
-  <div><h2>공장</h2><svg id="plant" viewBox="0 0 620 292" role="img" aria-label="공장 그림"></svg>
+  <div class="plant-box"><h2>공장</h2><svg id="plant" viewBox="0 0 620 292" role="img" aria-label="공장 그림"></svg>
     <div id="scene" role="group" aria-label="공장 3D" hidden></div>
     <div id="views"><span id="why" class="red" role="status"></span><button id="flat" aria-pressed="true">그림</button><button id="solid" aria-pressed="false">3D</button></div></div>
   <div data-on="1 2"><h2>반응기 압력</h2><svg id="chart" viewBox="0 0 620 240" role="img" aria-label="반응기 압력 그래프"></svg></div>
-  <div data-on="4"><h2 id="forecast-title">모델이 본 정지 확률</h2><svg id="forecast" viewBox="0 0 620 240" role="img" aria-labelledby="forecast-title"></svg>
-    <span id="hover" class="sub">아래 붉은 띠는 모델 경보가 켜진 때입니다. 그래프에 마우스를 올리면 그 시각의 확률이 나옵니다.</span></div>
+  <div class="forecast-box" data-on="4"><h2 id="forecast-title">모델이 본 정지 확률</h2><svg id="forecast" viewBox="0 0 1280 204" role="img" aria-labelledby="forecast-title"></svg>
+    <span id="hover">주황 줄은 평소 범위 밖, 빨간 줄은 압력 경보입니다. 그래프나 설비 줄에 마우스를 올리면 자세히 보입니다.</span></div>
   <div class="side" data-on="1 2"><h2>지금 걸린 조건</h2><div id="now" tabindex="0" aria-label="지금 걸린 조건"></div></div>
-  <div class="side" data-on="4"><h2>지금 예측과 까닭</h2><div id="reasons" tabindex="0" aria-label="지금 예측과 까닭"></div></div>
+  <div class="side" data-on="4">
+    <h2>바로 돌려 보기</h2>
+    <div id="starts-box"><div id="starts"></div><div id="scope" class="lines"></div></div>
+    <h2>지금 예측과 까닭</h2>
+    <div id="reasons" tabindex="0" aria-label="지금 예측과 까닭"></div>
+  </div>
 </section>
 <div class="bar" data-on="2"><h2>쌓인 데이터</h2><span id="counted"></span></div>
 <div id="data" data-on="2" tabindex="0" role="region" aria-label="쌓인 데이터"><table><thead><tr></tr></thead><tbody></tbody></table></div>
 <section id="model" data-on="3" aria-label="모델과 이유"></section>
-<section data-on="4" aria-label="시도와 결과">
-  <div id="starts" class="bar"><h2>바로 돌려 보기</h2></div>
-  <div id="scope" class="lines"></div>
+<section id="trials-section" data-on="4" aria-label="시도와 결과">
   <h2 id="trials-title">시도 기록</h2>
   <div id="trials" tabindex="0" role="region" aria-label="시도 기록"></div>
   <div id="rules" class="lines sub"></div>
@@ -153,7 +315,9 @@ const STORE = "tep-conditions";
 const COLUMNS = [["environment", "people", "controller"], ["accident"], ["valve", "target"]];
 const TITLES = {environment: "설비와 환경", people: "사람", controller: "제어기", accident: "사고 (세기 0~1, 켜는 시각)", valve: "밸브 12개 (자동 / 손으로)", target: "제어 목표"};
 const START_FOR = 12;  // "얼마 동안"을 처음 고를 때 넣는 시간
-let catalog, variables, model, stage = 1, hoverAt = null, current = null, asked = 0, sending = 0, downloading = false;
+const EQUIP_ROWS = [["reactor", "반응기"], ["separator", "기액 분리기"], ["condenser", "응축기"], ["stripper", "스트리퍼"]];
+let catalog, variables, model, stage = 1, hoverAt = null, hoverEquip = null, current = null, asked = 0, sending = 0, downloading = false;
+let forecastGeom = {w: 1280, h: 204, left: 96, right: 1264, rowStart: 104, rowStep: 21, rowH: 15};
 const editing = new Set(), painters = [], cardViews = [], HOVER = $("hover").textContent;
 
 function el(tag, props = {}, ...children) {
@@ -454,48 +618,168 @@ function drawModel() {
     part("못 맞히는 것", bullets(a.limits)));
 }
 
-// 예측. 확률 곡선과 모델 경보, 실제 정지
+// 예측. 확률 곡선과 모델 경보, 실제 정지, 아래 설비 바닥 빛 줄
+
+const SPAN_MIN_PX = 2.5;  // 설비 줄의 가장 짧은 막대 폭. 마우스 판정도 이 폭을 쓴다
+
+function spanHasTime(spans, t, minH) {  // 그린 막대처럼 짧은 구간도 minH 폭까지 잡는다
+  return (spans ?? []).some(([a, b]) => t >= a && t <= Math.max(b, a + minH));
+}
 
 function drawForecast(s) {
-  const left = 46, right = 606, top = 12, bottom = 216, {points, alarm_at: alarmAt} = s.forecast, {stopped} = s.mine;
-  const X = t => left + t / 48 * (right - left), Y = p => bottom - p * (bottom - top);
-  const write = (x, y, text, anchor, color = "#222") => `<text x="${x}" y="${y}" text-anchor="${anchor}" style="fill:${color};paint-order:stroke;stroke:#faf7ef;stroke-width:4px">${text}</text>`;
+  const svg = $("forecast");
+  const W = Math.max(620, Math.round(svg.clientWidth || 1280)), H = 204;
+  const left = 96, right = W - 16, top = 12, probBottom = 92;
+  const rowStart = 104, rowStep = 21, rowH = 15, stripBottom = rowStart + (EQUIP_ROWS.length - 1) * rowStep + rowH;
+  forecastGeom = {w: W, h: H, left, right, rowStart, rowStep, rowH};
+  svg.setAttribute("viewBox", `0 0 ${W} ${H}`);
+
+  const {points, alarm_at: alarmAt} = s.forecast, {stopped} = s.mine;
+  const spans = s.monitor?.spans ?? {};
+  const X = t => left + Math.max(0, Math.min(48, t)) / 48 * (right - left);
+  const Y = p => probBottom - p * (probBottom - top);
+  const write = (x, y, text, anchor, color = "#222", bold = false) =>
+    `<text x="${x.toFixed(1)}" y="${y.toFixed(1)}" text-anchor="${anchor}" style="fill:${color};${bold ? "font-weight:bold;" : ""}paint-order:stroke;stroke:#fff;stroke-width:4px">${text}</text>`;
+
+  const threshold = model.thresholds?.[s.unit];
+  const hasModel = !model.error && !s.forecast.error && threshold !== undefined;
+  const near = !hasModel || hoverAt === null ? null : points.reduce((a, b) => a && Math.abs(a[0] - hoverAt) <= Math.abs(b[0] - hoverAt) ? a : b, null);
+
+  // 호버 안내 문구
+  if (hoverAt !== null) {
+    const tClamped = Math.max(0, Math.min(48, hoverAt));
+    const parts = [];
+    if (near) parts.push(`${near[0].toFixed(1)}시간: 정지 확률 ${percent(near[1])}, 모델 경보 ${near[2] ? "켜짐" : "꺼짐"}`);
+    else parts.push(`${tClamped.toFixed(1)}시간`);
+    const lit = [], minH = SPAN_MIN_PX / (right - left) * 48;
+    for (const [id, label] of EQUIP_ROWS) {
+      if (id === "reactor" && spanHasTime(spans.reactor_alarm, tClamped, minH)) lit.push(`${label}(압력 경보)`);
+      else if (spanHasTime(spans[id], tClamped, minH)) lit.push(label);
+    }
+    if (lit.length) parts.push(`바닥 빛: ${lit.join(", ")}`);
+    if (hoverEquip && solid) {
+      const name = EQUIP_ROWS.find(([id]) => id === hoverEquip)?.[1];
+      if (name) parts.push(`누르면 3D에서 ${name}로 이동`);
+    }
+    $("hover").textContent = parts.join(" · ");
+  } else {
+    const minutes = s.monitor?.rule_minutes;
+    $("hover").textContent = minutes ? HOVER.replace("범위 밖", `범위 밖(${minutes}분 이상)`) : HOVER;
+  }
+
   let out = "", labels = "";
-  const threshold = model.thresholds?.[s.unit], near = hoverAt === null ? null : points.reduce((a, b) => a && Math.abs(a[0] - hoverAt) <= Math.abs(b[0] - hoverAt) ? a : b, null);
-  $("hover").textContent = near ? `${near[0].toFixed(1)}시간: 확률 ${percent(near[1])}, 모델 경보 ${near[2] ? "켜짐" : "꺼짐"}` : HOVER;
-  if (model.error || s.forecast.error || threshold === undefined) return $("forecast").innerHTML = "";
-  if (stopped?.kind === "shutdown" && stopped.hours > model.horizon_h / 2) {
-    const from = X(Math.max(stopped.hours - model.horizon_h, 0)), to = X(stopped.hours - model.horizon_h / 2);
-    out += `<rect x="${from}" y="${top}" width="${to - from}" height="${bottom - top}" fill="#888" fill-opacity=".25"/>`;
-    labels += write(Math.max((from + to) / 2, left + 45), top + 42, `정지 ${lead()}`, "middle");
+
+  // 위쪽: 정지 확률 곡선 영역
+  out += `<text x="${left - 8}" y="${top + 26}" text-anchor="end" style="font-weight:bold">정지 확률</text>`;
+  if (hasModel) {
+    if (stopped?.kind === "shutdown" && stopped.hours > model.horizon_h / 2) {
+      const from = X(Math.max(stopped.hours - model.horizon_h, 0)), to = X(stopped.hours - model.horizon_h / 2);
+      out += `<rect x="${from.toFixed(1)}" y="${top}" width="${Math.max(0, to - from).toFixed(1)}" height="${probBottom - top}" fill="#888" fill-opacity=".22"/>`;
+      labels += write(Math.max((from + to) / 2, left + 48), top + 28, `정지 ${lead()}`, "middle", "#555");
+    }
+    out += `<path d="M${left} ${top}V${probBottom}H${right}" fill="none" stroke="#222"/>`;
+    for (const [p, dy] of [[1, 8], [0.5, 4], [0, 3]]) {
+      out += `<text x="${left - 6}" y="${(Y(p) + dy).toFixed(1)}" text-anchor="end" style="fill:#666;font-size:11px">${p * 100}%</text>`;
+    }
+    out += `<path d="M${left} ${Y(threshold).toFixed(1)}H${right}" stroke="#d9a400" stroke-width="1.6" stroke-dasharray="6 5"/>`;
+    labels += write(right - 2, Y(threshold) - 4, `모델 경보 문턱 ${percent(threshold)}`, "end", "#7a5d00");
+    const stepW = Math.max(2, X(model.step_h) - left);
+    for (const [t, , on] of points) if (on) out += `<rect x="${X(t).toFixed(1)}" y="${probBottom + 2}" width="${stepW.toFixed(1)}" height="4" fill="#b3261e"/>`;
+    if (points.length) {
+      out += `<polyline points="${points.map(([t, p]) => `${X(t).toFixed(1)},${Y(p).toFixed(1)}`).join(" ")}" fill="none" stroke="#222" stroke-width="2"/>`;
+    }
+    if (alarmAt !== null) {
+      const ax = X(alarmAt), flip = ax + 120 > right;
+      out += `<path d="M${ax.toFixed(1)} ${top}V${probBottom}" stroke="#222" stroke-width="1.4" stroke-dasharray="5 4"/>`;
+      labels += write(ax + (flip ? -6 : 6), top + 26, `첫 모델 경보 ${alarmAt.toFixed(1)}h`, flip ? "end" : "start", "#222");
+    }
+  } else {
+    out += `<path d="M${left} ${top}V${probBottom}H${right}" fill="none" stroke="#222"/>`;
+    labels += write((left + right) / 2, (top + probBottom) / 2 + 4, "모델 예측을 표시할 수 없습니다", "middle", "#888");
   }
-  out += `<path d="M${left} ${top}V${bottom}H${right}" fill="none" stroke="#222"/>`;
-  for (let t = 0; t <= 48; t += 12) out += `<text x="${X(t)}" y="235" text-anchor="middle">${t}${t === 48 ? "h" : ""}</text>`;
-  for (const p of [0, 0.5, 1]) out += `<text x="${left - 5}" y="${Y(p) + 4}" text-anchor="end">${p * 100}%</text>`;
-  out += `<path d="M${left} ${Y(threshold)}H${right}" stroke="#888" stroke-dasharray="2 3"/>`;
-  labels += write(left + 5, Y(threshold) - 5, `경보 문턱 ${percent(threshold)}`, "start", "#666");
-  for (const [t, , on] of points) if (on) out += `<rect x="${X(t)}" y="${bottom + 2}" width="${X(model.step_h) - left}" height="4" fill="#b3261e"/>`;
-  out += `<polyline points="${points.map(([t, p]) => `${X(t).toFixed(1)},${Y(p).toFixed(1)}`).join(" ")}" fill="none" stroke="#222" stroke-width="1.8"/>`;
-  const mark = (t, y, text, color, dash) => {
-    const flip = X(t) + text.length * 9 > right;
-    out += `<path d="M${X(t)} ${top}V${bottom}" stroke="${color}" stroke-width="1.5" stroke-dasharray="${dash}"/>`;
-    labels += write(X(t) + (flip ? -6 : 6), y, text, flip ? "end" : "start", color);
-  };
-  if (alarmAt !== null) mark(alarmAt, top + 26, `첫 모델 경보 ${alarmAt.toFixed(1)}h`, "#222", "5 4");
-  if (stopped) mark(stopped.hours, top + 10, `${stopped.kind === "error" ? "계산 발산" : "실제 정지"} ${stopped.hours.toFixed(2)}h`, "#b3261e", "");
-  if (near) {
-    out += `<path d="M${X(near[0])} ${top}V${bottom}" stroke="#888"/><circle cx="${X(near[0])}" cy="${Y(near[1])}" r="4" fill="#222"/>`;
+
+  // 아래쪽: 설비별 바닥 빛 줄 4개 (같은 0~48h 축)
+  for (let i = 0; i < EQUIP_ROWS.length; i++) {
+    const [id, label] = EQUIP_ROWS[i];
+    const ry = rowStart + i * rowStep;
+    const isHover = hoverEquip === id;
+    out += `<g class="equip-strip" data-equip="${id}" style="cursor:pointer">`;
+    out += `<text x="${left - 8}" y="${ry + 11.5}" text-anchor="end" style="${isHover ? "font-weight:bold;fill:#111" : "fill:#333"}">${label}</text>`;
+    out += `<rect x="${left}" y="${ry}" width="${right - left}" height="${rowH}" fill="#eeeae0"/>`;
+    for (const [t0, t1] of (spans[id] ?? [])) {
+      const x0 = X(t0), w = Math.max(SPAN_MIN_PX, X(t1) - x0);
+      out += `<rect x="${x0.toFixed(1)}" y="${ry}" width="${w.toFixed(1)}" height="${rowH}" fill="#e8752a"/>`;
+    }
+    if (id === "reactor") {
+      for (const [t0, t1] of (spans.reactor_alarm ?? [])) {
+        const x0 = X(t0), w = Math.max(SPAN_MIN_PX, X(t1) - x0);
+        out += `<rect x="${x0.toFixed(1)}" y="${ry}" width="${w.toFixed(1)}" height="${rowH}" fill="#b3261e"/>`;
+      }
+    }
+    if (isHover) {
+      out += `<rect x="${left}" y="${ry}" width="${right - left}" height="${rowH}" fill="none" stroke="#222" stroke-width="1.5"/>`;
+    }
+    out += `<rect x="0" y="${ry - 2}" width="${W}" height="${rowH + 4}" fill="transparent"/></g>`;
   }
-  $("forecast").innerHTML = out + labels;
+
+  // 공통 세로 눈금선(0~48h)과 정지·지금 시각 선
+  for (let t = 0; t <= 48; t += 12) {
+    const tx = X(t);
+    out += `<text x="${tx.toFixed(1)}" y="${H - 6}" text-anchor="middle" style="fill:#555">${t}h</text>`;
+  }
+  if (stopped) {
+    const sx = X(stopped.hours), flip = sx + 145 > right;
+    out += `<path d="M${sx.toFixed(1)} ${top}V${stripBottom}" stroke="#b3261e" stroke-width="2.2"/>`;
+    labels += write(sx + (flip ? -6 : 6), top + 12, `${stopped.kind === "error" ? "계산 발산" : "실제 정지"} ${stopped.hours.toFixed(2)}h`, flip ? "end" : "start", "#b3261e", true);
+  } else if (s.hours > 0) {
+    const nx = X(s.hours), flip = nx + 88 > right;
+    out += `<path d="M${nx.toFixed(1)} ${top}V${stripBottom}" stroke="#222" stroke-width="1.2" stroke-opacity="0.55"/>`;
+    labels += write(nx + (flip ? -5 : 5), top + 12, `지금 ${s.hours.toFixed(1)}h`, flip ? "end" : "start", "#555");
+  }
+  if (hoverAt !== null) {
+    const hx = X(hoverAt);
+    out += `<path d="M${hx.toFixed(1)} ${top}V${stripBottom}" stroke="#888" stroke-dasharray="3 3"/>`;
+    if (near) out += `<circle cx="${X(near[0]).toFixed(1)}" cy="${Y(near[1]).toFixed(1)}" r="4" fill="#222"/>`;
+  }
+
+  svg.innerHTML = out + labels;
+}
+
+function forecastAt(event) {  // 마우스 자리 → [시각, 설비 줄 id 또는 null]
+  const box = $("forecast").getBoundingClientRect();
+  if (!box.width || !box.height) return null;
+  const svgX = (event.clientX - box.left) / box.width * forecastGeom.w;
+  const svgY = (event.clientY - box.top) / box.height * forecastGeom.h;
+  const t = Math.max(0, Math.min(48, (svgX - forecastGeom.left) / Math.max(1, forecastGeom.right - forecastGeom.left) * 48));
+  const row = EQUIP_ROWS.find((_, i) => {
+    const ry = forecastGeom.rowStart + i * forecastGeom.rowStep;
+    return svgY >= ry - 2 && svgY <= ry + forecastGeom.rowH + 2;
+  });
+  return [t, row ? row[0] : null];
 }
 $("forecast").onpointermove = event => {
-  const box = $("forecast").getBoundingClientRect();
-  hoverAt = ((event.clientX - box.left) / box.width * 620 - 46) / 560 * 48;
+  const at = forecastAt(event);
+  if (!at) return;
+  let nextEquip;
+  [hoverAt, nextEquip] = at;
+  if (nextEquip !== hoverEquip) {
+    hoverEquip = nextEquip;
+    if (solid) scene?.setHighlight?.(hoverEquip);
+  }
   if (current) drawForecast(current);
 };
 $("forecast").onpointerleave = () => {
   hoverAt = null;
+  if (hoverEquip !== null) {
+    hoverEquip = null;
+    scene?.setHighlight?.(null);
+  }
   if (current) drawForecast(current);
+};
+// 누르는 사이 svg 를 다시 그리면 click 이 사라지므로 손을 뗀 자리로 설비를 찾는다
+$("forecast").onpointerup = event => {
+  const equip = event.button === 0 ? forecastAt(event)?.[1] : null;
+  if (equip && solid) scene?.focusEquipment?.(equip);
 };
 
 function replace(id, key, build) {  // 같은 내용이면 그대로 두어 스크롤과 읽던 자리를 지킨다
@@ -506,7 +790,7 @@ function replace(id, key, build) {  // 같은 내용이면 그대로 두어 스�
 }
 
 function drawPrediction(s) {
-  const {last, error, outside, alarm_at: alarmAt} = s.forecast, wrong = model.error ?? error;
+  const {last, error, outside} = s.forecast, wrong = model.error ?? error;
   drawForecast(s);
   replace("reasons", [last, wrong, s.unit], () => {
     if (wrong) return [el("p", {className: "red", textContent: wrong}), el("p", {textContent: "공장 운전과 데이터 받기는 그대로 쓸 수 있습니다."})];
@@ -532,14 +816,14 @@ function drawPrediction(s) {
 function buildPrediction() {
   if (model.error) return;
   const a = model.about, h = model.horizon_h;
-  $("forecast-title").textContent = `모델이 본 ${model.target.name} 확률`;
-  $("starts").append(...(a.starts ?? []).flatMap(x => {
+  $("forecast-title").textContent = `모델이 본 ${model.target.name} 확률 · 설비 상태 줄`;
+  $("starts").append(...(a.starts ?? []).map(x => {
     const button = el("button", {textContent: x.name});
     button.onclick = async () => {
       if (await send("load", {values: x.values, cards: [], later: "production2"}) && await send("restart", true)) send("run", true);
     };
-    return [button, el("span", {textContent: x.note})];
-  }), el("span", {className: "sub", textContent: "다른 조건은 ①에서 고르고 “처음부터”, “시작”을 누릅니다."}));
+    return el("div", {className: "start-item"}, button, el("span", {textContent: x.note}));
+  }), el("span", {id: "starts-hint", className: "sub", textContent: "다른 조건은 ①에서 고르고 “처음부터”, “시작”을 누릅니다."}));
   $("rules").append(...paragraphs([a.alarm,
     `정지 ${lead()}에 경보가 켜져 있었으면 “미리 맞힘”, ${h / 2}시간 안에만 켜졌으면 “늦게 알림”, 안 켜졌으면 “놓침”입니다. 안 멈춘 운전은 경보가 켜진 적이 있으면 “헛경보”, 없으면 “정지 없음 맞힘”입니다. 그 뒤에 멈췄을지 알 수 없는 끝 ${h}시간의 경보는 세지 않습니다. 감산을 시작한 뒤에도 경보가 켜져 있었으면 “감산 뒤 경보가 남음”으로 따로 적습니다. 앞 기록이 모자라면 “판정 못 함”입니다.`,
     `${a.retrain ?? ""} 시도 기록은 최근 50번만 보이고 서버를 끄면 사라집니다.`, a.moves].filter(Boolean)));
@@ -554,6 +838,12 @@ function go() {
   scrollTo(0, 0);
   if (stage === 3) scene?.stop();
   else if (solid || stage !== 1 && !flat) show3d(true);
+  if (stage !== 4 && hoverEquip !== null) {
+    hoverEquip = null;
+    scene?.setHighlight?.(null);
+  }
+  scene?.setMode?.(stage === 4 ? "forecast" : "basic");
+  if (stage === 4 && current) requestAnimationFrame(() => { if (stage === 4 && current) drawForecast(current); });
 }
 
 // 공장 3D. 파일이 커서 단추를 처음 누를 때 받고, 그림으로 돌아가면 그리기를 멈춘다
@@ -594,6 +884,7 @@ async function show3d(on, why = "") {
     }
   }
   if (!solid || stage === 3) return;
+  scene.setMode?.(stage === 4 ? "forecast" : "basic");
   if (current) scene.update({...current, ...ran});
   scene.start();
 }
@@ -700,6 +991,7 @@ $("expand").onclick = () => {
 $("reset").onclick = () => send("reset_all", true);
 $("representative").onclick = () => send("card", {card: "representative", on: false, options: {}});
 $("speed").onchange = () => send("speed", Number($("speed").value));
+addEventListener("resize", () => { if (stage === 4 && current) drawForecast(current); });
 
 async function begin() {
   try {
