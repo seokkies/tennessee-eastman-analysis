@@ -1,0 +1,9 @@
+# stage3~5 용 (파이썬 3.13). stage1, stage2, live 는 Docker 이미지 안에서 돈다.
+numpy==2.5.5
+pandas==3.1.2
+scipy==1.18.1
+scikit-learn==1.10.0
+lightgbm==4.7.0
+joblib==1.6.0
+pyarrow==26.0.1
+threadpoolctl==3.8.0
