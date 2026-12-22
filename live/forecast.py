@@ -60,7 +60,7 @@ def judge(points, horizon, history, stopped, end, cut_at=None):
         return "판정 못 함"
     on = [t for t in on if t <= end - horizon]
     if cut_at is not None and any(t > cut_at for t in on):
-        return "감산 뒤 경보가 남음"
+        return "안 멈춤, 감산 뒤 경보 남음"
     return "헛경보" if on else "정지 없음 맞힘"
 
 

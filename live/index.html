@@ -293,7 +293,7 @@
   <div id="rules" class="lines sub"></div>
 </section>
 <div class="bar" data-on="1"><h2>상황 카드 (여러 장을 함께 켤 수 있다)</h2>
-  <span id="added" hidden>켠 사고가 없어 대표 사고(A 원료 상실 + B 조성 변화)를 함께 켰습니다. <button id="representative">대표 사고 끄기</button></span></div>
+  <span id="added" hidden>켠 사고가 없어 대표 사고(A 원료 상실 + B 조성 변화, 배운 것보다 센 사고)를 함께 켰습니다. <button id="representative">대표 사고 끄기</button></span></div>
 <section id="cards" data-on="1" aria-label="상황 카드"></section>
 <section data-on="1" aria-labelledby="variables-title">
   <div class="bar"><h2 id="variables-title">바꾼 값</h2><button id="expand" aria-expanded="false" aria-controls="variables">모든 변수 펼치기</button><span id="pending" class="red"></span>
@@ -827,7 +827,7 @@ function buildPrediction() {
     return el("div", {className: "start-item"}, button, el("span", {textContent: x.note}));
   }), el("span", {id: "starts-hint", className: "sub", textContent: "다른 조건은 ①에서 고르고 “처음부터”, “시작”을 누릅니다."}));
   $("rules").append(...paragraphs([a.alarm,
-    `정지 ${lead()}에 경보가 켜져 있었으면 “미리 맞힘”, ${h / 2}시간 안에만 켜졌으면 “늦게 알림”, 안 켜졌으면 “놓침”입니다. 안 멈춘 운전은 경보가 켜진 적이 있으면 “헛경보”, 없으면 “정지 없음 맞힘”입니다. 그 뒤에 멈췄을지 알 수 없는 끝 ${h}시간의 경보는 세지 않습니다. 감산을 시작한 뒤에도 경보가 켜져 있었으면 “감산 뒤 경보가 남음”으로 따로 적습니다. 앞 기록이 모자라면 “판정 못 함”입니다.`,
+    `정지 ${lead()}에 경보가 켜져 있었으면 “미리 맞힘”, ${h / 2}시간 안에만 켜졌으면 “늦게 알림”, 안 켜졌으면 “놓침”입니다. 안 멈춘 운전은 경보가 켜진 적이 있으면 “헛경보”, 없으면 “정지 없음 맞힘”입니다. 그 뒤에 멈췄을지 알 수 없는 끝 ${h}시간의 경보는 세지 않습니다. 감산했는데 안 멈췄고 감산을 시작한 뒤에도 경보가 켜져 있었으면 “안 멈춤, 감산 뒤 경보 남음”으로 따로 적습니다. 앞 기록이 모자라면 “판정 못 함”입니다.`,
     `${a.retrain ?? ""} 시도 기록은 최근 50번만 보이고 서버를 끄면 사라집니다.`, a.moves].filter(Boolean)));
 }
 
