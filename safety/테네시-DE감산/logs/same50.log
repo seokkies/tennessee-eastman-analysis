@@ -1,0 +1,18 @@
+계획 16회, 돌릴 것 16회, 안 돌려도 되는 것 0회
+1/16 b1625_onset0_50 [28.105999999979847, 'Low Stripper Liquid Level!!  Shutting down.']  22.7초
+2/16 b1700_onset0_50 [28.09249999997988, 'Low Stripper Liquid Level!!  Shutting down.']  22.8초
+3/16 b1640_onset0_50 [28.265499999979475, 'Low Stripper Liquid Level!!  Shutting down.']  23.0초
+4/16 b1695_onset0_50 [30.51249999997424, 'Low Stripper Liquid Level!!  Shutting down.']  25.1초
+5/16 b1690_onset0_50 [30.594999999974046, 'Low Stripper Liquid Level!!  Shutting down.']  25.6초
+6/16 b1755_onset0_50 [34.25799999998155, 'High Stripper Liquid Level!!  Shutting down.']  29.5초
+7/16 b1685_onset0_50 [34.545999999982925, 'Low Stripper Liquid Level!!  Shutting down.']  29.7초
+8/16 b1760_onset0_50 [34.77699999998403, 'High Stripper Liquid Level!!  Shutting down.']  30.2초
+9/16 b1750_onset0_50 [35.739499999988624, 'High Stripper Liquid Level!!  Shutting down.']  30.9초
+10/16 b1635_onset0_50 [31.14649999997276, 'Low Stripper Liquid Level!!  Shutting down.']  31.6초
+11/16 b1630_onset0_50 [32.17899999997162, 'Low Stripper Liquid Level!!  Shutting down.']  32.3초
+12/16 b1745_onset0_50 [34.42399999998234, 'High Stripper Liquid Level!!  Shutting down.']  33.3초
+13/16 b1805_onset0_50 [29.501499999976595, 'High Stripper Liquid Level!!  Shutting down.']  16.6초
+14/16 b1815_onset0_50 [31.132999999972792, 'High Stripper Liquid Level!!  Shutting down.']  16.6초
+15/16 b1810_onset0_50 [34.05749999998059, 'High Stripper Liquid Level!!  Shutting down.']  18.0초
+16/16 b1820_onset0_50 [39.74500000000775, 'High Stripper Liquid Level!!  Shutting down.']  20.6초
+끝: 돌릴 것 16 = 정상으로 끝남 16 + 엔진 오류 0

@@ -1,0 +1,437 @@
+계획 480회, 돌릴 것 435회, 안 돌려도 되는 것 45회
+1/435 b1625_onset3_70 [27.938499999980237, 'Low Stripper Liquid Level!!  Shutting down.']  22.8초
+2/435 b1630_onset3_70 [32.01699999997085, 'Low Stripper Liquid Level!!  Shutting down.']  25.2초
+3/435 b1625_onset2_70 [36.20199999999083, 'High Stripper Liquid Level!!  Shutting down.']  38.4초
+4/435 b1630_onset2_70 [40.272000000010266, 'High Stripper Liquid Level!!  Shutting down.']  41.3초
+5/435 b1635_onset3_70 [30.980999999973147, 'Low Stripper Liquid Level!!  Shutting down.']  26.6초
+6/435 b1635_onset2_70 [39.17100000000501, 'High Stripper Liquid Level!!  Shutting down.']  31.4초
+7/435 b1625_alarm1_70 정지 없음  60.5초
+8/435 b1625_onset1_70 정지 없음  60.7초
+9/435 b1635_onset0_70 정지 없음  60.7초
+10/435 b1635_onset1_70 정지 없음  61.8초
+11/435 b1630_onset1_70 정지 없음  62.7초
+12/435 b1630_onset0_70 정지 없음  63.8초
+13/435 b1630_alarm1_70 정지 없음  64.0초
+14/435 b1625_onset0_70 정지 없음  67.4초
+15/435 b1640_onset3_70 [28.102499999979855, 'Low Stripper Liquid Level!!  Shutting down.']  20.9초
+16/435 b1640_onset2_70 [36.33799999999148, 'High Stripper Liquid Level!!  Shutting down.']  28.2초
+17/435 b1685_onset3_70 [34.42399999998234, 'Low Stripper Liquid Level!!  Shutting down.']  25.4초
+18/435 b1635_alarm1_70 정지 없음  57.2초
+19/435 b1640_onset0_70 정지 없음  60.5초
+20/435 b1640_onset1_70 정지 없음  56.0초
+21/435 b1690_onset3_70 [30.47349999997433, 'Low Stripper Liquid Level!!  Shutting down.']  22.9초
+22/435 b1685_onset2_70 정지 없음  52.7초
+23/435 b1685_onset1_70 정지 없음  53.9초
+24/435 b1685_alarm1_70 정지 없음  52.6초
+25/435 b1685_onset0_70 정지 없음  57.4초
+26/435 b1640_alarm1_70 정지 없음  59.1초
+27/435 b1690_onset0_70 정지 없음  54.8초
+28/435 b1690_onset1_70 정지 없음  54.0초
+29/435 b1690_onset2_70 정지 없음  53.4초
+30/435 b1695_onset3_70 [30.386499999974532, 'Low Stripper Liquid Level!!  Shutting down.']  22.4초
+31/435 b1700_onset3_70 [27.96349999998018, 'Low Stripper Liquid Level!!  Shutting down.']  23.4초
+32/435 b1690_alarm1_70 정지 없음  54.8초
+33/435 b1745_onset0_70 [32.53599999997333, 'High Stripper Liquid Level!!  Shutting down.']  24.6초
+34/435 b1695_onset1_70 정지 없음  53.8초
+35/435 b1745_onset1_70 [31.53349999997186, 'High Stripper Liquid Level!!  Shutting down.']  24.5초
+36/435 b1695_onset0_70 정지 없음  61.8초
+37/435 b1695_onset2_70 정지 없음  54.8초
+38/435 b1745_onset2_70 [31.587999999971732, 'High Stripper Liquid Level!!  Shutting down.']  22.6초
+39/435 b1695_alarm1_70 정지 없음  55.6초
+40/435 b1700_onset0_70 정지 없음  55.2초
+41/435 b1745_onset3_70 [32.51549999997323, 'High Stripper Liquid Level!!  Shutting down.']  22.3초
+42/435 b1700_onset1_70 정지 없음  63.3초
+43/435 b1700_onset2_70 정지 없음  66.0초
+44/435 b1745_alarm1_70 [33.963499999980144, 'High Stripper Liquid Level!!  Shutting down.']  27.7초
+45/435 b1750_onset0_70 [33.18199999997641, 'High Stripper Liquid Level!!  Shutting down.']  27.1초
+46/435 b1745_alarm3_70 [36.28049999999121, 'High Stripper Liquid Level!!  Shutting down.']  29.1초
+47/435 b1700_alarm1_70 정지 없음  57.0초
+48/435 b1750_onset2_70 [32.20099999997173, 'High Stripper Liquid Level!!  Shutting down.']  25.9초
+49/435 b1750_onset3_70 [33.24599999997672, 'High Stripper Liquid Level!!  Shutting down.']  27.4초
+50/435 b1750_onset1_70 [32.12149999997135, 'High Stripper Liquid Level!!  Shutting down.']  32.8초
+51/435 b1755_onset0_70 [31.441999999972072, 'High Stripper Liquid Level!!  Shutting down.']  28.2초
+52/435 b1750_alarm3_70 [36.993999999994614, 'High Stripper Liquid Level!!  Shutting down.']  36.4초
+53/435 b1750_alarm1_70 [34.73699999998384, 'High Stripper Liquid Level!!  Shutting down.']  37.1초
+54/435 b1755_onset1_70 [30.449999999974384, 'High Stripper Liquid Level!!  Shutting down.']  27.6초
+55/435 b1755_onset3_70 [31.543999999971835, 'High Stripper Liquid Level!!  Shutting down.']  28.7초
+56/435 b1760_onset0_70 [30.47799999997432, 'High Stripper Liquid Level!!  Shutting down.']  29.0초
+57/435 b1755_alarm1_70 [33.10549999997605, 'High Stripper Liquid Level!!  Shutting down.']  32.0초
+58/435 b1760_onset1_70 [29.345999999976957, 'High Stripper Liquid Level!!  Shutting down.']  28.6초
+59/435 b1755_onset2_70 [30.492999999974284, 'High Stripper Liquid Level!!  Shutting down.']  36.1초
+60/435 b1760_onset2_70 [30.450499999974383, 'High Stripper Liquid Level!!  Shutting down.']  28.1초
+61/435 b1755_alarm3_70 [35.57899999998786, 'High Stripper Liquid Level!!  Shutting down.']  34.1초
+62/435 b1760_alarm1_70 [32.35799999997248, 'High Stripper Liquid Level!!  Shutting down.']  26.0초
+63/435 b1805_onset1_70 [28.573999999978756, 'High Stripper Liquid Level!!  Shutting down.']  21.4초
+64/435 b1805_onset2_70 [28.669499999978534, 'High Stripper Liquid Level!!  Shutting down.']  20.9초
+65/435 b1805_onset0_70 [28.88099999997804, 'High Stripper Liquid Level!!  Shutting down.']  22.2초
+66/435 b1760_onset3_70 [31.692999999971487, 'High Stripper Liquid Level!!  Shutting down.']  34.0초
+67/435 b1805_onset3_70 [29.114999999977496, 'High Stripper Liquid Level!!  Shutting down.']  23.2초
+68/435 b1805_alarm1_70 [28.557999999978794, 'High Stripper Liquid Level!!  Shutting down.']  23.6초
+69/435 b1805_alarm3_70 [29.899499999975667, 'High Stripper Liquid Level!!  Shutting down.']  25.7초
+70/435 b1810_onset0_70 [33.46799999997778, 'High Stripper Liquid Level!!  Shutting down.']  28.9초
+71/435 b1810_onset2_70 [33.285499999976906, 'High Stripper Liquid Level!!  Shutting down.']  31.0초
+72/435 b1810_alarm1_70 [33.161499999976314, 'High Stripper Liquid Level!!  Shutting down.']  28.2초
+73/435 b1815_onset0_70 [30.538499999974178, 'High Stripper Liquid Level!!  Shutting down.']  29.8초
+74/435 b1810_onset1_70 [33.17749999997639, 'High Stripper Liquid Level!!  Shutting down.']  39.4초
+75/435 b1815_onset1_70 [30.24099999997487, 'High Stripper Liquid Level!!  Shutting down.']  31.4초
+76/435 b1810_alarm3_70 [34.41899999998232, 'High Stripper Liquid Level!!  Shutting down.']  34.2초
+77/435 b1810_onset3_70 [33.71699999997897, 'High Stripper Liquid Level!!  Shutting down.']  41.5초
+78/435 b1815_onset3_70 [30.787999999973596, 'High Stripper Liquid Level!!  Shutting down.']  27.0초
+79/435 b1815_onset2_70 [30.34399999997463, 'High Stripper Liquid Level!!  Shutting down.']  38.6초
+80/435 b1815_alarm1_70 [30.22449999997491, 'High Stripper Liquid Level!!  Shutting down.']  25.7초
+81/435 b1815_alarm3_70 [31.611499999971677, 'High Stripper Liquid Level!!  Shutting down.']  27.8초
+82/435 b1820_onset0_70 [34.75199999998391, 'High Stripper Liquid Level!!  Shutting down.']  33.8초
+83/435 b1820_onset2_70 [34.807999999984176, 'High Stripper Liquid Level!!  Shutting down.']  31.5초
+84/435 b1820_onset3_70 [36.064499999990176, 'High Stripper Liquid Level!!  Shutting down.']  30.9초
+85/435 b1820_onset1_70 [34.42099999998233, 'High Stripper Liquid Level!!  Shutting down.']  36.7초
+86/435 b1820_alarm3_70 [37.17149999999546, 'High Stripper Liquid Level!!  Shutting down.']  32.5초
+87/435 b1820_alarm1_70 [34.39849999998222, 'High Stripper Liquid Level!!  Shutting down.']  35.3초
+88/435 b1621_onset2_70 [43.56500000002599, 'High Stripper Liquid Level!!  Shutting down.']  38.4초
+89/435 b1621_onset3_70 [35.35099999998677, 'Low Stripper Liquid Level!!  Shutting down.']  45.0초
+90/435 b1626_onset3_70 [30.496499999974276, 'Low Stripper Liquid Level!!  Shutting down.']  28.7초
+91/435 b1626_onset2_70 [38.70000000000276, 'High Stripper Liquid Level!!  Shutting down.']  34.0초
+92/435 b1621_onset0_70 정지 없음  64.3초
+93/435 b1621_alarm1_70 정지 없음  59.3초
+94/435 b1631_onset2_70 [40.94150000001346, 'High Stripper Liquid Level!!  Shutting down.']  31.8초
+95/435 b1626_onset0_70 정지 없음  63.6초
+96/435 b1631_onset3_70 [32.74449999997432, 'Low Stripper Liquid Level!!  Shutting down.']  27.0초
+97/435 b1621_onset1_70 정지 없음  75.9초
+98/435 b1626_onset1_70 정지 없음  62.6초
+99/435 b1631_onset1_70 정지 없음  57.7초
+100/435 b1631_onset0_70 정지 없음  60.1초
+101/435 b1636_onset3_70 [30.673999999973862, 'Low Stripper Liquid Level!!  Shutting down.']  23.0초
+102/435 b1636_onset2_70 [38.8975000000037, 'High Stripper Liquid Level!!  Shutting down.']  30.8초
+103/435 b1626_alarm1_70 정지 없음  71.3초
+104/435 b1631_alarm1_70 정지 없음  51.8초
+105/435 b1636_onset0_70 정지 없음  51.9초
+106/435 b1681_onset3_70 [31.6874999999715, 'Low Stripper Liquid Level!!  Shutting down.']  25.9초
+107/435 b1636_onset1_70 정지 없음  58.5초
+108/435 b1686_onset3_70 [28.449499999979047, 'Low Stripper Liquid Level!!  Shutting down.']  21.6초
+109/435 b1636_alarm1_70 정지 없음  54.4초
+110/435 b1681_onset1_70 정지 없음  52.9초
+111/435 b1681_onset0_70 정지 없음  57.4초
+112/435 b1681_onset2_70 정지 없음  55.1초
+113/435 b1681_alarm1_70 정지 없음  57.3초
+114/435 b1686_onset0_70 정지 없음  52.5초
+115/435 b1686_onset1_70 정지 없음  52.5초
+116/435 b1691_onset3_70 [34.56799999998303, 'Low Stripper Liquid Level!!  Shutting down.']  27.8초
+117/435 b1686_onset2_70 정지 없음  60.6초
+118/435 b1686_alarm1_70 정지 없음  53.9초
+119/435 b1691_onset0_70 정지 없음  56.6초
+120/435 b1696_onset3_70 [35.34649999998675, 'Low Stripper Liquid Level!!  Shutting down.']  27.4초
+121/435 b1691_onset1_70 정지 없음  53.7초
+122/435 b1741_onset0_70 [30.114499999975166, 'High Stripper Liquid Level!!  Shutting down.']  22.3초
+123/435 b1691_onset2_70 정지 없음  52.2초
+124/435 b1741_onset1_70 [29.0699999999776, 'High Stripper Liquid Level!!  Shutting down.']  22.8초
+125/435 b1741_onset2_70 [29.106499999977515, 'High Stripper Liquid Level!!  Shutting down.']  20.4초
+126/435 b1691_alarm1_70 정지 없음  62.6초
+127/435 b1696_onset1_70 정지 없음  56.5초
+128/435 b1741_onset3_70 [30.08349999997524, 'High Stripper Liquid Level!!  Shutting down.']  22.8초
+129/435 b1696_onset0_70 정지 없음  63.2초
+130/435 b1741_alarm1_70 [31.482499999971978, 'High Stripper Liquid Level!!  Shutting down.']  21.8초
+131/435 b1741_alarm3_70 [33.92249999997995, 'High Stripper Liquid Level!!  Shutting down.']  24.0초
+132/435 b1696_onset2_70 정지 없음  53.0초
+133/435 b1746_onset1_70 [29.188499999977324, 'High Stripper Liquid Level!!  Shutting down.']  20.7초
+134/435 b1696_alarm1_70 정지 없음  55.0초
+135/435 b1746_onset0_70 [30.162999999975053, 'High Stripper Liquid Level!!  Shutting down.']  25.6초
+136/435 b1746_onset3_70 [29.94149999997557, 'High Stripper Liquid Level!!  Shutting down.']  22.4초
+137/435 b1746_onset2_70 [29.19399999997731, 'High Stripper Liquid Level!!  Shutting down.']  26.4초
+138/435 b1746_alarm1_70 [31.65299999997158, 'High Stripper Liquid Level!!  Shutting down.']  26.6초
+139/435 b1746_alarm3_70 [34.229499999981414, 'High Stripper Liquid Level!!  Shutting down.']  26.5초
+140/435 b1751_onset0_70 [32.619499999973726, 'High Stripper Liquid Level!!  Shutting down.']  26.1초
+141/435 b1751_onset2_70 [31.765999999971317, 'High Stripper Liquid Level!!  Shutting down.']  24.9초
+142/435 b1751_onset1_70 [31.58049999997175, 'High Stripper Liquid Level!!  Shutting down.']  27.1초
+143/435 b1751_onset3_70 [32.9064999999751, 'High Stripper Liquid Level!!  Shutting down.']  25.5초
+144/435 b1751_alarm1_70 [34.18899999998122, 'High Stripper Liquid Level!!  Shutting down.']  26.4초
+145/435 b1756_onset0_70 [31.905499999970992, 'High Stripper Liquid Level!!  Shutting down.']  24.1초
+146/435 b1756_onset2_70 [32.258999999972005, 'High Stripper Liquid Level!!  Shutting down.']  23.9초
+147/435 b1751_alarm3_70 [36.47749999999215, 'High Stripper Liquid Level!!  Shutting down.']  27.7초
+148/435 b1756_onset1_70 [30.85499999997344, 'High Stripper Liquid Level!!  Shutting down.']  25.5초
+149/435 b1756_onset3_70 [33.4934999999779, 'High Stripper Liquid Level!!  Shutting down.']  26.2초
+150/435 b1801_onset0_70 [33.26749999997682, 'High Stripper Liquid Level!!  Shutting down.']  23.2초
+151/435 b1801_onset1_70 [32.95999999997535, 'High Stripper Liquid Level!!  Shutting down.']  22.6초
+152/435 b1801_onset2_70 [33.0749999999759, 'High Stripper Liquid Level!!  Shutting down.']  22.6초
+153/435 b1756_alarm1_70 [33.75899999997917, 'High Stripper Liquid Level!!  Shutting down.']  25.3초
+154/435 b1806_onset0_70 [29.11699999997749, 'High Stripper Liquid Level!!  Shutting down.']  22.0초
+155/435 b1801_alarm1_70 [32.94649999997529, 'High Stripper Liquid Level!!  Shutting down.']  24.6초
+156/435 b1806_onset1_70 [28.831999999978155, 'High Stripper Liquid Level!!  Shutting down.']  22.7초
+157/435 b1806_onset2_70 [28.9414999999779, 'High Stripper Liquid Level!!  Shutting down.']  23.0초
+158/435 b1801_onset3_70 [33.553499999978186, 'High Stripper Liquid Level!!  Shutting down.']  27.8초
+159/435 b1801_alarm3_70 [34.44999999998247, 'High Stripper Liquid Level!!  Shutting down.']  27.0초
+160/435 b1806_onset3_70 [29.368499999976905, 'High Stripper Liquid Level!!  Shutting down.']  28.1초
+161/435 b1806_alarm1_70 [28.81749999997819, 'High Stripper Liquid Level!!  Shutting down.']  23.5초
+162/435 b1806_alarm3_70 [29.9279999999756, 'High Stripper Liquid Level!!  Shutting down.']  24.2초
+163/435 b1811_onset0_70 [31.51149999997191, 'High Stripper Liquid Level!!  Shutting down.']  26.7초
+164/435 b1811_onset1_70 [31.20649999997262, 'High Stripper Liquid Level!!  Shutting down.']  26.1초
+165/435 b1811_alarm1_70 [31.191999999972655, 'High Stripper Liquid Level!!  Shutting down.']  28.7초
+166/435 b1811_alarm3_70 [32.49899999997315, 'High Stripper Liquid Level!!  Shutting down.']  27.5초
+167/435 b1811_onset3_70 [31.74299999997137, 'High Stripper Liquid Level!!  Shutting down.']  29.0초
+168/435 b1811_onset2_70 [31.306499999972388, 'High Stripper Liquid Level!!  Shutting down.']  34.0초
+169/435 b1816_onset2_70 [33.305499999977, 'High Stripper Liquid Level!!  Shutting down.']  27.1초
+170/435 b1816_onset1_70 [32.629499999973774, 'High Stripper Liquid Level!!  Shutting down.']  28.8초
+171/435 b1816_onset0_70 [32.997999999975534, 'High Stripper Liquid Level!!  Shutting down.']  31.7초
+172/435 b1816_alarm1_70 [32.608499999973674, 'High Stripper Liquid Level!!  Shutting down.']  27.2초
+173/435 b1816_onset3_70 [34.69499999998364, 'High Stripper Liquid Level!!  Shutting down.']  30.5초
+174/435 b1816_alarm3_70 [35.49399999998745, 'High Stripper Liquid Level!!  Shutting down.']  32.3초
+175/435 b1622_onset3_70 [29.916499999975628, 'Low Stripper Liquid Level!!  Shutting down.']  22.7초
+176/435 b1622_onset2_70 [38.095999999999876, 'High Stripper Liquid Level!!  Shutting down.']  27.6초
+177/435 b1627_onset2_70 [40.10300000000946, 'High Stripper Liquid Level!!  Shutting down.']  31.5초
+178/435 b1627_onset3_70 [31.86849999997108, 'Low Stripper Liquid Level!!  Shutting down.']  29.3초
+179/435 b1622_onset1_70 정지 없음  57.2초
+180/435 b1632_onset3_70 [27.82949999998049, 'Low Stripper Liquid Level!!  Shutting down.']  22.3초
+181/435 b1622_onset0_70 정지 없음  58.8초
+182/435 b1632_onset2_70 [36.02499999998999, 'High Stripper Liquid Level!!  Shutting down.']  27.7초
+183/435 b1622_alarm1_70 정지 없음  59.7초
+184/435 b1627_onset1_70 정지 없음  58.1초
+185/435 b1627_onset0_70 정지 없음  64.1초
+186/435 b1627_alarm1_70 정지 없음  59.3초
+187/435 b1632_onset0_70 정지 없음  59.4초
+188/435 b1637_onset3_70 [28.234999999979546, 'Low Stripper Liquid Level!!  Shutting down.']  26.3초
+189/435 b1637_onset2_70 [36.474999999992136, 'High Stripper Liquid Level!!  Shutting down.']  32.8초
+190/435 b1632_onset1_70 정지 없음  64.2초
+191/435 b1632_alarm1_70 정지 없음  59.1초
+192/435 b1682_onset3_70 [35.1274999999857, 'Low Stripper Liquid Level!!  Shutting down.']  29.7초
+193/435 b1637_onset0_70 정지 없음  63.3초
+194/435 b1637_onset1_70 정지 없음  58.0초
+195/435 b1637_alarm1_70 정지 없음  58.8초
+196/435 b1682_onset1_70 정지 없음  58.0초
+197/435 b1682_onset0_70 정지 없음  61.4초
+198/435 b1687_onset3_70 [34.149999999981034, 'Low Stripper Liquid Level!!  Shutting down.']  28.7초
+199/435 b1682_alarm1_70 정지 없음  62.1초
+200/435 b1682_onset2_70 정지 없음  70.1초
+201/435 b1687_onset0_70 정지 없음  64.6초
+202/435 b1692_onset3_70 [31.15049999997275, 'Low Stripper Liquid Level!!  Shutting down.']  28.0초
+203/435 b1687_onset1_70 정지 없음  66.0초
+204/435 b1687_onset2_70 정지 없음  73.4초
+205/435 b1692_onset0_70 정지 없음  63.3초
+206/435 b1697_onset3_70 [29.054499999977637, 'Low Stripper Liquid Level!!  Shutting down.']  23.5초
+207/435 b1687_alarm1_70 정지 없음  71.1초
+208/435 b1692_onset1_70 정지 없음  62.0초
+209/435 b1692_onset2_70 정지 없음  62.2초
+210/435 b1742_onset0_70 [35.88999999998934, 'High Stripper Liquid Level!!  Shutting down.']  29.1초
+211/435 b1692_alarm1_70 정지 없음  65.5초
+212/435 b1697_onset0_70 정지 없음  67.0초
+213/435 b1742_onset2_70 [34.82999999998428, 'High Stripper Liquid Level!!  Shutting down.']  31.1초
+214/435 b1742_onset1_70 [34.83199999998429, 'High Stripper Liquid Level!!  Shutting down.']  33.1초
+215/435 b1747_onset0_70 [29.11699999997749, 'High Stripper Liquid Level!!  Shutting down.']  24.4초
+216/435 b1697_onset1_70 정지 없음  65.8초
+217/435 b1742_onset3_70 [35.84299999998912, 'High Stripper Liquid Level!!  Shutting down.']  33.8초
+218/435 b1742_alarm1_70 [37.3259999999962, 'High Stripper Liquid Level!!  Shutting down.']  34.3초
+219/435 b1742_alarm3_70 [39.70300000000755, 'High Stripper Liquid Level!!  Shutting down.']  31.3초
+220/435 b1747_onset1_70 [28.157999999979726, 'High Stripper Liquid Level!!  Shutting down.']  23.8초
+221/435 b1697_onset2_70 정지 없음  69.8초
+222/435 b1697_alarm1_70 정지 없음  60.8초
+223/435 b1747_onset2_70 [28.167999999979703, 'High Stripper Liquid Level!!  Shutting down.']  23.5초
+224/435 b1747_onset3_70 [28.832999999978153, 'High Stripper Liquid Level!!  Shutting down.']  23.1초
+225/435 b1747_alarm1_70 [30.500499999974267, 'High Stripper Liquid Level!!  Shutting down.']  22.5초
+226/435 b1747_alarm3_70 [32.719999999974206, 'High Stripper Liquid Level!!  Shutting down.']  24.3초
+227/435 b1752_onset0_70 [33.49199999997789, 'High Stripper Liquid Level!!  Shutting down.']  28.6초
+228/435 b1752_onset1_70 [32.43949999997287, 'High Stripper Liquid Level!!  Shutting down.']  29.5초
+229/435 b1752_onset2_70 [32.51749999997324, 'High Stripper Liquid Level!!  Shutting down.']  29.1초
+230/435 b1752_alarm1_70 [35.12899999998571, 'High Stripper Liquid Level!!  Shutting down.']  30.8초
+231/435 b1752_onset3_70 [33.67549999997877, 'High Stripper Liquid Level!!  Shutting down.']  32.9초
+232/435 b1752_alarm3_70 [37.47949999999693, 'High Stripper Liquid Level!!  Shutting down.']  33.7초
+233/435 b1757_onset0_70 [35.705999999988464, 'High Stripper Liquid Level!!  Shutting down.']  33.8초
+234/435 b1757_onset1_70 [34.51549999998278, 'High Stripper Liquid Level!!  Shutting down.']  31.6초
+235/435 b1757_onset2_70 [35.905499999989416, 'High Stripper Liquid Level!!  Shutting down.']  29.7초
+236/435 b1757_onset3_70 [37.10849999999516, 'High Stripper Liquid Level!!  Shutting down.']  30.4초
+237/435 b1802_onset0_70 [32.101999999971255, 'High Stripper Liquid Level!!  Shutting down.']  26.4초
+238/435 b1757_alarm1_70 [37.46599999999687, 'High Stripper Liquid Level!!  Shutting down.']  30.0초
+239/435 b1802_onset1_70 [31.81249999997121, 'High Stripper Liquid Level!!  Shutting down.']  25.7초
+240/435 b1802_onset2_70 [31.93199999997093, 'High Stripper Liquid Level!!  Shutting down.']  25.6초
+241/435 b1802_onset3_70 [32.37549999997256, 'High Stripper Liquid Level!!  Shutting down.']  25.0초
+242/435 b1802_alarm1_70 [31.79949999997124, 'High Stripper Liquid Level!!  Shutting down.']  24.0초
+243/435 b1802_alarm3_70 [33.123999999976135, 'High Stripper Liquid Level!!  Shutting down.']  25.3초
+244/435 b1807_onset0_70 [30.950999999973217, 'High Stripper Liquid Level!!  Shutting down.']  23.8초
+245/435 b1807_onset2_70 [30.77849999997362, 'High Stripper Liquid Level!!  Shutting down.']  24.7초
+246/435 b1807_onset1_70 [30.67449999997386, 'High Stripper Liquid Level!!  Shutting down.']  28.4초
+247/435 b1807_alarm1_70 [30.660499999973894, 'High Stripper Liquid Level!!  Shutting down.']  27.5초
+248/435 b1812_onset0_70 [29.579999999976412, 'High Stripper Liquid Level!!  Shutting down.']  26.2초
+249/435 b1807_alarm3_70 [31.728499999971405, 'High Stripper Liquid Level!!  Shutting down.']  28.1초
+250/435 b1807_onset3_70 [31.19799999997264, 'High Stripper Liquid Level!!  Shutting down.']  31.1초
+251/435 b1812_onset1_70 [29.26799999997714, 'High Stripper Liquid Level!!  Shutting down.']  24.1초
+252/435 b1812_onset2_70 [29.368499999976905, 'High Stripper Liquid Level!!  Shutting down.']  23.3초
+253/435 b1812_onset3_70 [29.871499999975732, 'High Stripper Liquid Level!!  Shutting down.']  23.2초
+254/435 b1812_alarm1_70 [29.24999999997718, 'High Stripper Liquid Level!!  Shutting down.']  22.5초
+255/435 b1817_onset0_70 [30.270499999974803, 'High Stripper Liquid Level!!  Shutting down.']  24.7초
+256/435 b1812_alarm3_70 [30.88499999997337, 'High Stripper Liquid Level!!  Shutting down.']  26.2초
+257/435 b1817_onset1_70 [29.90699999997565, 'High Stripper Liquid Level!!  Shutting down.']  24.9초
+258/435 b1817_alarm1_70 [29.884499999975702, 'High Stripper Liquid Level!!  Shutting down.']  23.3초
+259/435 b1817_onset2_70 [30.43499999997442, 'High Stripper Liquid Level!!  Shutting down.']  27.3초
+260/435 b1817_onset3_70 [31.740999999971375, 'High Stripper Liquid Level!!  Shutting down.']  24.9초
+261/435 b1817_alarm3_70 [32.685999999974044, 'High Stripper Liquid Level!!  Shutting down.']  24.7초
+262/435 b1623_onset3_70 [34.62249999998329, 'Low Stripper Liquid Level!!  Shutting down.']  27.8초
+263/435 b1623_onset2_70 [42.802000000022346, 'High Stripper Liquid Level!!  Shutting down.']  36.0초
+264/435 b1628_onset3_70 [33.915499999979914, 'Low Stripper Liquid Level!!  Shutting down.']  28.8초
+265/435 b1628_onset2_70 [42.14950000001923, 'High Stripper Liquid Level!!  Shutting down.']  34.8초
+266/435 b1623_onset1_70 정지 없음  59.3초
+267/435 b1633_onset3_70 [29.06649999997761, 'Low Stripper Liquid Level!!  Shutting down.']  23.1초
+268/435 b1633_onset2_70 [37.31099999999613, 'High Stripper Liquid Level!!  Shutting down.']  32.7초
+269/435 b1623_onset0_70 정지 없음  67.4초
+270/435 b1623_alarm1_70 정지 없음  61.1초
+271/435 b1628_onset1_70 정지 없음  60.8초
+272/435 b1628_onset0_70 정지 없음  64.5초
+273/435 b1633_onset0_70 정지 없음  60.5초
+274/435 b1633_onset1_70 정지 없음  61.6초
+275/435 b1628_alarm1_70 정지 없음  66.9초
+276/435 b1638_onset3_70 [27.729999999980723, 'Low Stripper Liquid Level!!  Shutting down.']  24.8초
+277/435 b1638_onset2_70 [35.98149999998978, 'High Stripper Liquid Level!!  Shutting down.']  31.1초
+278/435 b1683_onset3_70 [28.04849999997998, 'Low Stripper Liquid Level!!  Shutting down.']  20.3초
+279/435 b1638_onset0_70 정지 없음  58.4초
+280/435 b1633_alarm1_70 정지 없음  60.2초
+281/435 b1638_onset1_70 정지 없음  59.8초
+282/435 b1683_onset0_70 정지 없음  57.6초
+283/435 b1688_onset3_70 [29.210999999977272, 'Low Stripper Liquid Level!!  Shutting down.']  22.5초
+284/435 b1683_onset1_70 정지 없음  52.8초
+285/435 b1638_alarm1_70 정지 없음  60.9초
+286/435 b1683_onset2_70 정지 없음  62.9초
+287/435 b1683_alarm1_70 정지 없음  55.9초
+288/435 b1688_onset1_70 정지 없음  54.3초
+289/435 b1688_onset0_70 정지 없음  55.0초
+290/435 b1688_onset2_70 정지 없음  51.4초
+291/435 b1693_onset3_70 [35.161499999985864, 'Low Stripper Liquid Level!!  Shutting down.']  25.3초
+292/435 b1688_alarm1_70 정지 없음  54.5초
+293/435 b1693_onset0_70 정지 없음  53.7초
+294/435 b1698_onset3_70 [29.698499999976136, 'Low Stripper Liquid Level!!  Shutting down.']  21.3초
+295/435 b1743_onset0_70 [33.39949999997745, 'High Stripper Liquid Level!!  Shutting down.']  23.5초
+296/435 b1693_onset1_70 정지 없음  54.0초
+297/435 b1743_onset1_70 [32.40299999997269, 'High Stripper Liquid Level!!  Shutting down.']  25.1초
+298/435 b1693_onset2_70 정지 없음  55.6초
+299/435 b1693_alarm1_70 정지 없음  54.4초
+300/435 b1698_onset0_70 정지 없음  59.3초
+301/435 b1743_onset2_70 [32.432999999972836, 'High Stripper Liquid Level!!  Shutting down.']  23.0초
+302/435 b1743_onset3_70 [33.10149999997603, 'High Stripper Liquid Level!!  Shutting down.']  25.0초
+303/435 b1743_alarm1_70 [34.901999999984625, 'High Stripper Liquid Level!!  Shutting down.']  26.9초
+304/435 b1698_onset2_70 정지 없음  51.5초
+305/435 b1698_onset1_70 정지 없음  56.2초
+306/435 b1748_onset1_70 [28.124499999979804, 'High Stripper Liquid Level!!  Shutting down.']  19.3초
+307/435 b1748_onset0_70 [29.135999999977447, 'High Stripper Liquid Level!!  Shutting down.']  20.4초
+308/435 b1743_alarm3_70 [37.282999999995994, 'High Stripper Liquid Level!!  Shutting down.']  28.2초
+309/435 b1698_alarm1_70 정지 없음  52.4초
+310/435 b1748_onset3_70 [29.028499999977697, 'High Stripper Liquid Level!!  Shutting down.']  22.5초
+311/435 b1748_onset2_70 [28.084999999979896, 'High Stripper Liquid Level!!  Shutting down.']  23.6초
+312/435 b1748_alarm3_70 [32.99949999997554, 'High Stripper Liquid Level!!  Shutting down.']  25.4초
+313/435 b1748_alarm1_70 [30.47349999997433, 'High Stripper Liquid Level!!  Shutting down.']  26.4초
+314/435 b1753_onset0_70 [35.05599999998536, 'High Stripper Liquid Level!!  Shutting down.']  26.6초
+315/435 b1753_onset1_70 [34.024499999980435, 'High Stripper Liquid Level!!  Shutting down.']  25.0초
+316/435 b1753_onset2_70 [34.26199999998157, 'High Stripper Liquid Level!!  Shutting down.']  24.3초
+317/435 b1758_onset1_70 [27.610499999981002, 'High Stripper Liquid Level!!  Shutting down.']  21.0초
+318/435 b1758_onset0_70 [28.793499999978245, 'High Stripper Liquid Level!!  Shutting down.']  21.2초
+319/435 b1753_alarm1_70 [36.740999999993406, 'High Stripper Liquid Level!!  Shutting down.']  26.0초
+320/435 b1753_onset3_70 [35.49749999998747, 'High Stripper Liquid Level!!  Shutting down.']  28.5초
+321/435 b1758_onset2_70 [28.836999999978143, 'High Stripper Liquid Level!!  Shutting down.']  21.3초
+322/435 b1753_alarm3_70 [38.88500000000364, 'High Stripper Liquid Level!!  Shutting down.']  29.0초
+323/435 b1758_onset3_70 [30.128499999975134, 'High Stripper Liquid Level!!  Shutting down.']  22.7초
+324/435 b1758_alarm1_70 [30.637999999973946, 'High Stripper Liquid Level!!  Shutting down.']  20.7초
+325/435 b1803_onset0_70 [35.33199999998668, 'High Stripper Liquid Level!!  Shutting down.']  26.8초
+326/435 b1803_onset1_70 [35.031999999985246, 'High Stripper Liquid Level!!  Shutting down.']  26.5초
+327/435 b1803_onset3_70 [35.57799999998785, 'High Stripper Liquid Level!!  Shutting down.']  26.5초
+328/435 b1803_onset2_70 [35.146999999985795, 'High Stripper Liquid Level!!  Shutting down.']  27.4초
+329/435 b1803_alarm3_70 [36.185999999990756, 'High Stripper Liquid Level!!  Shutting down.']  27.4초
+330/435 b1803_alarm1_70 [35.02099999998519, 'High Stripper Liquid Level!!  Shutting down.']  28.0초
+331/435 b1808_onset0_70 [34.75649999998393, 'High Stripper Liquid Level!!  Shutting down.']  27.7초
+332/435 b1808_onset2_70 [34.59949999998318, 'High Stripper Liquid Level!!  Shutting down.']  27.3초
+333/435 b1808_onset3_70 [35.025499999985215, 'High Stripper Liquid Level!!  Shutting down.']  27.5초
+334/435 b1808_alarm1_70 [34.46599999998254, 'High Stripper Liquid Level!!  Shutting down.']  26.4초
+335/435 b1808_onset1_70 [34.4779999999826, 'High Stripper Liquid Level!!  Shutting down.']  29.5초
+336/435 b1808_alarm3_70 [35.55399999998774, 'High Stripper Liquid Level!!  Shutting down.']  28.0초
+337/435 b1813_onset0_70 [29.255499999977168, 'High Stripper Liquid Level!!  Shutting down.']  23.5초
+338/435 b1813_onset2_70 [29.06149999997762, 'High Stripper Liquid Level!!  Shutting down.']  20.2초
+339/435 b1813_onset1_70 [28.961499999977853, 'High Stripper Liquid Level!!  Shutting down.']  21.3초
+340/435 b1813_alarm1_70 [28.94599999997789, 'High Stripper Liquid Level!!  Shutting down.']  19.8초
+341/435 b1813_onset3_70 [29.557499999976464, 'High Stripper Liquid Level!!  Shutting down.']  21.4초
+342/435 b1813_alarm3_70 [30.450999999974382, 'High Stripper Liquid Level!!  Shutting down.']  21.3초
+343/435 b1818_onset0_70 [33.26549999997681, 'High Stripper Liquid Level!!  Shutting down.']  21.0초
+344/435 b1818_onset2_70 [33.17049999997636, 'High Stripper Liquid Level!!  Shutting down.']  25.0초
+345/435 b1818_onset1_70 [32.91749999997515, 'High Stripper Liquid Level!!  Shutting down.']  25.9초
+346/435 b1818_onset3_70 [34.495499999982684, 'High Stripper Liquid Level!!  Shutting down.']  27.1초
+347/435 b1818_alarm1_70 [32.90049999997507, 'High Stripper Liquid Level!!  Shutting down.']  27.0초
+348/435 b1624_onset3_70 [29.021499999977713, 'Low Stripper Liquid Level!!  Shutting down.']  19.3초
+349/435 b1818_alarm3_70 [35.84149999998911, 'High Stripper Liquid Level!!  Shutting down.']  30.4초
+350/435 b1624_onset2_70 [37.25649999999587, 'High Stripper Liquid Level!!  Shutting down.']  29.4초
+351/435 b1629_onset3_70 [29.672999999976195, 'Low Stripper Liquid Level!!  Shutting down.']  20.6초
+352/435 b1629_onset2_70 [37.92099999999904, 'High Stripper Liquid Level!!  Shutting down.']  28.1초
+353/435 b1624_onset1_70 정지 없음  48.7초
+354/435 b1634_onset3_70 [27.99349999998011, 'Low Stripper Liquid Level!!  Shutting down.']  19.9초
+355/435 b1634_onset2_70 [36.26699999999114, 'High Stripper Liquid Level!!  Shutting down.']  29.7초
+356/435 b1629_onset0_70 정지 없음  54.5초
+357/435 b1624_alarm1_70 정지 없음  55.7초
+358/435 b1629_onset1_70 정지 없음  51.1초
+359/435 b1624_onset0_70 정지 없음  58.8초
+360/435 b1629_alarm1_70 정지 없음  54.0초
+361/435 b1634_onset0_70 정지 없음  57.3초
+362/435 b1634_onset1_70 정지 없음  54.3초
+363/435 b1639_onset2_70 [36.71249999999327, 'High Stripper Liquid Level!!  Shutting down.']  27.2초
+364/435 b1639_onset3_70 [28.50849999997891, 'Low Stripper Liquid Level!!  Shutting down.']  21.0초
+365/435 b1634_alarm1_70 정지 없음  53.6초
+366/435 b1684_onset3_70 [27.71399999998076, 'Low Stripper Liquid Level!!  Shutting down.']  18.6초
+367/435 b1639_onset0_70 정지 없음  55.4초
+368/435 b1639_onset1_70 정지 없음  51.3초
+369/435 b1684_onset0_70 정지 없음  49.1초
+370/435 b1684_onset1_70 정지 없음  49.2초
+371/435 b1689_onset3_70 [29.968499999975506, 'Low Stripper Liquid Level!!  Shutting down.']  20.0초
+372/435 b1639_alarm1_70 정지 없음  51.7초
+373/435 b1684_onset2_70 정지 없음  52.5초
+374/435 b1684_alarm1_70 정지 없음  48.1초
+375/435 b1689_onset0_70 정지 없음  48.0초
+376/435 b1689_onset1_70 정지 없음  46.9초
+377/435 b1694_onset3_70 [30.3149999999747, 'Low Stripper Liquid Level!!  Shutting down.']  17.4초
+378/435 b1689_onset2_70 정지 없음  49.2초
+379/435 b1689_alarm1_70 정지 없음  45.9초
+380/435 b1694_onset0_70 정지 없음  43.4초
+381/435 b1699_onset3_70 [29.106999999977514, 'Low Stripper Liquid Level!!  Shutting down.']  18.2초
+382/435 b1694_onset1_70 정지 없음  43.3초
+383/435 b1744_onset0_70 [34.61449999998325, 'High Stripper Liquid Level!!  Shutting down.']  21.2초
+384/435 b1744_onset1_70 [33.58549999997834, 'High Stripper Liquid Level!!  Shutting down.']  20.8초
+385/435 b1694_onset2_70 정지 없음  42.9초
+386/435 b1694_alarm1_70 정지 없음  43.5초
+387/435 b1699_onset0_70 정지 없음  43.1초
+388/435 b1744_onset2_70 [33.62699999997854, 'High Stripper Liquid Level!!  Shutting down.']  19.8초
+389/435 b1699_onset1_70 정지 없음  44.6초
+390/435 b1744_onset3_70 [34.50449999998273, 'High Stripper Liquid Level!!  Shutting down.']  19.9초
+391/435 b1744_alarm1_70 [36.2154999999909, 'High Stripper Liquid Level!!  Shutting down.']  20.6초
+392/435 b1749_onset0_70 [31.955499999970876, 'High Stripper Liquid Level!!  Shutting down.']  18.4초
+393/435 b1699_onset2_70 정지 없음  43.1초
+394/435 b1744_alarm3_70 [38.68950000000271, 'High Stripper Liquid Level!!  Shutting down.']  22.2초
+395/435 b1699_alarm1_70 정지 없음  43.0초
+396/435 b1749_onset1_70 [30.959999999973196, 'High Stripper Liquid Level!!  Shutting down.']  18.4초
+397/435 b1749_onset2_70 [30.99699999997311, 'High Stripper Liquid Level!!  Shutting down.']  17.8초
+398/435 b1749_onset3_70 [31.892499999971022, 'High Stripper Liquid Level!!  Shutting down.']  18.6초
+399/435 b1749_alarm1_70 [33.42299999997756, 'High Stripper Liquid Level!!  Shutting down.']  19.3초
+400/435 b1754_onset0_70 [29.770999999975967, 'High Stripper Liquid Level!!  Shutting down.']  17.8초
+401/435 b1749_alarm3_70 [35.97749999998976, 'High Stripper Liquid Level!!  Shutting down.']  21.0초
+402/435 b1754_onset1_70 [28.807499999978212, 'High Stripper Liquid Level!!  Shutting down.']  16.6초
+403/435 b1754_onset2_70 [28.819999999978183, 'High Stripper Liquid Level!!  Shutting down.']  16.8초
+404/435 b1754_onset3_70 [29.888499999975693, 'High Stripper Liquid Level!!  Shutting down.']  17.2초
+405/435 b1754_alarm1_70 [31.432999999972093, 'High Stripper Liquid Level!!  Shutting down.']  18.1초
+406/435 b1759_onset0_70 [32.070499999971105, 'High Stripper Liquid Level!!  Shutting down.']  18.5초
+407/435 b1754_alarm3_70 [33.860999999979654, 'High Stripper Liquid Level!!  Shutting down.']  19.5초
+408/435 b1759_onset1_70 [31.308999999972382, 'High Stripper Liquid Level!!  Shutting down.']  18.9초
+409/435 b1759_onset2_70 [32.68349999997403, 'High Stripper Liquid Level!!  Shutting down.']  18.9초
+410/435 b1759_onset3_70 [33.917999999979926, 'High Stripper Liquid Level!!  Shutting down.']  20.1초
+411/435 b1759_alarm1_70 [33.96499999998015, 'High Stripper Liquid Level!!  Shutting down.']  20.6초
+412/435 b1804_onset0_70 [35.881999999989304, 'High Stripper Liquid Level!!  Shutting down.']  21.7초
+413/435 b1804_onset1_70 [35.58349999998788, 'High Stripper Liquid Level!!  Shutting down.']  21.0초
+414/435 b1804_onset2_70 [35.697999999988426, 'High Stripper Liquid Level!!  Shutting down.']  20.9초
+415/435 b1804_onset3_70 [36.13799999999053, 'High Stripper Liquid Level!!  Shutting down.']  21.4초
+416/435 b1809_onset1_70 [28.068999999979933, 'High Stripper Liquid Level!!  Shutting down.']  16.7초
+417/435 b1809_onset0_70 [28.363999999979246, 'High Stripper Liquid Level!!  Shutting down.']  16.9초
+418/435 b1804_alarm1_70 [35.57099999998782, 'High Stripper Liquid Level!!  Shutting down.']  21.2초
+419/435 b1809_onset2_70 [28.17299999997969, 'High Stripper Liquid Level!!  Shutting down.']  17.5초
+420/435 b1809_onset3_70 [28.595499999978706, 'High Stripper Liquid Level!!  Shutting down.']  17.1초
+421/435 b1804_alarm3_70 [36.87949999999407, 'High Stripper Liquid Level!!  Shutting down.']  21.9초
+422/435 b1809_alarm1_70 [28.054499999979967, 'High Stripper Liquid Level!!  Shutting down.']  16.5초
+423/435 b1809_alarm3_70 [29.118499999977487, 'High Stripper Liquid Level!!  Shutting down.']  17.8초
+424/435 b1814_onset0_70 [33.63199999997856, 'High Stripper Liquid Level!!  Shutting down.']  20.6초
+425/435 b1814_onset1_70 [33.337499999977155, 'High Stripper Liquid Level!!  Shutting down.']  19.8초
+426/435 b1814_onset2_70 [33.44349999997766, 'High Stripper Liquid Level!!  Shutting down.']  19.5초
+427/435 b1814_onset3_70 [34.101999999980805, 'High Stripper Liquid Level!!  Shutting down.']  19.7초
+428/435 b1814_alarm1_70 [33.324999999977095, 'High Stripper Liquid Level!!  Shutting down.']  18.3초
+429/435 b1819_onset0_70 [32.55749999997343, 'High Stripper Liquid Level!!  Shutting down.']  17.8초
+430/435 b1814_alarm3_70 [35.23799999998623, 'High Stripper Liquid Level!!  Shutting down.']  19.1초
+431/435 b1819_onset1_70 [32.18949999997167, 'High Stripper Liquid Level!!  Shutting down.']  18.0초
+432/435 b1819_onset2_70 [32.92649999997519, 'High Stripper Liquid Level!!  Shutting down.']  17.8초
+433/435 b1819_onset3_70 [34.327999999981884, 'High Stripper Liquid Level!!  Shutting down.']  17.2초
+434/435 b1819_alarm1_70 [32.16149999997154, 'High Stripper Liquid Level!!  Shutting down.']  15.7초
+435/435 b1819_alarm3_70 [35.060999999985384, 'High Stripper Liquid Level!!  Shutting down.']  15.1초
+끝: 돌릴 것 435 = 정상으로 끝남 435 + 엔진 오류 0

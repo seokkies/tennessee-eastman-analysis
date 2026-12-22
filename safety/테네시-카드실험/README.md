@@ -22,12 +22,12 @@
 
 ## 다시 돌리기
 
-표만 다시 만들 때는 pandas 만 있으면 되고 `py stage2/테네시-카드실험/요약.py` 한 줄이다.
+표만 다시 만들 때는 pandas 만 있으면 되고 `py safety/테네시-카드실험/요약.py` 한 줄이다.
 
 운전부터 다시 돌리려면 Docker 가 필요하다. 저장소 맨 위 폴더에서 Git Bash 로 돌린다. 8개 동시에 카드 실험은 약 10분, 경계 실험은 20분 안팎, 72시간 확인은 1분, 6시간 최고 압력은 5분 걸렸다. `tee` 가 `logs/` 의 기록을 같은 이름으로 다시 만든다.
 
 ```
-O="$(pwd -W)/stage2/테네시-카드실험"
+O="$(pwd -W)/safety/테네시-카드실험"
 export MSYS_NO_PATHCONV=1 PYTHONIOENCODING=utf-8
 docker build -t process-data-trust:stage1 stage1
 docker run -d --name tep-cards --cpus 8 --memory 2g process-data-trust:stage1 sleep infinity
