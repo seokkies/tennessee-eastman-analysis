@@ -10,6 +10,7 @@ RUN pip install --no-cache-dir XlsxWriter==3.3.6
 WORKDIR /work
 COPY stage1/sim.py stage1/tables/runs.csv live/conditions.py live/forecast.py live/predict.py live/server.py live/workbook.py live/index.html live/plant3d.js live/test_live.py live/test_conditions.py live/test_forecast.py ./
 COPY live/model ./model
+COPY stage1/tables/unit1.csv stage1/tables/unit2.csv stage1/tables/unit3.csv stage1/tables/unit4.csv ./tables/
 EXPOSE 8030
 # 컨테이너 안에서는 모든 주소로 열고, 밖으로는 docker run 의 -p 127.0.0.1 로 막는다
 CMD ["python", "server.py", "--host", "0.0.0.0"]

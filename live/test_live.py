@@ -4,6 +4,7 @@ import json
 import re
 import subprocess
 import sys
+import tempfile
 import time
 import urllib.error
 import urllib.request
@@ -13,8 +14,9 @@ from xml.etree import ElementTree
 
 import numpy as np
 
-from conditions import COLUMNS, DEFAULTS, PRESETS, REPRESENTATIVE, VARIABLES
-from server import DT, EVERY, Plant
+from conditions import CARDS, COLUMNS, DEFAULTS, PRESETS, REPRESENTATIVE, VARIABLES, card_values
+import server
+from server import DT, EVERY, RECORD, STOPS, VALVES, Monitor, Plant, _rule_entry, compute_onset_h, load_unit_normal, shown_pressure_alarm
 
 URL = "http://127.0.0.1:8030"
 ACCIDENT = {**DEFAULTS, **REPRESENTATIVE}
@@ -304,10 +306,191 @@ def check_stops():
     check("감산해도 손대지 않은 쪽은 19.87시간 정지", stopped_at(s["reference"], 19.87))
 
 
+TEMP = "reactor_temperature"
+
+
+def small_monitor(controls=DEFAULTS):
+    """평소 119~121(폭 2)인 반응기 온도 하나와, 시작 값 50% 라 평소 45~55% 로 보는 밸브 12개"""
+    rules = [_rule_entry(TEMP, "반응기 온도", "공정값", True, "℃", 120, 119, 121)]
+    return Monitor(1, rules, controls, {**{v: 50.0 for v in VALVES}, TEMP: 120.0, "feed_A_flow": 1.0})
+
+
+def feed(m, rows, t0, values, manual=None):
+    """t0 부터 0.01h 간격의 정규 줄을 rows 개 넣고 마지막 시각을 돌려준다. values 가 숫자면 온도 값."""
+    values = values if isinstance(values, dict) else {TEMP: values}
+    for i in range(rows):
+        t = round(t0 + i * 0.01, 4)
+        m.record_row(t, values, False, manual or {})
+    return t
+
+
+def lit(m, col=TEMP):
+    return m.col_state[col]["active"]
+
+
+def check_rows():
+    """Monitor 에 만든 줄을 직접 넣는다. 조건이 없으면 판정은 2h 뒤 줄부터, 25줄(15분) 이어지면 켠다."""
+    m = small_monitor()
+    t = feed(m, 24, 2.01, 123.0)
+    before = lit(m)
+    feed(m, 1, t + 0.01, 123.0)
+    check("범위 밖 24줄은 아직 안 켜지고 25줄째 켜짐", not before and lit(m))
+
+    m = small_monitor()
+    feed(m, 25, 2.00, 123.0)
+    before = lit(m)
+    feed(m, 1, 2.25, 123.0)
+    check("판정 시작 시각에 끝나는 줄은 세지 않음", not before and lit(m))
+
+    m = small_monitor()
+    feed(m, 40, 2.01, 122.0)
+    edge = lit(m)
+    m = small_monitor()
+    feed(m, 25, 2.01, 122.02)
+    check("폭의 0.5배만큼 벗어난 것은 안 켜지고 넘으면 켜짐", not edge and lit(m))
+
+    m = small_monitor()
+    feed(m, 24, 2.01, 123.0)
+    feed(m, 1, 2.25, 120.0)
+    feed(m, 24, 2.26, 123.0)
+    check("24줄 뒤 한 줄 돌아오면 처음부터 다시 셈", not lit(m))
+
+    m = small_monitor()
+    feed(m, 25, 2.01, 117.0)
+    side = m.view(DEFAULTS, [], None, 2.25)["floors"]["reactor"]["primary"]["side_text"]
+    m.record_row(2.255, {TEMP: 120.0}, False, {}, regular=False)
+    stop = {"kind": "shutdown", "hours": 2.255, "message": STOPS["Low Reactor Pressure"]}
+    check("낮으면 낮음으로 적고, 정지 줄에서 범위 안으로 돌아오면 꺼짐",
+          side == "평소보다 낮음" and not lit(m) and not m.view(DEFAULTS, [], stop, 2.255)["floors"]["reactor"]["active"], side)
+
+    m = small_monitor()
+    t = feed(m, 24, 2.01, 123.0)
+    m.record_row(t, {TEMP: 123.0}, False, {}, regular=False, new_row=False)
+    again = lit(m)
+    m.record_row(t + 0.005, {TEMP: 123.0}, False, {}, regular=False)
+    check("이미 센 줄을 정지로 다시 넣으면 안 세고, 새 정지 줄은 한 줄로 셈", not again and lit(m))
+
+    def valve(value, manual=None):
+        m = small_monitor()
+        feed(m, 25, 2.01, {"d_feed_valve": value}, manual)
+        return m.col_state["d_feed_valve"]["saturated"], m.view(DEFAULTS, [], None, 2.25)
+
+    ends = [valve(x)[0] for x in (99.6, 99.4, 0.4, 0.6)]
+    check("밸브 끝단은 99.5% 넘거나 0.5% 밑일 때만", ends == [True, False, True, False], ends)
+    _, auto = valve(99.9)
+    _, held = valve(99.9, {"d_feed_valve": "manual"})
+    check("사람이 고정한 밸브는 끝단이어도 더 못 막음으로 치지 않음",
+          auto["saturated_valves"] == ["d_feed_valve"] and auto["summary_level"] == "sat"
+          and held["saturated_valves"] == [] and held["summary_level"] != "sat" and held["valves"][0]["by"] == "사람이 바꿈",
+          (auto["summary_text"], held["summary_text"]))
+
+    m = small_monitor()
+    feed(m, 25, 2.01, {"d_feed_valve": 70, "e_feed_valve": 90, "a_feed_valve": 80, "purge_valve": 75})
+    order = [x["column"] for x in m.view(DEFAULTS, [], None, 2.25)["valves"]]
+    check("밸브 꼬리표는 많이 벗어난 순서로 3개", order == ["e_feed_valve", "a_feed_valve", "purge_valve"], order)
+
+    def baseline(controls, clean_until, change_at=None):
+        """clean_until 까지는 유량 1, 그 뒤는 100 을 넣었을 때 남는 기준선"""
+        m = small_monitor(DEFAULTS if change_at else controls)
+        for i in range(600):
+            t = round(0.01 * (i + 1), 4)
+            if change_at is not None and abs(t - change_at) < 1e-9:
+                m.update_onset(controls, t)
+            m.record_row(t, {"feed_A_flow": 1.0 if t <= clean_until + 1e-9 else 100.0}, False, {})
+        return m.baselines["feed_A_flow"]
+
+    held_valve = {**DEFAULTS, "d_feed_valve": 60.0}
+    bases = [baseline(DEFAULTS, 2.0), baseline({**DEFAULTS, "accident_8": 1, "accident_8_at": 5}, 5.0),
+             baseline(held_valve, 0.0), baseline(held_valve, 1.0, change_at=1.0)]
+    check("흐름 점 기준선은 조건이 켜지기 전 줄만 평균(바로 켜지면 시작 값)", bases == [1.0] * 4, bases)
+
+    other = next(v for k, v in STOPS.items() if "Pressure" not in k)
+    alarms = [shown_pressure_alarm(5), shown_pressure_alarm(4), shown_pressure_alarm(0, {"message": STOPS["High Reactor Pressure"]}),
+              shown_pressure_alarm(0, {"message": STOPS["Low Reactor Pressure"]}), shown_pressure_alarm(0, {"message": other}),
+              shown_pressure_alarm(5, {"message": "계산 발산"})]
+    check("압력 경보는 5줄 이어진 문턱 넘김이나 압력 높음 정지만", alarms == [True, False, True, False, False, True], alarms)
+
+    saved = server.__file__
+    with tempfile.TemporaryDirectory() as tmp:
+        tables = Path(tmp) / "tables"
+        tables.mkdir()
+        (tables / "unit98.csv").write_text("항목,값\n반응기 압력,2705\n", encoding="utf-8")
+        rows = "".join(f"정상 한계(냉각 흔들림),{ko},숫자 아님,1,2,%\n" for ko in server.FROM_TABLE)
+        (tables / "unit99.csv").write_text("구분,항목,값,아래,위,단위\n" + rows, encoding="utf-8")
+        server.__file__ = str(Path(tmp) / "server.py")
+        try:
+            broken = [load_unit_normal(98), load_unit_normal(99)]
+        finally:
+            server.__file__ = saved
+            for unit in (98, 99):
+                server._NORMAL_CACHE.pop(unit, None)
+    check("열이 빠지거나 숫자가 깨진 평소 범위 표는 None", broken == [None, None], broken)
+
+
+def recount_alarm(plant):
+    """기록한 압력만으로 다시 센 3D 압력 경보 구간. 2h 뒤 2708kPa 를 넘는 줄이 5줄 이어지면 켠다."""
+    col, last = RECORD.index("reactor_pressure"), len(plant.rows) - 1
+    spans, run, before = [], 0, False
+    for i, row in enumerate(plant.rows):
+        t, pressure = round(float(row[0]), 4), float(row[col])
+        if plant.stopped and i == last:
+            on = run >= 5 or plant.stopped["message"] == STOPS["High Reactor Pressure"]
+        else:
+            run = run + 1 if t - DT >= 2 and pressure > 2708 else 0
+            on = run >= 5
+        if on and before:
+            spans[-1][1] = t
+        elif on:
+            spans.append([t, t])
+        before = on
+    return spans
+
+
+def run_plant(controls, hours=48):
+    plant = Plant(controls, track_monitor=True)
+    for k in range(round(hours / DT)):
+        plant.step(k)
+        if plant.stopped:
+            break
+    return plant
+
+
+def check_monitor():
+    """3D 꼬리표·바닥 빛 판정. 서버 없이 Plant 로 대표 사고를 정지까지 돌린다."""
+    plant = run_plant(ACCIDENT)
+    v = plant.monitor_view([], plant.stopped["hours"])
+    first = min(s[0][0] for s in v["spans"].values() if s)
+    check("판정은 사고 시각부터 15분이 지나야 켜짐", v["onset_h"] == 8 and 8.25 - 1e-9 <= first <= 9, f"처음 {first}h")
+    check("대표 사고에서 반응기 바닥 빛이 가장 먼저 켜짐", v["spans"]["reactor"][0][0] == first, v["spans"])
+    alarm = v["spans"]["reactor_alarm"]
+    check("압력 경보 줄은 경보 시각부터, 기록한 압력으로 다시 센 것과 같음",
+          bool(alarm) and alarm[0][0] == round(plant.alarm_at, 4) and alarm == recount_alarm(plant), alarm)
+    check("정지하면 한 줄 상태가 정지", v["summary_level"] == "trip")
+    check("손대지 않으면 사람이 바꾼 밸브가 없음", v["manual_valves"] == {} and bool(v["valves"]) and all(x["by"] is None for x in v["valves"]))
+
+    plant = run_plant({**ACCIDENT, "purge_habit": 2}, 14)
+    alarm = plant.monitor_view([], 14)["spans"]["reactor_alarm"]
+    again = [s for s in alarm if plant.alarm_at < s[0] < plant.alarm_at + 2]  # 첫 경보 뒤 2시간 붙잡는 사이에 다시 켜짐
+    check("퍼지를 붙잡는 동안에도 문턱 위면 압력 경보가 켜져 있음", bool(again) and alarm == recount_alarm(plant), alarm)
+
+    wrong = card_values("wrong", {"action": "purge", "hours": 1})
+    plant = Plant({**ACCIDENT, **wrong}, track_monitor=True)
+    for k in range(round(12 / DT)):
+        plant.step(k)
+    v = plant.monitor_view([{"card": "wrong", "options": {}, "filled": list(wrong)}], 12)
+    check("잘못 만진 작업자의 퍼지는 그 카드 이름으로 적음", v["manual_valves"] == {"purge_valve": f"{CARDS['wrong']['label']}가 바꿈"}, v["manual_valves"])
+    v = plant.monitor_view([], 12)
+    check("카드 없이 손으로 넣은 퍼지는 사람이 바꿈", v["manual_valves"] == {"purge_valve": "사람이 바꿈"}, v["manual_valves"])
+    check("자리잡는 2시간은 판정하지 않음", compute_onset_h(DEFAULTS) == 2 and compute_onset_h({**DEFAULTS, "accident_8": 1, "accident_8_at": 0}) == 2)
+
+
 def main():
+    check_rows()
+    check_monitor()
     server = subprocess.Popen([sys.executable, Path(__file__).parent / "server.py"], stdout=subprocess.PIPE)
     try:
         assert server.stdout.readline(), "서버가 뜨지 않음"
+        check("/state 에 3D 판정 monitor 가 있음", isinstance(get().get("monitor"), dict))
         check_input()
         check_speed()
         check_live_change()
