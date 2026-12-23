@@ -86,8 +86,9 @@ def check_words():
         ("늦게 알림", judge(points(36.5), 8, 4, stop(40), 40)), ("놓침", judge(points(), 8, 4, stop(40), 40)), ("놓침", judge(points(20), 8, 4, stop(40), 40)),
         ("헛경보", judge(points(20), 8, 4, None, 48)), ("정지 없음 맞힘", judge(points(), 8, 4, None, 48)),
         ("정지 없음 맞힘", judge(points(44), 8, 4, None, 48)),  # 끝 8시간의 경보는 세지 않는다
-        ("헛경보", judge(points(10), 8, 4, None, 48, cut_at=12)), ("감산 뒤 경보가 남음", judge(points(20), 8, 4, None, 48, cut_at=12)),
-        ("감산 뒤 경보가 남음", judge(points(10, 20), 8, 4, None, 48, cut_at=12)), ("정지 없음 맞힘", judge(points(), 8, 4, None, 48, cut_at=12)),
+        ("헛경보", judge(points(10), 8, 4, None, 48, cut_at=12)), ("안 멈춤, 감산 뒤 경보 남음", judge(points(20), 8, 4, None, 48, cut_at=12)),
+        ("안 멈춤, 감산 뒤 경보 남음", judge(points(10, 20), 8, 4, None, 48, cut_at=12)), ("정지 없음 맞힘", judge(points(), 8, 4, None, 48, cut_at=12)),
+        ("미리 맞힘", judge(points(33), 8, 4, stop(40), 40, cut_at=34)),  # 감산하고도 멈추면 정지 쪽 판정을 쓴다
         ("헛경보", judge(points(12), 8, 4, None, 48, cut_at=12)),  # 감산을 시작한 그 시각의 경보는 감산 전 기록으로 계산한다
         ("판정 못 함", judge(points(6, until=10), 8, 4, stop(10), 10)), ("판정 못 함", judge(points(33), 8, 4, stop(40, "error"), 40)),
         ("늦게 알림", judge(points(38.5), 4, 4, stop(40), 40)),
